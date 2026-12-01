@@ -222,6 +222,28 @@ export const en = {
     newOrder: "Start a new order",
   },
   /** Copy for the quick-commerce (V4) design used by the native app. */
+  /** The reviewer-facing scenario picker that opens the app. */
+  picker: {
+    title: "Checkout, redesigned",
+    sub: "Pick a scenario to walk through. Everything is live: tap, type and pay. The back arrow on the basket brings you here.",
+    language: "Language",
+    happy: "Happy paths",
+    edges: "Edge cases",
+    startHere: "start here ↓",
+    edgeTag: "Edge",
+    scenarios: {
+      express: { title: "Sara · returning shopper", body: "Saved address, usual slot and card. Basket → Pay.", tag: "2 taps" },
+      guest: { title: "New guest", body: "No account needed. Details → time → payment, with live validation.", tag: "3 steps" },
+      empty: { title: "Empty basket", body: "Bring last week's shop back in one tap." },
+      soldout: { title: "Slot sells out", body: "Someone takes the last spot while Sara pays. A sheet offers the nearest times." },
+      declined: { title: "Card declined", body: "The bank says no. Clear message, nothing charged, retry works." },
+      offline: { title: "Offline", body: "The connection drops. The basket stays safe and Pay waits for the network." },
+      slow: { title: "Slow network", body: "Payment takes a while. Clear progress and a no-double-charge promise." },
+    },
+    testCards: "test cards",
+    testCardLines: "4242 4242 4242 4242 → succeeds\n4000 0000 0000 0002 → declined",
+    anyExpiry: "Any future expiry and any CVC.",
+  },
   v4: {
     totalCaps: "TOTAL",
     continue: "Continue",
