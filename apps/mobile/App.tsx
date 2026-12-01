@@ -16,16 +16,29 @@ import { useEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AppShell } from "./src/flow";
-import { ThemeProvider } from "./src/theme";
+import { C, ThemeProvider, useTheme } from "./src/theme";
 
 void SplashScreen.preventAutoHideAsync();
 
-// Web: react-native-web pressables keep a focus ring after a mouse or touch
-// press. Hide it then, but keep it for keyboard users (:focus-visible).
-if (Platform.OS === "web" && typeof document !== "undefined") {
-  const style = document.createElement("style");
-  style.textContent = "[tabindex]:focus:not(:focus-visible){outline:none !important}";
-  document.head.appendChild(style);
+/**
+ * Status bar and, on the web, the keyboard focus ring. Both follow the colour
+ * mode. react-native-web pressables keep a focus ring after a mouse or touch
+ * press, so the ring only shows for keyboard users (:focus-visible), drawn as
+ * a 2 px ink outline like the rest of V5.
+ */
+function Chrome() {
+  const { dark } = useTheme();
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
+    let style = document.getElementById("fc-focus");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "fc-focus";
+      document.head.appendChild(style);
+    }
+    style.textContent = `[tabindex]:focus:not(:focus-visible){outline:none !important}[tabindex]:focus-visible{outline:2px solid ${C.ink} !important;outline-offset:2px}`;
+  }, [dark]);
+  return <StatusBar style={dark ? "light" : "dark"} />;
 }
 
 export default function App() {
@@ -55,7 +68,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <StatusBar style="dark" />
+        <Chrome />
         <AppShell />
       </ThemeProvider>
     </SafeAreaProvider>
