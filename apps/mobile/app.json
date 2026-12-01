@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "FreshCart",
+    "slug": "freshcart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.freshcart.prototype"
+    },
+    "android": {
+      "package": "com.freshcart.prototype",
+      "adaptiveIcon": {
+        "backgroundColor": "#F3EEE4",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "FreshCart checkout",
+      "shortName": "FreshCart",
+      "themeColor": "#F3EEE4",
+      "backgroundColor": "#F3EEE4"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 96,
+          "backgroundColor": "#F3EEE4"
+        }
+      ]
+    ],
+    "scheme": "freshcart",
+    "backgroundColor": "#F3EEE4",
+    "experiments": {
+      "baseUrl": "/FreshCart"
+    }
+  }
+}
