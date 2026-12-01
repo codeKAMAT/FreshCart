@@ -13,6 +13,7 @@ export function nextStep(step: Step, persona: Persona): Step {
 }
 
 export function prevStep(step: Step, persona: Persona): Step | null {
+  if (step === "tracking") return "confirmation";
   if (step === "cart" || step === "confirmation") return null;
   if (persona === "returning" && step !== "review") return "review";
   const seq = SEQUENCES[persona];

@@ -6,6 +6,7 @@ import { NavContext, nextStep, prevStep, type Nav } from "./nav";
 import { Onboarding } from "./onboarding";
 import { CartScreen, DeliveryScreen, SlotScreen } from "./screens";
 import { ConfirmationScreen, PaymentScreen, ReviewScreen } from "./screens-pay";
+import { TrackingScreen } from "./screens-track";
 import { analytics } from "./services";
 import { useCheckout, useDemo, type Step } from "./store";
 import { C, useTheme } from "./theme";
@@ -14,7 +15,8 @@ import { PortalHost, useReduceMotion } from "./ui";
 /** Guards mirror the web app: you can only land on steps you've unlocked. */
 function guard(s: Step): Step {
   const st = useCheckout.getState();
-  if (st.order) return "confirmation";
+  if (st.order) return s === "tracking" ? "tracking" : "confirmation";
+  if (s === "tracking") return "cart";
   if (s === "confirmation" || st.lines.length === 0) return "cart";
   if (s === "review") return st.persona === "returning" ? "review" : "delivery";
   if (s === "slot" && !st.addressDone) return "delivery";
@@ -26,7 +28,7 @@ function guard(s: Step): Step {
   return s;
 }
 
-const ORDER: Step[] = ["cart", "delivery", "slot", "payment", "review", "confirmation"];
+const ORDER: Step[] = ["cart", "delivery", "slot", "payment", "review", "confirmation", "tracking"];
 
 export function AppShell() {
   const insets = useSafeAreaInsets();
@@ -151,7 +153,9 @@ function CheckoutFlow({ onExit }: { onExit: () => void }) {
       const to = guard(s);
       dir.current = ORDER.indexOf(to) >= ORDER.indexOf(step) ? 1 : -1;
       setStored(to);
-      analytics.track({ name: "checkout_viewed", step: to, persona: useCheckout.getState().persona });
+      const st = useCheckout.getState();
+      if (to === "tracking") analytics.track({ name: "tracking_viewed", orderId: st.order?.id ?? "" });
+      else analytics.track({ name: "checkout_viewed", step: to, persona: st.persona });
     };
     return {
       step,
@@ -176,7 +180,7 @@ function CheckoutFlow({ onExit }: { onExit: () => void }) {
     return () => sub.remove();
   }, [nav]);
 
-  const Screen = { cart: CartScreen, delivery: DeliveryScreen, slot: SlotScreen, payment: PaymentScreen, review: ReviewScreen, confirmation: ConfirmationScreen }[step];
+  const Screen = { cart: CartScreen, delivery: DeliveryScreen, slot: SlotScreen, payment: PaymentScreen, review: ReviewScreen, confirmation: ConfirmationScreen, tracking: TrackingScreen }[step];
   const shift = 28 * dir.current * (rtl ? -1 : 1);
 
   return (

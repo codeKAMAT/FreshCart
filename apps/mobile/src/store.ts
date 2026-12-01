@@ -18,7 +18,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 export type Persona = "returning" | "guest";
-export type Step = "cart" | "delivery" | "slot" | "payment" | "review" | "confirmation";
+/** "tracking" comes after the order is placed, from "Track my order" on the confirmation. */
+export type Step = "cart" | "delivery" | "slot" | "payment" | "review" | "confirmation" | "tracking";
 
 export const EMPTY_ADDRESS: Address = {
   fullName: "",

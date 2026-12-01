@@ -734,7 +734,7 @@ export function ConfirmationScreen() {
         </Animated.View>
       </ScrollView>
       <Footer>
-        <Button label={t.v5.trackMy} onPress={() => {}} />
+        <Button label={t.v5.trackMy} onPress={() => nav.go("tracking")} />
         <View style={{ marginTop: -4 }}>
           <Button variant="ghost" label={t.v4.another} onPress={nav.exit} />
         </View>
