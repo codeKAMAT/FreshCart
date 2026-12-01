@@ -6,21 +6,22 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { analytics, api, scenarioStore } from "./services";
 import { useCheckout, useDemo, usePrefs, useSlots, useT, type ScenarioId } from "./store";
 import { C, useTheme } from "./theme";
-import { Brand, Hand, Hero, Icon, Photo, RIPPLE_INK, SectionLabel, StickyNote, Txt, useReduceMotion, type IconName } from "./ui";
+import { Brand, Hand, Hero, Icon, Photo, SectionLabel, StickyNote, Txt, useReduceMotion, type IconName } from "./ui";
 
-type Item = { id: ScenarioId; icon: IconName; tint: string };
+/** Tints are palette keys, resolved while rendering so they follow light and dark mode. */
+type Item = { id: ScenarioId; icon: IconName; tint: "sage" | "sky" | "paper2" | "butter" | "blush" };
 
 const HAPPY: Item[] = [
-  { id: "express", icon: "zap", tint: C.sage },
-  { id: "guest", icon: "user-plus", tint: C.sky },
+  { id: "express", icon: "zap", tint: "sage" },
+  { id: "guest", icon: "user-plus", tint: "sky" },
 ];
 
 const EDGES: Item[] = [
-  { id: "empty", icon: "shopping-bag", tint: C.paper2 },
-  { id: "soldout", icon: "alert-triangle", tint: C.butter },
-  { id: "declined", icon: "x-octagon", tint: C.blush },
-  { id: "offline", icon: "wifi-off", tint: C.paper2 },
-  { id: "slow", icon: "clock", tint: C.butter },
+  { id: "empty", icon: "shopping-bag", tint: "paper2" },
+  { id: "soldout", icon: "alert-triangle", tint: "butter" },
+  { id: "declined", icon: "x-octagon", tint: "blush" },
+  { id: "offline", icon: "wifi-off", tint: "paper2" },
+  { id: "slow", icon: "clock", tint: "butter" },
 ];
 
 export function startScenario(id: ScenarioId) {
@@ -70,7 +71,7 @@ function LanguageSwitch() {
   const en = box.en;
   const ar = box.ar;
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={t.picker.language} style={{ direction: "ltr", flexDirection: "row", padding: 3, borderRadius: 999, borderWidth: 1, borderColor: C.rule, backgroundColor: C.surface }}>
+    <View accessibilityRole="radiogroup" accessibilityLabel={t.picker.language} style={{ direction: "ltr", flexDirection: "row", borderRadius: 999, borderWidth: 1, borderColor: C.rule, backgroundColor: C.surface }}>
       {en && ar ? (
         <Animated.View
           pointerEvents="none"
@@ -78,8 +79,8 @@ function LanguageSwitch() {
             position: "absolute",
             top: 3,
             bottom: 3,
-            left: pos.interpolate({ inputRange: [0, 1], outputRange: [en.x, ar.x] }),
-            width: pos.interpolate({ inputRange: [0, 1], outputRange: [en.w, ar.w] }),
+            left: pos.interpolate({ inputRange: [0, 1], outputRange: [en.x + 3, ar.x + 3] }),
+            width: pos.interpolate({ inputRange: [0, 1], outputRange: [en.w - 6, ar.w - 6] }),
             borderRadius: 999,
             backgroundColor: C.ink,
           }}
@@ -104,15 +105,37 @@ function LanguageSwitch() {
             hitSlop={4}
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
+            aria-checked={on}
             accessibilityLabel={o.label}
             // Until the options are measured, the chosen one carries its own ink fill.
-            style={{ minHeight: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: "center", backgroundColor: en && ar ? "transparent" : on ? C.ink : "transparent" }}
+            style={{ minHeight: 44, paddingHorizontal: 17, borderRadius: 999, justifyContent: "center", backgroundColor: en && ar ? "transparent" : on ? C.ink : "transparent" }}
           >
             <Animated.Text style={{ fontFamily: o.font, fontSize: 13, color: en && ar ? color : on ? C.surface : C.ink600 }}>{o.label}</Animated.Text>
           </Pressable>
         );
       })}
     </View>
+  );
+}
+
+/** Light / dark toggle. It overrides the system setting; the choice is remembered. */
+function ThemeToggle() {
+  const t = useT();
+  const { dark } = useTheme();
+  const setTheme = usePrefs((s) => s.setTheme);
+  return (
+    <Pressable
+      onPress={() => {
+        void Haptics.selectionAsync();
+        setTheme(dark ? "light" : "dark");
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={dark ? t.picker.toLight : t.picker.toDark}
+      android_ripple={{ color: C.rippleInk, borderless: true, radius: 22 }}
+      style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: C.rule, backgroundColor: hovered ? C.hoverTint : C.surface, alignItems: "center", justifyContent: "center" })}
+    >
+      <Icon name={dark ? "sun" : "moon"} size={17} color={C.ink600} />
+    </Pressable>
   );
 }
 
@@ -163,11 +186,10 @@ export function Onboarding() {
           startScenario(item.id);
         }}
         accessibilityRole="button"
-        accessibilityLabel={`${s.title}. ${s.body}`}
-        android_ripple={{ color: RIPPLE_INK, foreground: true }}
+        android_ripple={{ color: C.rippleInk, foreground: true }}
         style={({ pressed }) => ({ overflow: "hidden", flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface, transform: [{ scale: pressed ? 0.985 : 1 }] })}
       >
-        <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: item.tint, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: C[item.tint], alignItems: "center", justifyContent: "center" }}>
           <Icon name={item.icon} size={19} color={C.ink} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
@@ -195,11 +217,12 @@ export function Onboarding() {
     <View style={{ flex: 1, backgroundColor: C.bg, direction: rtl ? "rtl" : "ltr" }}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: Math.max(insets.bottom, 16) + 8, gap: 12 }}>
         {/* The header stays put, so the switch doesn't jump away from your finger. */}
-        <View style={{ direction: "ltr", flexDirection: "row", alignItems: "center", gap: 10, height: 48 }}>
+        <View style={{ direction: "ltr", flexDirection: "row", alignItems: "center", gap: 8, height: 48 }}>
           <Animated.View style={enter(0)}>
             <Brand />
           </Animated.View>
           <View style={{ flex: 1 }} />
+          <ThemeToggle />
           <LanguageSwitch />
         </View>
 
