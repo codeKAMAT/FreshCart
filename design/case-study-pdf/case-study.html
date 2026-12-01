@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreshCart · Checkout, redesigned</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/Fraunces_600SemiBold.ttf)}
+@font-face{font-family:Fraunces;font-weight:700;src:url(fonts/Fraunces_700Bold.ttf)}
+@font-face{font-family:Geist;font-weight:400;src:url(fonts/Geist_400Regular.ttf)}
+@font-face{font-family:Geist;font-weight:500;src:url(fonts/Geist_500Medium.ttf)}
+@font-face{font-family:Geist;font-weight:600;src:url(fonts/Geist_600SemiBold.ttf)}
+@font-face{font-family:Geist;font-weight:700;src:url(fonts/Geist_700Bold.ttf)}
+@font-face{font-family:"Geist Mono";font-weight:400;src:url(fonts/GeistMono_400Regular.ttf)}
+@font-face{font-family:"Geist Mono";font-weight:600;src:url(fonts/GeistMono_600SemiBold.ttf)}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/Caveat_700Bold.ttf)}
+
+@page{size:A4;margin:0}
+:root{--paper:#F3EEE4;--card:#FBF8F1;--paper2:#EBE4D6;--ink:#1C1A16;--ink6:#4F493F;--muted:#6B6457;--line:#E3DCCD;--rule:#D4CBB8;--dots:#C9BFAA;--red:#C23A20;--redS:#E4472B;--hl:rgba(255,216,74,.9);--sage:#D5E6C9;--butter:#FFE8A1;--blush:#FCE6DD;--sky:#D3E2F4;--green:#23703C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Geist,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:15mm 16mm 13mm;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;gap:6mm}
+.page:last-child{page-break-after:auto}
+.top{display:flex;align-items:center;gap:3mm;font-size:9pt;color:var(--muted)}
+.top .mark{width:7mm;height:7mm;border-radius:1.8mm;background:var(--ink);color:var(--card);display:flex;align-items:center;justify-content:center;font:700 11pt Fraunces;transform:rotate(-5deg)}
+.top b{font:600 11pt Fraunces;color:var(--ink);letter-spacing:-.02em}
+.top .sp{flex:1}
+.top .num{font-family:"Geist Mono";font-weight:600;font-size:8pt}
+h1{margin:0;font:600 40pt/1.02 Fraunces;letter-spacing:-.035em}
+h2{margin:0;font:600 24pt/1.1 Fraunces;letter-spacing:-.03em}
+h3{margin:0;font:600 13pt/1.25 Fraunces;letter-spacing:-.02em}
+p{margin:0}
+.lede{font-size:11pt;line-height:1.55;color:var(--ink6);max-width:150mm}
+.k{font-size:7.5pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.hand{font-family:Caveat;font-weight:700;color:var(--red);display:inline-block}
+.mark-hl{padding:0 1mm;box-shadow:inset 0 -.45em 0 var(--hl)}
+.squiggle{display:block;margin-top:1mm}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4mm;padding:5mm}
+.note{position:relative;padding:4mm 5mm;border-radius:1mm;box-shadow:0 3mm 5mm -3mm rgba(28,26,22,.45)}
+.note .tape{position:absolute;top:-2.5mm;left:50%;width:16mm;height:5mm;margin-left:-8mm;background:rgba(251,248,241,.75);transform:rotate(2deg)}
+.phone{width:44mm;flex-shrink:0;border-radius:7mm;background:var(--ink);padding:1.6mm;box-shadow:0 5mm 9mm -5mm rgba(28,26,22,.55)}
+.phone img{display:block;width:100%;border-radius:5.6mm}
+.cap{margin-top:2.5mm;font-size:8.5pt;line-height:1.4;color:var(--ink6);text-align:center}
+.cap b{color:var(--ink);font-weight:600}
+.row{display:flex;gap:5mm}
+.leader{display:flex;align-items:baseline;gap:2mm;font-size:9.5pt}
+.leader .d{flex:1;border-bottom:1.6px dotted var(--dots);transform:translateY(-1mm)}
+.leader .m{font-family:"Geist Mono";font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:1.5mm;padding:1.2mm 3.2mm;border-radius:99mm;font-size:8.5pt;font-weight:600}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted)}
+.foot .m{font-family:"Geist Mono"}
+a{color:inherit;text-decoration:none}
+.chip{display:inline-flex;align-items:center;padding:1.4mm 3mm;border-radius:99mm;border:1px solid var(--rule);background:var(--paper);font-size:8.5pt;font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="page">
+  <div class="top"><span class="mark">F</span><b>FreshCart</b><span class="sp"></span><span>AurelloAI take-home</span></div>
+  <div style="margin-top:8mm">
+    <span class="hand" style="font-size:18pt;transform:rotate(-2deg)">a checkout case study</span>
+    <h1 style="margin-top:2mm">Checkout,<br>redesigned</h1>
+    <svg class="squiggle" width="62mm" height="5mm" viewBox="0 0 150 12" fill="none"><path d="M2 8 C 30 2, 55 11, 80 6 S 125 3, 148 7" stroke="#E4472B" stroke-width="3" stroke-linecap="round"/></svg>
+    <p class="lede" style="margin-top:5mm">A grocery checkout for people doing the weekly shop on their phone, often with one thumb and one eye on the kids. Returning shoppers pay in <span class="mark-hl" style="color:var(--ink);font-weight:600">two taps</span>; new guests in three short steps, with no surprise fees.</p>
+    <p style="margin-top:4mm;font-size:9.5pt;color:var(--muted)">Sachin Kamat · UI/UX Lead · December 2026</p>
+  </div>
+
+  <div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:6mm;margin-top:2mm">
+    <div class="phone" style="width:46mm;transform:translateY(8mm) rotate(-3deg)"><img src="../../docs/screens/02-basket.jpg"></div>
+    <div class="phone" style="width:50mm;z-index:2"><img src="../../docs/screens/04-review-pay.jpg"></div>
+    <div class="phone" style="width:46mm;transform:translateY(8mm) rotate(3deg)"><img src="../../docs/screens/13-track-order.jpg"></div>
+    <div class="note" style="position:absolute;left:0;top:2mm;width:46mm;background:var(--sage);transform:rotate(-3deg);z-index:3">
+      <span class="tape"></span>
+      <span class="hand" style="font-size:13pt;color:var(--green)">the problem</span>
+      <p style="font:600 15pt/1.15 Fraunces;margin-top:1mm">68% leave before paying</p>
+      <p style="font-size:8.5pt;line-height:1.45;color:var(--ink6);margin-top:1.5mm">Most of them are repeat customers.</p>
+    </div>
+    <div class="note" style="position:absolute;right:0;bottom:6mm;width:44mm;background:var(--butter);transform:rotate(2.5deg);z-index:3">
+      <span class="tape"></span>
+      <span class="hand" style="font-size:13pt">the goal</span>
+      <p style="font:600 15pt/1.15 Fraunces;margin-top:1mm">32% → 55% finish</p>
+      <p style="font-size:8.5pt;line-height:1.45;color:var(--ink6);margin-top:1.5mm">Mobile checkout completion.</p>
+    </div>
+  </div>
+
+  <div class="card" style="display:flex;align-items:center;gap:5mm;padding:4mm 5mm">
+    <a href="https://freshcart-checkout-nu.vercel.app"><img src="qr.svg" style="width:20mm;height:20mm;display:block"></a>
+    <div style="flex:1">
+      <p class="k">Try it on your phone</p>
+      <p style="font:600 13pt Fraunces;margin-top:1mm"><a href="https://freshcart-checkout-nu.vercel.app">freshcart-checkout-nu.vercel.app</a></p>
+      <p style="font-size:8.5pt;color:var(--ink6);margin-top:1mm">Scan, pick a scenario, and tap through. On a laptop it opens inside a phone frame.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Problem and audit -->
+<section class="page">
+  <div class="top"><span class="mark">F</span><b>FreshCart</b><span class="sp"></span><span class="num">01 / 06</span></div>
+  <div>
+    <p class="k">The problem</p>
+    <h2 style="margin-top:2mm">What's broken today</h2>
+    <p class="lede" style="margin-top:3mm">Support tickets point at three things: confusing delivery slots, surprise fees and form errors. I ranked every problem by how many shoppers hit it and how close to paying it hurts.</p>
+  </div>
+
+  <div class="row" style="align-items:stretch">
+    <div class="note" style="width:58mm;flex-shrink:0;background:var(--sky);transform:rotate(-1.5deg)">
+      <span class="tape"></span>
+      <span class="hand" style="font-size:13pt;color:var(--ink6)">meet Sara, 34</span>
+      <p style="font-size:9pt;line-height:1.5;margin-top:2mm">Working parent. Does the weekly shop on her phone, often one-handed and interrupted. She has ordered before and wants to be done in <span class="mark-hl" style="font-weight:600">under two minutes</span>.</p>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:2.5mm">
+      <p class="k">So every screen is judged on three questions</p>
+      <p style="font:600 11pt/1.35 Fraunces">1 · Can Sara finish without thinking?</p>
+      <p style="font:600 11pt/1.35 Fraunces">2 · Does anything surprise her?</p>
+      <p style="font:600 11pt/1.35 Fraunces">3 · Can she recover when something goes wrong?</p>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:baseline;justify-content:space-between">
+    <h3>Top five findings, and what changed</h3>
+    <span class="hand" style="font-size:12pt;transform:rotate(-2deg)">all 11 in the UX audit ↓</span>
+  </div>
+  <div class="card" style="padding:2mm 5mm">
+    <table style="width:100%;border-collapse:collapse;font-size:9pt;line-height:1.45">
+      <tr style="color:var(--muted);font-size:7.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><td style="padding:2.5mm 0;width:7mm"></td><td style="padding:2.5mm 3mm 2.5mm 0;width:58mm">Today</td><td style="padding:2.5mm 0">In the redesign</td></tr>
+      <tr style="border-top:1px dashed var(--rule)"><td style="padding:3mm 0;vertical-align:top"><span class="hand" style="font-size:15pt">1</span></td><td style="padding:3mm 3mm 3mm 0;vertical-align:top"><b>AED 20 of fees</b> appear for the first time at payment</td><td style="padding:3mm 0;vertical-align:top">Fees and the full total are visible from the basket on; the Pay button shows the same number</td></tr>
+      <tr style="border-top:1px dashed var(--rule)"><td style="padding:3mm 0;vertical-align:top"><span class="hand" style="font-size:15pt">2</span></td><td style="padding:3mm 3mm 3mm 0;vertical-align:top"><b>Forced sign-up</b>, and no sign-in for returning shoppers</td><td style="padding:3mm 0;vertical-align:top">Guest checkout by default, "Ordered before? Sign in" up front, and a 2-tap express path</td></tr>
+      <tr style="border-top:1px dashed var(--rule)"><td style="padding:3mm 0;vertical-align:top"><span class="hand" style="font-size:15pt">3</span></td><td style="padding:3mm 3mm 3mm 0;vertical-align:top">A <b>42-item slot dropdown</b>; sold-out slots fail only after you pick them</td><td style="padding:3mm 0;vertical-align:top">Day chips and slot tiles, full slots can't be picked, a 15-minute hold, and the 3 nearest times if it sells out</td></tr>
+      <tr style="border-top:1px dashed var(--rule)"><td style="padding:3mm 0;vertical-align:top"><span class="hand" style="font-size:15pt">4</span></td><td style="padding:3mm 3mm 3mm 0;vertical-align:top"><b>11 fields</b>, placeholder-only labels, no autofill, "Invalid input"</td><td style="padding:3mm 0;vertical-align:top">8 UAE-shaped fields with labels, autofill and the right keyboards; errors say what to do</td></tr>
+      <tr style="border-top:1px dashed var(--rule)"><td style="padding:3mm 0;vertical-align:top"><span class="hand" style="font-size:15pt">5</span></td><td style="padding:3mm 3mm 3mm 0;vertical-align:top">A <b>grey Pay button</b> with no hint of what's missing</td><td style="padding:3mm 0;vertical-align:top">Pay is never disabled for form mistakes; tapping it jumps to the first problem and says how many there are</td></tr>
+    </table>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:2.6mm">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><p class="k">Assumptions I'd test first</p><span class="hand" style="font-size:12pt;transform:rotate(-2deg)">and how</span></div>
+    <div class="leader"><span>Most drop-off is at the sign-up wall and the fee reveal</span><span class="d"></span><span class="m" style="font-size:8.5pt">funnel + 20–30 recordings</span></div>
+    <div class="leader"><span>Returning shoppers reuse their address, slot and card</span><span class="d"></span><span class="m" style="font-size:8.5pt">order history, &gt; 85%</span></div>
+    <div class="leader"><span>Showing fees early won't reduce checkout starts</span><span class="d"></span><span class="m" style="font-size:8.5pt">A/B test with guardrails</span></div>
+  </div>
+  <div class="foot"><span>FreshCart · checkout redesign</span><span class="m">Sachin Kamat</span></div>
+</section>
+
+<!-- 2b · Wireframes -->
+<section class="page">
+  <div class="top"><span class="mark">F</span><b>FreshCart</b><span class="sp"></span><span class="num">02 / 06</span></div>
+  <div>
+    <p class="k">Low-fi first</p>
+    <h2 style="margin-top:2mm">Structure before style</h2>
+    <p class="lede" style="margin-top:3mm">Before any colour or type, greyscale wireframes fixed how many steps there are, where each decision sits and what happens when something fails. The red notes are the reason behind each screen.</p>
+  </div>
+  <div style="flex:1;min-height:0;display:flex;justify-content:center">
+    <img src="../../docs/wireframes.png" style="height:100%;width:auto;max-width:100%;object-fit:contain;border:1px solid var(--line);border-radius:3mm;box-shadow:0 4mm 8mm -6mm rgba(28,26,22,.35)">
+  </div>
+  <div class="foot"><span>FreshCart · checkout redesign</span><span class="m">Sachin Kamat</span></div>
+</section>
+
+<!-- 3 · Flow -->
+<section class="page">
+  <div class="top"><span class="mark">F</span><b>FreshCart</b><span class="sp"></span><span class="num">03 / 06</span></div>
+  <div>
+    <p class="k">The flow</p>
+    <h2 style="margin-top:2mm">Six screens became <span class="mark-hl">two taps</span></h2>
+    <p class="lede" style="margin-top:3mm">We already know a returning shopper's address, usual slot and card, so they collapse into one review screen. Guests get three steps that match how people think: where, when, how to pay.</p>
+  </div>
+
+  <div class="card" style="display:flex;flex-direction:column;gap:3.5mm">
+    <div style="display:flex;align-items:center;gap:3mm">
+      <span class="k" style="width:26mm">Before</span>
+      <span style="font-size:9.5pt;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--redS);text-decoration-thickness:2px">Six screens for everyone, including a forced sign-up</span>
+      <span class="hand" style="font-size:12pt;margin-left:auto">6 screens</span>
+    </div>
+    <div style="border-top:1px dashed var(--rule)"></div>
+    <div style="display:flex;align-items:center;gap:2mm;flex-wrap:wrap">
+      <span class="k" style="width:26mm">Returning</span>
+      <span class="pill" style="background:var(--ink);color:var(--card)">Checkout</span><span style="color:var(--muted)">→</span>
+      <span class="pill" style="background:var(--ink);color:var(--card)">Pay</span>
+      <span class="pill" style="background:var(--sage);color:var(--green);margin-left:auto">2 taps</span>
+    </div>
+    <div style="border-top:1px dashed var(--rule)"></div>
+    <div style="display:flex;align-items:center;gap:2mm;flex-wrap:wrap">
+      <span class="k" style="width:26mm">New guest</span>
+      <span class="pill" style="border:1px solid var(--ink)">Details</span><span style="color:var(--muted)">→</span>
+      <span class="pill" style="border:1px solid var(--ink)">Time</span><span style="color:var(--muted)">→</span>
+      <span class="pill" style="border:1px solid var(--ink)">Payment</span>
+      <span class="pill" style="background:var(--sky);margin-left:auto">3 steps, no account</span>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content:space-between;margin-top:1mm">
+    <div><div class="phone" style="width:40mm"><img src="../../docs/screens/02-basket.jpg"></div><p class="cap"><b>Basket.</b> Fees and the<br>final total, up front</p></div>
+    <div><div class="phone" style="width:40mm"><img src="../../docs/screens/04-review-pay.jpg"></div><p class="cap"><b>Review and pay.</b> Every<br>field is a "Change" away</p></div>
+    <div><div class="phone" style="width:40mm"><img src="../../docs/screens/05-order-placed.jpg"></div><p class="cap"><b>Order placed.</b> A receipt,<br>and when it arrives</p></div>
+    <div><div class="phone" style="width:40mm"><img src="../../docs/screens/13-track-order.jpg"></div><p class="cap"><b>Track order.</b> A paper map<br>and four clear stages</p></div>
+  </div>
+
+  <div class="row" style="gap:7mm;align-items:flex-start;padding:2mm 2mm 0">
+    <div class="note" style="flex:1;background:var(--butter);transform:rotate(-1deg)">
+      <span class="tape"></span>
+      <p style="font-size:9.5pt;line-height:1.5"><b>Why three steps for guests?</b> Each one fits roughly one thumb-scroll, and it's easy to pick up again after an interruption.</p>
+    </div>
+    <div class="note" style="flex:1;background:var(--sage);transform:rotate(1.2deg)">
+      <span class="tape"></span>
+      <p style="font-size:9.5pt;line-height:1.5"><b>Why a tracker?</b> The old confirmation had no time and no next steps, so "when is it coming?" became a support ticket.</p>
+    </div>
+  </div>
+  <div class="foot"><span>FreshCart · checkout redesign</span><span class="m">Sachin Kamat</span></div>
+</section>
+
+<!-- 4 · Design -->
+<section class="page">
+  <div class="top"><span class="mark">F</span><b>FreshCart</b><span class="sp"></span><span class="num">04 / 06</span></div>
+  <div>
+    <p class="k">The look</p>
+    <h2 style="margin-top:2mm">Paper and pen</h2>
+    <p class="lede" style="margin-top:3mm">I explored several directions, from clean and minimal to a quick-commerce look. Each worked; none was memorable. This one comes from my own portfolio: warm paper, ink, a red pen and a highlighter. The structure stays conventional; only the voice is new.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm">
+    <div class="card" style="display:flex;flex-direction:column;gap:2.8mm">
+      <p class="k">A receipt everyone can read</p>
+      <div class="leader"><span>Items (11)</span><span class="d"></span><span class="m">AED 134.15</span></div>
+      <div class="leader"><span>Delivery <span style="color:var(--muted)">· any slot</span></span><span class="d"></span><span class="m">AED 15.00</span></div>
+      <div class="leader"><span>Service <span style="color:var(--muted)">· picking &amp; packing</span></span><span class="d"></span><span class="m">AED 5.00</span></div>
+      <div style="border-top:1.5px solid var(--ink);margin-top:1mm"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:10pt">Total</b><span class="mark-hl" style="font:600 17pt Fraunces;letter-spacing:-.02em">AED 154.15</span></div>
+      <span class="hand" style="font-size:12pt;align-self:flex-end;transform:rotate(-3deg)">no surprises later ↑</span>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:3mm">
+      <p class="k">Every mark has one job</p>
+      <p style="font-size:9.5pt;line-height:1.45"><span style="color:var(--red);font-weight:600">Red pen</span> means "look here": errors and margin notes, never decoration.</p>
+      <p style="font-size:9.5pt;line-height:1.45"><span class="mark-hl" style="font-weight:600">Highlighter</span> marks the one number that matters: the total, the time.</p>
+      <p style="font-size:9.5pt;line-height:1.45"><span style="background:var(--sage);padding:0 1mm;font-weight:600">A sticky note</span> holds the single thing worth noticing on a screen.</p>
+      <p style="font-size:9.5pt;line-height:1.45"><span class="hand" style="font-size:12pt;color:var(--ink)">Handwriting</span> adds voice, but every fact is also in plain type.</p>
+    </div>
+  </div>
+
+  <div class="card" style="display:flex;gap:6mm;align-items:center">
+    <div style="flex:1">
+      <p class="k">Type</p>
+      <p style="font:600 20pt/1.1 Fraunces;letter-spacing:-.03em;margin-top:1.5mm">Fraunces <span style="font:400 9pt Geist;color:var(--muted);letter-spacing:0">headings, dates, totals</span></p>
+      <p style="font:600 12pt/1.6 Geist">Geist <span style="font-weight:400;font-size:9pt;color:var(--muted)">everything you read and tap</span></p>
+      <p style="font:600 11pt/1.6 'Geist Mono'">Geist Mono <span style="font:400 9pt Geist;color:var(--muted)">money and codes</span></p>
+      <p style="line-height:1.4"><span class="hand" style="font-size:16pt">Caveat</span> <span style="font-size:9pt;color:var(--muted)">one margin note per screen</span></p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,12mm);gap:2.5mm">
+      <span style="height:12mm;border-radius:2mm;background:var(--paper);border:1px solid var(--rule)"></span>
+      <span style="height:12mm;border-radius:2mm;background:var(--ink)"></span>
+      <span style="height:12mm;border-radius:2mm;background:var(--red)"></span>
+      <span style="height:12mm;border-radius:2mm;background:#FFD84A"></span>
+      <span style="height:12mm;border-radius:2mm;background:var(--sage)"></span>
+      <span style="height:12mm;border-radius:2mm;background:var(--butter)"></span>
+      <span style="height:12mm;border-radius:2mm;background:var(--blush)"></span>
+      <span style="height:12mm;border-radius:2mm;background:var(--sky)"></span>
+    </div>
+  </div>
+
+  <div class="row" style="align-items:center;gap:6mm">
+    <div class="phone" style="width:40mm"><img src="../../docs/screens/14-dark-basket.jpg"></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:3mm">
+      <h3>Professional where it counts</h3>
+      <p style="font-size:9.5pt;line-height:1.55;color:var(--ink6)">Every text colour passes WCAG AA and is unit-tested. Labels sit above fields, errors say what to do, and touch targets are at least 44 pt. Muted text is darker than in my portfolio, because a checkout has to be read in sunlight.</p>
+      <p style="font-size:9.5pt;line-height:1.55;color:var(--ink6)">Delight lives in small moments: totals bump when they change, the receipt rises and a PLACED stamp lands. All of it turns off with "reduce motion".</p>
+      <p style="font-size:9.5pt;line-height:1.55;color:var(--ink6)"><b style="color:var(--ink)">Dark mode</b> uses the same roles, drawn from the portfolio's night chapter: paper turns warm black, ink turns paper, and every pair is contrast-tested again.</p>
+    </div>
+  </div>
+  <div class="foot"><span>FreshCart · checkout redesign</span><span class="m">Sachin Kamat</span></div>
+</section>
+
+<!-- 5 · Edge cases -->
+<section class="page">
+  <div class="top"><span class="mark">F</span><b>FreshCart</b><span class="sp"></span><span class="num">05 / 06</span></div>
+  <div>
+    <p class="k">When things go wrong</p>
+    <h2 style="margin-top:2mm">Every edge case is designed</h2>
+    <p class="lede" style="margin-top:3mm">A checkout is judged by how it fails. Each of these is a live scenario in the prototype.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6mm 5mm;justify-items:center">
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/07-slot-sold-out.jpg"></div><p class="cap"><b>Slot sold out.</b> The 3 nearest<br>times, best one picked</p></div>
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/08-card-declined.jpg"></div><p class="cap"><b>Card declined.</b> "Not charged"<br>first; the slot stays held</p></div>
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/09-offline.jpg"></div><p class="cap"><b>Offline.</b> Basket saved;<br>Pay waits for the network</p></div>
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/10-slow-network.jpg"></div><p class="cap"><b>Slow network.</b> "You won't<br>be charged twice"</p></div>
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/06-guest-validation.jpg"></div><p class="cap"><b>Form errors.</b> Focus jumps<br>to the first problem</p></div>
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/11-empty-basket.jpg"></div><p class="cap"><b>Empty basket.</b> Last week's<br>shop in one tap</p></div>
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/12-arabic-rtl.jpg"></div><p class="cap"><b>Arabic.</b> The whole flow<br>mirrors right to left</p></div>
+    <div><div class="phone" style="width:38mm"><img src="../../docs/screens/01-scenarios.jpg"></div><p class="cap"><b>Scenario picker.</b> Jump<br>into any flow</p></div>
+  </div>
+  <div class="foot"><span>FreshCart · checkout redesign</span><span class="m">Sachin Kamat</span></div>
+</section>
+
+<!-- 6 · Build, metrics, try it -->
+<section class="page">
+  <div class="top"><span class="mark">F</span><b>FreshCart</b><span class="sp"></span><span class="num">06 / 06</span></div>
+  <div>
+    <p class="k">Build and measure</p>
+    <h2 style="margin-top:2mm">How we'll know it worked</h2>
+  </div>
+
+  <div class="row" style="align-items:stretch">
+    <div class="card" style="flex:1.1;display:flex;flex-direction:column;gap:2mm">
+      <p class="k">North star</p>
+      <p style="font:600 28pt/1.05 Fraunces;letter-spacing:-.03em;margin-top:1mm">32% <span style="color:var(--muted);font-size:20pt">→</span> <span class="mark-hl">55%</span></p>
+      <p style="font-size:9pt;color:var(--ink6)">mobile checkout completion, shipped behind a 50/50 flag for two weeks</p>
+      <div style="border-top:1px dashed var(--rule);margin:2mm 0 1mm"></div>
+      <div class="leader"><span>Returning, median time to order</span><span class="d"></span><span class="m">&lt; 2 min</span></div>
+      <div class="leader"><span>Declined payments recovered</span><span class="d"></span><span class="m">&gt; 60%</span></div>
+      <div class="leader"><span>Slot conflicts recovered</span><span class="d"></span><span class="m">&gt; 80%</span></div>
+      <div class="leader"><span>Slot, fee and form tickets</span><span class="d"></span><span class="m">−50%</span></div>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:2.2mm">
+      <p class="k">How it's built</p>
+      <p style="font-size:9pt;line-height:1.5"><b>One React Native app</b> (Expo) ships as the Android APK and as the web prototype.</p>
+      <p style="font-size:9pt;line-height:1.5"><b>One shared core</b> holds pricing, slots, validation, English and Arabic copy, tokens and analytics. Totals are computed in exactly one place.</p>
+      <p style="font-size:9pt;line-height:1.5"><b>127 unit tests</b>, including contrast checks on every colour pair in light and dark.</p>
+      <p style="font-size:9pt;line-height:1.5"><b>Smooth on Android:</b> basket scroll at 60 fps, 2.7% janky frames.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="k">Built for everyone</p>
+    <div style="display:flex;flex-wrap:wrap;gap:2mm;margin-top:3mm">
+      <span class="chip">44 pt touch targets</span><span class="chip">Screen-reader announcements</span><span class="chip">Labels, autofill, the right keyboards</span>
+      <span class="chip">WCAG AA colours, unit-tested</span><span class="chip">Reduce motion respected</span><span class="chip">Arabic, right to left</span>
+      <span class="chip">Dark mode from the same tokens</span><span class="chip">Survives interruptions; cards never stored</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <p class="k">Left out on purpose, for now</p>
+      <span class="hand" style="font-size:12pt;transform:rotate(-2deg)">next, after a usability test</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 6mm;margin-top:2.5mm;font-size:9pt;line-height:1.45;color:var(--ink6)">
+      <p><b style="color:var(--ink)">Use my location:</b> needs a maps provider and permission design</p>
+      <p><b style="color:var(--ink)">Substitutions per item:</b> a separate flow from paying</p>
+      <p><b style="color:var(--ink)">Cash on delivery:</b> a payments decision; easy to add</p>
+      <p><b style="color:var(--ink)">A countdown on the held slot:</b> ticking clocks cause anxiety</p>
+      <p><b style="color:var(--ink)">Real payments and 3-D Secure:</b> the states are designed for them</p>
+      <p><b style="color:var(--ink)">Usability test:</b> the kit is ready; results aren't invented</p>
+    </div>
+  </div>
+
+  <div style="flex:1"></div>
+  <div class="note" style="background:var(--sky);display:flex;align-items:center;gap:6mm;padding:5mm 6mm;transform:rotate(-.6deg)">
+    <span class="tape"></span>
+    <img src="qr.svg" style="width:28mm;height:28mm;border-radius:2mm">
+    <div style="flex:1;display:flex;flex-direction:column;gap:2mm">
+      <span class="hand" style="font-size:15pt;color:var(--ink6)">try it yourself</span>
+      <p style="font:600 14pt Fraunces"><a href="https://freshcart-checkout-nu.vercel.app">freshcart-checkout-nu.vercel.app</a></p>
+      <div class="leader"><span>Android app</span><span class="d"></span><a class="m" style="font-size:8.5pt" href="https://freshcart-checkout-nu.vercel.app/downloads/FreshCart.apk">freshcart-checkout-nu.vercel.app/downloads/FreshCart.apk</a></div>
+      <div class="leader"><span>Code and docs</span><span class="d"></span><a class="m" style="font-size:8.5pt" href="https://github.com/codeKAMAT/FreshCart">github.com/codeKAMAT/FreshCart</a></div>
+      <p style="font-size:8.5pt;color:var(--ink6)">Test card 4242 4242 4242 4242 succeeds; 4000 0000 0000 0002 is declined.</p>
+    </div>
+  </div>
+  <div class="foot"><span>FreshCart is fictional. Product photos from Unsplash.</span><span class="m">Sachin Kamat · December 2026</span></div>
+</section>
+
+</body>
+</html>
