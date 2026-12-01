@@ -1,0 +1,22 @@
+{
+  "name": "freshcart",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FreshCart checkout redesign — AurelloAI case study",
+  "workspaces": [
+    "apps/web",
+    "apps/mobile",
+    "packages/core"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "test": "npm run test -w @freshcart/core",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck -w @freshcart/core && npm run typecheck -w web",
+    "mobile": "npm run start -w @freshcart/mobile"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
