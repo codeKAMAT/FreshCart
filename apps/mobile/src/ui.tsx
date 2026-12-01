@@ -30,9 +30,6 @@ import { C, useTheme, type Face, type Weight } from "./theme";
 
 export type IconName = ComponentProps<typeof Feather>["name"];
 
-/** Native Android ripples: instant touch feedback that doesn't wait for JS. */
-export const RIPPLE_LIGHT = "rgba(251, 248, 241, 0.2)";
-export const RIPPLE_INK = "rgba(28, 26, 22, 0.08)";
 
 const SQUIGGLE = require("../assets/squiggle.png");
 
@@ -196,7 +193,7 @@ export function Icon({ name, size = 20, color }: { name: IconName; size?: number
 
 export function IconButton({ icon, label, onPress, size = 22 }: { icon: IconName; label: string; onPress: () => void; size?: number }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} android_ripple={{ color: RIPPLE_INK, borderless: true, radius: 22 }} style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} android_ripple={{ color: C.rippleInk, borderless: true, radius: 22 }} style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}>
       <Icon name={icon} size={size} />
     </Pressable>
   );
@@ -289,7 +286,7 @@ export function Button({
   const palette: Record<Variant, { bg: string; fg: string; border?: string }> = {
     primary: { bg: C.ink, fg: C.surface },
     secondary: { bg: "transparent", fg: C.ink, border: C.ink },
-    wallet: { bg: C.black, fg: C.white },
+    wallet: { bg: C.black, fg: "#FFFFFF", border: C.walletBorder },
     ghost: { bg: "transparent", fg: C.ink },
   };
   const p = disabled ? { bg: C.paper2, fg: C.ink600 } : palette[variant];
@@ -308,8 +305,10 @@ export function Button({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? text}
       accessibilityState={{ busy: !!loading, disabled: !!disabled }}
-      android_ripple={{ color: variant === "primary" || variant === "wallet" ? RIPPLE_LIGHT : RIPPLE_INK, foreground: true }}
-      style={({ pressed }) => [
+      aria-busy={!!loading}
+      aria-disabled={!!disabled}
+      android_ripple={{ color: variant === "primary" || variant === "wallet" ? C.rippleLight : C.rippleInk, foreground: true }}
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
         {
           overflow: "hidden",
           minHeight: small || ghost ? 44 : 56,
@@ -319,8 +318,8 @@ export function Button({
           alignItems: "center",
           justifyContent: "center",
           gap: 10,
-          backgroundColor: p.bg,
-          borderWidth: "border" in p && p.border ? 1.5 : 0,
+          backgroundColor: hovered && !disabled && !loading ? (variant === "primary" ? C.inkHover : variant === "wallet" ? "#26231D" : C.hoverTint) : p.bg,
+          borderWidth: "border" in p && p.border ? (variant === "wallet" ? 1 : 1.5) : 0,
           borderColor: "border" in p ? p.border : undefined,
           transform: [{ scale: pressed && !loading && !disabled ? 0.98 : 1 }],
         },
@@ -328,7 +327,7 @@ export function Button({
         style,
       ]}
     >
-      {loading ? <ActivityIndicator color={p.fg} /> : icon ? <Icon name={icon} size={17} color={p.fg} /> : null}
+      {loading ? <ActivityIndicator aria-hidden importantForAccessibility="no-hide-descendants" color={p.fg} /> : icon ? <Icon name={icon} size={17} color={p.fg} /> : null}
       <Txt weight="semibold" size={size} color={p.fg} style={ghost ? { textDecorationLine: "underline", textDecorationColor: C.rule } : null}>
         {cut >= 0 ? (
           <>
@@ -367,7 +366,7 @@ export function TotalButton({
 }) {
   if (disabled) {
     return (
-      <View accessibilityRole="button" accessibilityState={{ disabled: true }} accessibilityLabel={disabledLabel ?? label} style={{ minHeight: 56, borderRadius: 999, backgroundColor: C.paper2, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 }}>
+      <View accessibilityRole="button" accessibilityState={{ disabled: true }} aria-disabled accessibilityLabel={disabledLabel ?? label} style={{ minHeight: 56, borderRadius: 999, backgroundColor: C.paper2, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 }}>
         <Icon name="wifi-off" size={18} color={C.ink600} />
         <Txt weight="semibold" size={16} color={C.ink600}>
           {disabledLabel ?? label}
@@ -383,14 +382,15 @@ export function TotalButton({
         onPress();
       }}
       accessibilityRole="button"
-      accessibilityLabel={loading ? loadingLabel : `${label}, ${amount}`}
+      accessibilityLabel={loading ? loadingLabel : undefined}
       accessibilityState={{ busy: !!loading }}
-      android_ripple={{ color: RIPPLE_LIGHT, foreground: true }}
-      style={({ pressed }) => ({
+      aria-busy={!!loading}
+      android_ripple={{ color: C.rippleLight, foreground: true }}
+      style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({
         overflow: "hidden",
         minHeight: 56,
         borderRadius: 999,
-        backgroundColor: C.ink,
+        backgroundColor: hovered && !loading ? C.inkHover : C.ink,
         paddingHorizontal: 22,
         flexDirection: "row",
         alignItems: "center",
@@ -401,7 +401,7 @@ export function TotalButton({
     >
       {loading ? (
         <>
-          <ActivityIndicator color={C.surface} />
+          <ActivityIndicator aria-hidden importantForAccessibility="no-hide-descendants" color={C.surface} />
           <Txt weight="semibold" size={16} color={C.surface}>
             {loadingLabel}
           </Txt>
@@ -432,8 +432,8 @@ export function ChangeButton({ onPress, label, accessibilityLabel }: { onPress: 
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      android_ripple={{ color: RIPPLE_INK, foreground: true }}
-      style={{ overflow: "hidden", minHeight: 44, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: C.rule, alignItems: "center", justifyContent: "center" }}
+      android_ripple={{ color: C.rippleInk, foreground: true }}
+      style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({ overflow: "hidden", minHeight: 44, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: hovered ? C.ink600 : C.rule, backgroundColor: hovered ? C.hoverTint : "transparent", alignItems: "center", justifyContent: "center" })}
     >
       <Txt size={13} weight="semibold">
         {label}
@@ -445,7 +445,7 @@ export function ChangeButton({ onPress, label, accessibilityLabel }: { onPress: 
 /** Underlined text action. */
 export function LinkText({ label, onPress, accessibilityLabel, pen, size = 14, dense }: { label: string; onPress: () => void; accessibilityLabel?: string; pen?: boolean; size?: number; dense?: boolean }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} hitSlop={dense ? 12 : 6} style={{ minHeight: dense ? 0 : 44, justifyContent: "center" }}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} hitSlop={dense ? 12 : 6} style={{ minHeight: 44, justifyContent: "center" }}>
       <Txt size={size} weight="semibold" style={{ textDecorationLine: "underline", textDecorationColor: pen ? C.redStroke : C.rule }}>
         {label}
       </Txt>
@@ -493,7 +493,7 @@ export function Screen({ header, footer, children, banner }: { header: ReactNode
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: C.bg, direction: rtl ? "rtl" : "ltr" }}>
       {header}
       {banner}
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 16 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 28, gap: 16 }} keyboardShouldPersistTaps="handled" tabIndex={Platform.OS === "web" ? 0 : undefined}>
         {children}
       </ScrollView>
       {footer}
@@ -603,7 +603,7 @@ export function Banner({ tone, title, body, shake }: { tone: Tone; title?: strin
     hold: { bg: C.sage, icon: "lock", ic: C.greenText, title: C.greenText, body: C.ink600 },
     warning: { bg: C.butter, icon: "clock", ic: C.gold, title: C.ink, body: C.ink600 },
     danger: { bg: C.blushSoft, border: C.blushBorder, icon: "alert-circle", ic: C.red, title: C.ink, body: C.ink600 },
-    offline: { bg: C.night, icon: "wifi-off", ic: C.surface, title: C.surface, body: C.nightText },
+    offline: { bg: C.night, icon: "wifi-off", ic: C.onNight, title: C.onNight, body: C.nightText },
   };
   const m = map[tone];
   const x = useRef(new Animated.Value(0)).current;
@@ -645,7 +645,15 @@ export const Field = forwardRef<
 >(function Field({ label, error, hint, valid, prefix, trailing, onFocus, onBlur, style, ...props }, ref) {
   const { fonts, rtl } = useTheme();
   const [focus, setFocus] = useState(false);
+  const [hover, setHover] = useState(false);
+  const inner = useRef<TextInputInstance | null>(null);
+  const disabled = props.editable === false;
   const bw = error || focus ? 2 : 1;
+  const setRef = (el: TextInputInstance | null) => {
+    inner.current = el;
+    if (typeof ref === "function") ref(el);
+    else if (ref) ref.current = el;
+  };
   return (
     <View style={{ gap: 6 }}>
       <Txt size={13} weight="semibold" importantForAccessibility="no">
@@ -654,13 +662,19 @@ export const Field = forwardRef<
       <View>
         {/* Highlighter glow around the field being typed in. */}
         {focus && !error ? <View pointerEvents="none" style={{ position: "absolute", top: -4, left: -4, right: -4, bottom: -4, borderRadius: 16, backgroundColor: C.focusGlow }} /> : null}
-        <View
+        <Pressable
+          accessible={false}
+          focusable={false}
+          disabled={disabled}
+          onPress={() => inner.current?.focus()}
+          onHoverIn={() => setHover(true)}
+          onHoverOut={() => setHover(false)}
           style={{
             minHeight: 50,
             borderWidth: bw,
-            borderColor: error ? C.red : focus ? C.ink : C.inputBorder,
+            borderColor: error ? C.red : focus ? C.ink : disabled ? C.rule : hover ? C.ink600 : C.inputBorder,
             borderRadius: 12,
-            backgroundColor: C.white,
+            backgroundColor: disabled ? C.paper2 : C.white,
             paddingHorizontal: 14 - bw,
             flexDirection: "row",
             alignItems: "center",
@@ -673,7 +687,7 @@ export const Field = forwardRef<
             </Txt>
           ) : null}
           <TextInput
-            ref={ref}
+            ref={setRef}
             accessibilityLabel={label}
             accessibilityHint={error ?? hint}
             placeholderTextColor={C.muted}
@@ -688,7 +702,7 @@ export const Field = forwardRef<
             }}
             {...props}
             style={[
-              { flex: 1, minHeight: 46 - bw * 2, paddingVertical: 0, fontSize: 16, fontFamily: fonts.regular, color: C.ink, writingDirection: rtl ? "rtl" : "ltr", textAlign: rtl ? "right" : "left" },
+              { flex: 1, minHeight: 46, paddingVertical: 0, fontSize: 16, fontFamily: fonts.regular, color: disabled ? C.muted : C.ink, writingDirection: rtl ? "rtl" : "ltr", textAlign: rtl ? "right" : "left" },
               // The field draws its own focus (ink border + highlighter glow), so drop the browser ring.
               // Chrome ignores a zero width while outline-style is "auto"; RN's types don't list "none".
               Platform.OS === "web" ? ({ outlineStyle: "none" } as unknown as TextStyle) : null,
@@ -696,7 +710,7 @@ export const Field = forwardRef<
             ]}
           />
           {valid && !error ? <Icon name="check" size={16} color={C.greenText} /> : trailing}
-        </View>
+        </Pressable>
       </View>
       {error ? (
         <Txt size={13} weight="semibold" color={C.red} accessibilityLiveRegion="polite" style={{ lineHeight: 18 }}>
@@ -713,33 +727,41 @@ export const Field = forwardRef<
 
 export function Chip({ label, selected, onPress, icon, pill }: { label: string; selected?: boolean; onPress: () => void; icon?: IconName; pill?: boolean }) {
   const fg = selected ? C.surface : pill ? C.ink600 : C.ink;
+  // Choices (Home/Work, emirates) are radios; one-off actions (suggestions, "Fill test card") are buttons.
+  const choice = selected !== undefined;
   return (
     <Pressable
       onPress={() => {
         void Haptics.selectionAsync();
         onPress();
       }}
-      accessibilityRole={pill ? "button" : "radio"}
-      accessibilityState={pill ? undefined : { checked: !!selected }}
-      hitSlop={pill ? 4 : 0}
-      android_ripple={{ color: selected ? RIPPLE_LIGHT : RIPPLE_INK, foreground: true }}
-      style={{
-        overflow: "hidden",
-        minHeight: pill ? 36 : 40,
-        paddingHorizontal: pill ? 12 : 16,
-        borderRadius: 999,
-        borderWidth: 1,
-        borderColor: selected ? C.ink : C.rule,
-        backgroundColor: selected ? C.ink : pill ? C.surface : "transparent",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 6,
-      }}
+      accessibilityRole={choice ? "radio" : "button"}
+      accessibilityState={choice ? { checked: !!selected } : undefined}
+      aria-checked={choice ? !!selected : undefined}
+      // The pressable is 44 px tall; the drawn chip inside stays compact.
+      style={{ minHeight: 44, justifyContent: "center" }}
     >
-      {icon ? <Icon name={icon} size={14} color={fg} /> : null}
-      <Txt size={pill ? 12 : 13} weight="semibold" color={fg}>
-        {label}
-      </Txt>
+      {({ hovered }: { pressed: boolean; hovered?: boolean }) => (
+        <View
+          style={{
+            overflow: "hidden",
+            minHeight: pill ? 36 : 40,
+            paddingHorizontal: pill ? 12 : 16,
+            borderRadius: 999,
+            borderWidth: 1,
+            borderColor: selected ? C.ink : hovered ? C.ink600 : C.rule,
+            backgroundColor: selected ? C.ink : hovered ? C.hoverTint : pill ? C.surface : "transparent",
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+          }}
+        >
+          {icon ? <Icon name={icon} size={14} color={fg} /> : null}
+          <Txt size={pill ? 12 : 13} weight="semibold" color={fg}>
+            {label}
+          </Txt>
+        </View>
+      )}
     </Pressable>
   );
 }
