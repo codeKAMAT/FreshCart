@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { Animated, BackHandler, Easing, Platform, View } from "react-native";
+import { Feather } from "@expo/vector-icons";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Animated, BackHandler, Easing, Platform, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { NavContext, nextStep, prevStep, type Nav } from "./nav";
 import { Onboarding } from "./onboarding";
@@ -8,7 +9,7 @@ import { ConfirmationScreen, PaymentScreen, ReviewScreen } from "./screens-pay";
 import { analytics } from "./services";
 import { useCheckout, useDemo, type Step } from "./store";
 import { C, useTheme } from "./theme";
-import { useReduceMotion } from "./ui";
+import { PortalHost, useReduceMotion } from "./ui";
 
 /** Guards mirror the web app: you can only land on steps you've unlocked. */
 function guard(s: Step): Step {
@@ -31,16 +32,90 @@ export function AppShell() {
   const insets = useSafeAreaInsets();
   const screen = useDemo((s) => s.screen);
   const exit = useDemo((s) => s.exit);
+  const { width, height } = useWindowDimensions();
+  const [host, setHost] = useState<unknown>(null);
+  const hostRef = useCallback((el: unknown) => {
+    if (el) setHost(el);
+  }, []);
   const app = (
     <View style={{ flex: 1, width: "100%", backgroundColor: C.bg, paddingTop: insets.top }}>
       {screen === "onboarding" ? <Onboarding /> : <CheckoutFlow onExit={exit} />}
     </View>
   );
-  // On the web build, keep a phone-width column on big screens.
   if (Platform.OS !== "web") return app;
+  const content = <PortalHost.Provider value={host}>{app}</PortalHost.Provider>;
+  // On a phone the web build fills the screen; on wider screens it sits inside a phone frame.
+  if (width < 640) {
+    return (
+      <View style={{ flex: 1, alignItems: "center", backgroundColor: C.paper2 }}>
+        <View ref={hostRef} style={{ flex: 1, width: "100%", maxWidth: 480, overflow: "hidden", boxShadow: "0 0 40px rgba(28, 26, 22, 0.14)" }}>
+          {content}
+        </View>
+      </View>
+    );
+  }
   return (
-    <View style={{ flex: 1, alignItems: "center", backgroundColor: C.paper2 }}>
-      <View style={{ flex: 1, width: "100%", maxWidth: 480, overflow: "hidden", boxShadow: "0 0 40px rgba(28, 26, 22, 0.14)" }}>{app}</View>
+    <PhoneFrame width={width} height={height} screenRef={hostRef}>
+      {content}
+    </PhoneFrame>
+  );
+}
+
+/* ---------- Desktop phone frame (web only) ---------- */
+
+const SCREEN_W = 390;
+const SCREEN_H = 844;
+const BEZEL = 12;
+const FRAME_W = SCREEN_W + BEZEL * 2;
+const FRAME_H = SCREEN_H + BEZEL * 2;
+const EDGE = "#2E2A24";
+
+/** An iPhone-sized frame with side buttons, a status bar, the dynamic island and a home indicator. */
+function PhoneFrame({ width, height, screenRef, children }: { width: number; height: number; screenRef: (el: unknown) => void; children: ReactNode }) {
+  // Shrink to fit short windows; never enlarge.
+  const scale = Math.min(1, (height - 48) / FRAME_H, (width - 48) / FRAME_W);
+  const side = (pos: "left" | "right", top: number, h: number) => (
+    <View style={{ position: "absolute", [pos]: -3, top, width: 4, height: h, borderRadius: 2, backgroundColor: EDGE }} />
+  );
+  return (
+    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", overflow: "hidden", backgroundColor: C.paper2 }}>
+      <View style={{ width: FRAME_W, height: FRAME_H, transform: [{ scale }] }}>
+        {side("left", 168, 30)}
+        {side("left", 220, 60)}
+        {side("left", 292, 60)}
+        {side("right", 250, 96)}
+        <View style={{ flex: 1, padding: BEZEL, borderRadius: 64, backgroundColor: C.ink, boxShadow: `0 0 0 2px ${EDGE}, 0 40px 80px -30px rgba(28, 26, 22, 0.55)` }}>
+          <View ref={screenRef} style={{ flex: 1, borderRadius: 52, overflow: "hidden", backgroundColor: C.bg }}>
+            <StatusBarMock />
+            <View style={{ flex: 1 }}>{children}</View>
+            <View pointerEvents="none" style={{ position: "absolute", bottom: 8, left: "50%", marginLeft: -67, width: 134, height: 5, borderRadius: 3, backgroundColor: C.ink }} />
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function StatusBarMock() {
+  const dim = "rgba(28, 26, 22, 0.4)";
+  return (
+    <View importantForAccessibility="no-hide-descendants" style={{ height: 50, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 34, backgroundColor: C.bg }}>
+      <Text style={{ fontFamily: "Geist_600SemiBold", fontSize: 15, color: C.ink }}>9:41</Text>
+      <View style={{ position: "absolute", top: 11, left: "50%", marginLeft: -61, width: 122, height: 35, borderRadius: 20, backgroundColor: C.black }} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 2 }}>
+          {[4, 6, 8, 10].map((h) => (
+            <View key={h} style={{ width: 3, height: h, borderRadius: 1, backgroundColor: C.ink }} />
+          ))}
+        </View>
+        <Feather name="wifi" size={14} color={C.ink} />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 1 }}>
+          <View style={{ width: 24, height: 12, borderRadius: 4, borderWidth: 1, borderColor: dim, padding: 1.5 }}>
+            <View style={{ width: "80%", height: "100%", borderRadius: 2, backgroundColor: C.ink }} />
+          </View>
+          <View style={{ width: 2, height: 4, borderRadius: 1, backgroundColor: dim }} />
+        </View>
+      </View>
     </View>
   );
 }
