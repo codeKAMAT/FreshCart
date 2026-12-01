@@ -25,7 +25,7 @@ import {
 } from "@freshcart/core";
 import * as Haptics from "expo-haptics";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AccessibilityInfo, Pressable, ScrollView, View, type TextInputInstance } from "react-native";
+import { AccessibilityInfo, Platform, Pressable, ScrollView, View, type TextInputInstance, type TextInputProps } from "react-native";
 import { useNav } from "./nav";
 import { analytics, api, loadSlots, scenarioStore } from "./services";
 import { useCheckout, useSlots, useT, useTotals } from "./store";
@@ -55,8 +55,6 @@ import {
   Tag,
   TotalButton,
   Txt,
-  RIPPLE_INK,
-  RIPPLE_LIGHT,
 } from "./ui";
 
 /** First name for the handwritten notes: Sara when returning, otherwise what the guest typed. */
@@ -187,14 +185,14 @@ export function CartScreen() {
 /** Outlined pill stepper. Minus at 1 removes the line (its label says so). */
 function Stepper({ qty, name, onChange }: { qty: number; name: string; onChange: (q: number) => void }) {
   const t = useT();
-  const btn = { width: 42, height: 41, alignItems: "center" as const, justifyContent: "center" as const };
+  const btn = { width: 44, height: 44, alignItems: "center" as const, justifyContent: "center" as const };
   const tap = (q: number) => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     onChange(q);
   };
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", height: 44, borderRadius: 999, borderWidth: 1.5, borderColor: C.ink }}>
-      <Pressable style={btn} android_ripple={{ color: RIPPLE_INK, borderless: true, radius: 20 }} accessibilityRole="button" accessibilityLabel={qty <= 1 ? t.cart.remove(name) : t.cart.decrease(name)} onPress={() => tap(qty - 1)}>
+    <View style={{ flexDirection: "row", alignItems: "center", height: 47, borderRadius: 999, borderWidth: 1.5, borderColor: C.ink }}>
+      <Pressable style={btn} android_ripple={{ color: C.rippleInk, borderless: true, radius: 20 }} accessibilityRole="button" accessibilityLabel={qty <= 1 ? t.cart.remove(name) : t.cart.decrease(name)} onPress={() => tap(qty - 1)}>
         <Icon name="minus" size={15} />
       </Pressable>
       <Bump value={qty}>
@@ -202,7 +200,7 @@ function Stepper({ qty, name, onChange }: { qty: number; name: string; onChange:
           {qty}
         </Txt>
       </Bump>
-      <Pressable style={btn} android_ripple={{ color: RIPPLE_INK, borderless: true, radius: 20 }} accessibilityRole="button" accessibilityLabel={t.cart.increase(name)} onPress={() => tap(Math.min(qty + 1, 10))}>
+      <Pressable style={btn} android_ripple={{ color: C.rippleInk, borderless: true, radius: 20 }} accessibilityRole="button" accessibilityLabel={t.cart.increase(name)} onPress={() => tap(Math.min(qty + 1, 10))}>
         <Icon name="plus" size={15} />
       </Pressable>
     </View>
@@ -234,7 +232,7 @@ function PromoCard() {
   }
   if (!open) {
     return (
-      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityState={{ expanded: false }} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44, paddingHorizontal: 4, alignSelf: "flex-start" }}>
+      <Pressable onPress={() => setOpen(true)} accessibilityRole="button" accessibilityState={{ expanded: false }} aria-expanded={false} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44, paddingHorizontal: 4, alignSelf: "flex-start" }}>
         <Icon name="tag" size={17} color={C.red} />
         <Txt size={14} weight="semibold" color={C.ink600} style={{ textDecorationLine: "underline", textDecorationColor: C.rule }}>
           {t.cart.promoToggle}
@@ -289,14 +287,16 @@ function EmptyCart() {
     <Screen header={<Header brand onBack={nav.exit} backLabel={t.v4.scenarios} />}>
       <Hero title={t.cart.emptyTitle} squiggle sub={t.v4.emptyBody} />
       <StickyNote color={C.butter} rotate={-1} style={{ alignSelf: "stretch", marginHorizontal: 4, marginTop: 6, paddingVertical: 14 }}>
-        <Hand rotate={0}>{t.v5.emptyNote}</Hand>
+        <Hand rotate={0} color={C.redOnNote}>
+          {t.v5.emptyNote}
+        </Hand>
         <View style={{ flexDirection: "row", gap: 8, marginTop: 10 }} importantForAccessibility="no-hide-descendants">
           {lastLines.slice(0, 5).map((l) => {
             const p = PRODUCT_BY_ID[l.productId];
             return p ? <Photo key={l.productId} product={p} size={46} /> : null;
           })}
           {lastLines.length > 5 ? (
-            <View style={{ width: 46, height: 46, borderRadius: 10, backgroundColor: C.tape, alignItems: "center", justifyContent: "center" }}>
+            <View style={{ width: 46, height: 46, borderRadius: 10, backgroundColor: C.surface, alignItems: "center", justifyContent: "center" }}>
               <Txt weight="bold" size={13} color={C.ink600}>{`+${lastLines.length - 5}`}</Txt>
             </View>
           ) : null}
@@ -324,6 +324,8 @@ function EmptyCart() {
 /* ---------- Delivery details ---------- */
 
 const ORDER: (keyof Address)[] = ["fullName", "phone", "email", "area", "building", "unit"];
+/** Area or community is a sub-locality: HTML calls it address-level3, Android autofill calls it dependent locality. */
+const AREA_AUTOCOMPLETE = (Platform.OS === "web" ? "address-level3" : "postal-address-dependent-locality") as TextInputProps["autoComplete"];
 
 export function DeliveryScreen() {
   const t = useT();
@@ -417,7 +419,7 @@ export function DeliveryScreen() {
             <Chip key={em} pill label={t.delivery.emirates[em]} selected={v.emirate === em} onPress={() => setV((p) => ({ ...p, emirate: em }))} />
           ))}
         </ScrollView>
-        <Field label={t.delivery.area} {...bind("area")} autoComplete="address-line2" autoCapitalize="words" placeholder={t.delivery.areaHint} returnKeyType="next" onSubmitEditing={() => refs.current.building?.focus()} />
+        <Field label={t.delivery.area} {...bind("area")} autoComplete={AREA_AUTOCOMPLETE} autoCapitalize="words" placeholder={t.delivery.areaHint} returnKeyType="next" onSubmitEditing={() => refs.current.building?.focus()} />
         {v.area.length > 1 && !DUBAI_AREAS.includes(v.area) ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
             {DUBAI_AREAS.filter((a) => a.toLowerCase().includes(v.area.toLowerCase()))
@@ -429,7 +431,7 @@ export function DeliveryScreen() {
         ) : null}
         {/* One column: side-by-side fields broke when a label wrapped (long labels, Arabic, large text). */}
         <Field label={t.delivery.building} {...bind("building")} placeholder={t.v4.buildingHint} autoComplete="address-line1" textContentType="streetAddressLine1" autoCapitalize="words" returnKeyType="next" onSubmitEditing={() => refs.current.unit?.focus()} />
-        <Field label={t.delivery.unit} {...bind("unit")} placeholder={t.v4.unitHint} textContentType="streetAddressLine2" returnKeyType="next" onSubmitEditing={() => refs.current.notes?.focus()} />
+        <Field label={t.delivery.unit} {...bind("unit")} placeholder={t.v4.unitHint} autoComplete="address-line2" textContentType="streetAddressLine2" returnKeyType="next" onSubmitEditing={() => refs.current.notes?.focus()} />
         <Field
           ref={(el) => {
             refs.current.notes = el;
@@ -438,6 +440,7 @@ export function DeliveryScreen() {
           value={v.notes}
           onChangeText={(x) => setV((p) => ({ ...p, notes: x }))}
           placeholder={t.delivery.notesHint}
+          autoComplete="off"
           returnKeyType="done"
         />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -561,7 +564,7 @@ export function SlotScreen() {
       {status === "ready" ? (
         <>
           <SectionLabel style={{ marginHorizontal: 2, marginBottom: -6 }}>{t.v4.chooseDay}</SectionLabel>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }} accessibilityRole="tablist">
             {days.map((d) => {
               const on = d.date === activeDay;
               const full = d.soldOut;
@@ -574,8 +577,8 @@ export function SlotScreen() {
                   }}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: on }}
-                  android_ripple={{ color: on ? RIPPLE_LIGHT : RIPPLE_INK, foreground: true }}
-                  accessibilityLabel={`${dayName(d, locale, t)} ${formatDayMonth(d.date, locale)}${full ? `, ${t.slot.dayFull}` : ""}`}
+                  aria-selected={on}
+                  android_ripple={{ color: on ? C.rippleLight : C.rippleInk, foreground: true }}
                   style={{ overflow: "hidden", width: 72, height: 64, borderRadius: 14, alignItems: "center", justifyContent: "center", gap: 1, backgroundColor: on ? C.ink : full ? C.paper2 : C.surface, borderWidth: on || full ? 0 : 1, borderColor: C.line }}
                 >
                   <Txt size={12} weight="semibold" color={on ? C.surface : C.muted}>
@@ -638,8 +641,9 @@ function SlotTile({ slot, selected, earliest, usual, onPress }: { slot: Delivery
       onPress={onPress}
       accessibilityRole="radio"
       accessibilityState={{ checked: selected, disabled: full }}
-      android_ripple={{ color: RIPPLE_INK, foreground: true }}
-      accessibilityLabel={`${window}${full ? `, ${t.slot.full}` : tag ? `, ${tag.text}` : ""}`}
+      aria-checked={selected}
+      aria-disabled={full}
+      android_ripple={{ color: C.rippleInk, foreground: true }}
       style={{
         overflow: "hidden",
         flexBasis: "46%",
@@ -710,7 +714,7 @@ export function SoldOutSheet({
       {conflict ? (
         <>
           <StickyNote color={C.butter} rotate={-1.4} style={{ alignSelf: "stretch", marginHorizontal: 6, marginTop: 6, paddingVertical: 14 }}>
-            <Hand rotate={0} size={20}>
+            <Hand rotate={0} size={20} color={C.redOnNote}>
               {name ? t.v5.sorry(name) : t.v5.sorryGuest}
             </Hand>
             <Txt face="display" size={22} accessibilityRole="header" style={{ marginTop: 4 }}>
@@ -732,7 +736,8 @@ export function SoldOutSheet({
                   }}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: on }}
-                  android_ripple={{ color: RIPPLE_INK, foreground: true }}
+                  aria-checked={on}
+                  android_ripple={{ color: C.rippleInk, foreground: true }}
                   style={{ overflow: "hidden", minHeight: 62, borderRadius: 14, paddingHorizontal: on ? 15 : 16, flexDirection: "row", alignItems: "center", gap: 12, borderWidth: on ? 2 : 1, borderColor: on ? C.ink : C.rule, backgroundColor: C.surface }}
                 >
                   <Radio checked={on} />

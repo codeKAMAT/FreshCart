@@ -234,6 +234,7 @@ export function TrackingScreen() {
                     }}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: n === rating }}
+                    aria-checked={n === rating}
                     accessibilityLabel={tr.rateLabel(n)}
                     style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: on ? C.butter : "transparent", borderWidth: on ? 0 : 1, borderColor: C.rule }}
                   >

@@ -86,7 +86,7 @@ function PhoneFrame({ width, height, screenRef, children }: { width: number; hei
         {side("left", 220, 60)}
         {side("left", 292, 60)}
         {side("right", 250, 96)}
-        <View style={{ flex: 1, padding: BEZEL, borderRadius: 64, backgroundColor: C.ink, boxShadow: `0 0 0 2px ${EDGE}, 0 40px 80px -30px rgba(28, 26, 22, 0.55)` }}>
+        <View style={{ flex: 1, padding: BEZEL, borderRadius: 64, backgroundColor: "#1C1A16", boxShadow: `0 0 0 2px ${EDGE}, 0 40px 80px -30px rgba(28, 26, 22, 0.55)` }}>
           <View ref={screenRef} style={{ flex: 1, borderRadius: 52, overflow: "hidden", backgroundColor: C.bg }}>
             <StatusBarMock />
             <View style={{ flex: 1 }}>{children}</View>
@@ -99,7 +99,7 @@ function PhoneFrame({ width, height, screenRef, children }: { width: number; hei
 }
 
 function StatusBarMock() {
-  const dim = "rgba(28, 26, 22, 0.4)";
+  const dim = C.muted;
   return (
     <View importantForAccessibility="no-hide-descendants" style={{ height: 50, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 34, backgroundColor: C.bg }}>
       <Text style={{ fontFamily: "Geist_600SemiBold", fontSize: 15, color: C.ink }}>9:41</Text>

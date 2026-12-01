@@ -60,7 +60,6 @@ import {
   Tag,
   Txt,
   useReduceMotion,
-  RIPPLE_INK,
 } from "./ui";
 
 const WALLET = Platform.OS === "ios" ? "Apple Pay" : "Google Pay";
@@ -143,7 +142,7 @@ function usePay() {
 
 function BrandBadge({ brand }: { brand: string }) {
   return (
-    <View style={{ height: 20, paddingHorizontal: 5, borderRadius: 4, borderWidth: 1, borderColor: C.rule, backgroundColor: C.white, justifyContent: "center" }}>
+    <View style={{ height: 20, paddingHorizontal: 5, borderRadius: 4, borderWidth: 1, borderColor: C.rule, backgroundColor: "#FFFFFF", justifyContent: "center" }}>
       <Txt size={10} weight="heavy" color="#1A1F71">
         {brand.toUpperCase()}
       </Txt>
@@ -154,7 +153,7 @@ function BrandBadge({ brand }: { brand: string }) {
 function WalletBadge() {
   return (
     <View style={{ width: 34, height: 22, borderRadius: 5, backgroundColor: C.black, alignItems: "center", justifyContent: "center" }}>
-      <Icon name="smartphone" size={13} color={C.white} />
+      <Icon name="smartphone" size={13} color="#FFFFFF" />
     </View>
   );
 }
@@ -318,7 +317,7 @@ export function PaymentScreen() {
         </View>
         <CardForm v={v} setV={setV} show={submitted} cleared={!!message} />
         <Rule />
-        <Pressable onPress={() => setSave(!save)} accessibilityRole="switch" accessibilityState={{ checked: save }} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 }}>
+        <Pressable onPress={() => setSave(!save)} accessibilityRole="switch" accessibilityState={{ checked: save }} aria-checked={save} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 }}>
           <View style={{ flex: 1 }}>
             <Txt weight="semibold" size={14}>
               {t.v4.saveCard}
@@ -438,7 +437,8 @@ export function ReviewScreen() {
         }}
         accessibilityRole="radio"
         accessibilityState={{ checked: on }}
-        android_ripple={{ color: RIPPLE_INK }}
+        aria-checked={on}
+        android_ripple={{ color: C.rippleInk }}
         style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12 }}
       >
         <View style={{ width: 40, alignItems: "center" }}>{badge}</View>
@@ -518,8 +518,9 @@ export function ReviewScreen() {
               onPress={() => setMethods(!methods)}
               accessibilityRole="button"
               accessibilityState={{ expanded: methods }}
+              aria-expanded={methods}
               accessibilityLabel={`${t.common.change} ${t.v5.payWith}`}
-              android_ripple={{ color: RIPPLE_INK, foreground: true }}
+              android_ripple={{ color: C.rippleInk, foreground: true }}
               style={{ overflow: "hidden", minHeight: 44, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: methods ? C.ink : C.rule, alignItems: "center", justifyContent: "center" }}
             >
               <Txt size={13} weight="semibold">
@@ -647,7 +648,7 @@ export function ConfirmationScreen() {
       <Txt face="mono" size={13} color={dim ? C.muted : C.ink} numberOfLines={1} style={{ flexShrink: 1 }}>
         {label}
       </Txt>
-      <Leader color="#DDD4C3" />
+      <Leader color={C.receiptDots} />
       <Txt face="mono" size={13} color={dim ? C.muted : C.ink}>
         {value}
       </Txt>
@@ -713,7 +714,7 @@ export function ConfirmationScreen() {
                 borderWidth: 3,
                 borderColor: C.red,
                 borderRadius: 8,
-                opacity: stamp.interpolate({ inputRange: [0, 0.6, 1], outputRange: [0, 0.85, 0.85] }),
+                opacity: stamp.interpolate({ inputRange: [0, 0.6, 1], outputRange: [0, 1, 1] }),
                 transform: [{ rotate: "-10deg" }, { scale: stamp.interpolate({ inputRange: [0, 0.6, 1], outputRange: [1.8, 0.94, 1] }) }],
               }}
             >

@@ -106,10 +106,10 @@ export function TrackMap({ stage, label }: { stage: number; label: string }) {
           </Hand>
           <View style={{ position: "absolute", left: 0.44 * w + ROAD / 2, top: 0, width: 0.3 * w - ROAD, height: 0.24 * H - ROAD / 2, backgroundColor: C.sage }} />
           {[0.52, 0.6, 0.67].map((x, i) => (
-            <View key={x} style={{ position: "absolute", left: x * w, top: (i % 2 ? 0.1 : 0.05) * H, width: 12, height: 12, borderRadius: 6, backgroundColor: "#B9D3A8" }} />
+            <View key={x} style={{ position: "absolute", left: x * w, top: (i % 2 ? 0.1 : 0.05) * H, width: 12, height: 12, borderRadius: 6, backgroundColor: C.mapTree }} />
           ))}
           {BUILDINGS.map(([x, y, bw, bh]) => (
-            <View key={`${x}-${y}`} style={{ position: "absolute", left: x * w, top: y * H, width: bw * w, height: bh * H, borderRadius: 4, backgroundColor: "#E2D9C7" }} />
+            <View key={`${x}-${y}`} style={{ position: "absolute", left: x * w, top: y * H, width: bw * w, height: bh * H, borderRadius: 4, backgroundColor: C.mapBuilding }} />
           ))}
           {STREETS.map(([x1, y1, x2, y2]) => (
             <View
@@ -131,7 +131,7 @@ export function TrackMap({ stage, label }: { stage: number; label: string }) {
             const base = flat ? { left: a[0] - 2, top: a[1] - 2, height: 4 } : { left: a[0] - 2, top: a[1] - 2, width: 4 };
             return (
               <View key={i} importantForAccessibility="no-hide-descendants">
-                <View style={[{ position: "absolute", borderRadius: 2, backgroundColor: "rgba(138, 130, 115, 0.45)" }, base, flat ? { width: len + 4 } : { height: len + 4 }]} />
+                <View style={[{ position: "absolute", borderRadius: 2, backgroundColor: C.routeFaint }, base, flat ? { width: len + 4 } : { height: len + 4 }]} />
                 <Animated.View style={[{ position: "absolute", borderRadius: 2, backgroundColor: C.ink }, base, flat ? { width: grow } : { height: grow }]} />
               </View>
             );
@@ -167,12 +167,12 @@ export function TrackMap({ stage, label }: { stage: number; label: string }) {
                   ],
                 }}
               >
-                <Animated.View style={{ position: "absolute", width: 36, height: 36, borderRadius: 18, backgroundColor: C.highlight, opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.5, 0] }), transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 2] }) }] }} />
-                <View style={{ width: 36, height: 36, borderRadius: 18, borderWidth: 2, borderColor: C.ink, backgroundColor: C.highlight, alignItems: "center", justifyContent: "center" }}>
+                <Animated.View style={{ position: "absolute", width: 36, height: 36, borderRadius: 18, backgroundColor: C.marker, opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.5, 0] }), transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 2] }) }] }} />
+                <View style={{ width: 36, height: 36, borderRadius: 18, borderWidth: 2, borderColor: "#1C1A16", backgroundColor: C.marker, alignItems: "center", justifyContent: "center" }}>
                   <Image source={SCOOTER} style={{ width: 22, height: 22 }} accessibilityIgnoresInvertColors />
                 </View>
               </Animated.View>
-              <View style={{ position: "absolute", top: 10, right: 10 }}>
+              <View style={{ position: "absolute", top: 10, right: 10, borderRadius: 999, backgroundColor: C.surface }}>
                 <Tag tone="green" dot label={tr.live} />
               </View>
             </>
