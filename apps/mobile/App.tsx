@@ -13,11 +13,20 @@ import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AppShell } from "./src/flow";
 import { ThemeProvider } from "./src/theme";
 
 void SplashScreen.preventAutoHideAsync();
+
+// Web: react-native-web pressables keep a focus ring after a mouse or touch
+// press. Hide it then, but keep it for keyboard users (:focus-visible).
+if (Platform.OS === "web" && typeof document !== "undefined") {
+  const style = document.createElement("style");
+  style.textContent = "[tabindex]:focus:not(:focus-visible){outline:none !important}";
+  document.head.appendChild(style);
+}
 
 export default function App() {
   const [loaded, error] = useFonts({
