@@ -1,6 +1,5 @@
 import { tokens, type Locale } from "@freshcart/core";
 import { Fragment, createContext, createElement, useContext, useMemo, type ReactNode } from "react";
-import { useColorScheme } from "react-native";
 import { usePrefs } from "./store";
 
 /** Translucent overlays and app-only colours that sit on top of the core palette. */
@@ -107,8 +106,7 @@ const ThemeContext = createContext<ThemeValue>(LATIN);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const locale = usePrefs((s) => s.locale);
   const pref = usePrefs((s) => s.theme);
-  const system = useColorScheme();
-  const dark = pref === "dark" || (pref === "system" && system === "dark");
+  const dark = pref === "dark";
   // Swap the live palette before anything below renders with it.
   if ((C.bg === DARK.bg) !== dark) Object.assign(C, dark ? DARK : LIGHT);
   const value = useMemo<ThemeValue>(() => ({ c: C, rtl: locale === "ar", locale, fonts: locale === "ar" ? FONTS.arabic : FONTS.latin, dark }), [locale, dark]);

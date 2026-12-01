@@ -36,7 +36,7 @@ export const EMPTY_ADDRESS: Address = {
 
 interface Prefs {
   locale: Locale;
-  theme: "system" | "light" | "dark";
+  theme: "light" | "dark";
   setLocale: (l: Locale) => void;
   setTheme: (t: Prefs["theme"]) => void;
 }
@@ -45,11 +45,21 @@ export const usePrefs = create<Prefs>()(
   persist(
     (set) => ({
       locale: "en",
-      theme: "system",
+      // Light by default; dark only when the shopper picks it.
+      theme: "light",
       setLocale: (locale) => set({ locale }),
       setTheme: (theme) => set({ theme }),
     }),
-    { name: "freshcart-prefs", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "freshcart-prefs",
+      storage: createJSONStorage(() => AsyncStorage),
+      // v0 stored "system" by default; anything but an explicit dark choice becomes light.
+      version: 1,
+      migrate: (state) => {
+        const s = (state ?? {}) as Partial<Prefs> & { theme?: string };
+        return { ...s, theme: s.theme === "dark" ? "dark" : "light" } as Prefs;
+      },
+    },
   ),
 );
 

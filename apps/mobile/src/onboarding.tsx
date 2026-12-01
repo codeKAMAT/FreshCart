@@ -118,7 +118,7 @@ function LanguageSwitch() {
   );
 }
 
-/** Light / dark toggle. It overrides the system setting; the choice is remembered. */
+/** Light / dark toggle. The app starts light; the choice is remembered. */
 function ThemeToggle() {
   const t = useT();
   const { dark } = useTheme();
