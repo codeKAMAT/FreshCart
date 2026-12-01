@@ -21,6 +21,7 @@ export type AnalyticsEvent =
   | { name: "payment_submitted"; method: string; attempt: number }
   | { name: "payment_failed"; reason: string; attempt: number }
   | { name: "order_placed"; orderId: string; total: number; msFromStart: number; persona: "returning" | "guest"; express: boolean }
+  | { name: "tracking_viewed"; orderId: string }
   | { name: "checkout_backgrounded"; step: CheckoutStep }
   | { name: "checkout_resumed"; step: CheckoutStep; awayMs: number }
   | { name: "account_created_post_purchase" };
