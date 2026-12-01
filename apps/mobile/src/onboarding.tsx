@@ -1,11 +1,12 @@
 import { PRODUCT_BY_ID, SAMPLE_CART, generateSlots, type Locale } from "@freshcart/core";
 import * as Haptics from "expo-haptics";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Animated, Easing, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { analytics, api, scenarioStore } from "./services";
 import { useCheckout, useDemo, usePrefs, useSlots, useT, type ScenarioId } from "./store";
 import { C, useTheme } from "./theme";
-import { Brand, Hand, Hero, Icon, Photo, RIPPLE_INK, SectionLabel, StickyNote, Txt, type IconName } from "./ui";
+import { Brand, Hand, Hero, Icon, Photo, RIPPLE_INK, SectionLabel, StickyNote, Txt, useReduceMotion, type IconName } from "./ui";
 
 type Item = { id: ScenarioId; icon: IconName; tint: string };
 
@@ -40,24 +41,61 @@ export function startScenario(id: ScenarioId) {
 }
 
 /**
- * English | عربي switch. Each label is set in its own script's font, and the
- * chosen language is filled in ink, so the current state is always visible.
+ * English | عربي switch. An ink thumb springs between the two options and the
+ * labels swap colour, so the change is felt as well as seen. It always reads
+ * left to right, so the option you tapped stays under your finger.
  */
 function LanguageSwitch() {
   const t = useT();
   const locale = usePrefs((s) => s.locale);
   const setLocale = usePrefs((s) => s.setLocale);
+  const reduce = useReduceMotion();
+  const [box, setBox] = useState<Partial<Record<Locale, { x: number; w: number }>>>({});
+  const pos = useRef(new Animated.Value(locale === "ar" ? 1 : 0)).current;
   const options: { value: Locale; label: string; font: string }[] = [
     { value: "en", label: "English", font: "Geist_600SemiBold" },
     { value: "ar", label: "عربي", font: "IBMPlexSansArabic_600SemiBold" },
   ];
+
+  useEffect(() => {
+    const to = locale === "ar" ? 1 : 0;
+    if (reduce) {
+      pos.setValue(to);
+      return;
+    }
+    // Width and position can't run on the native driver; it's one small view.
+    Animated.spring(pos, { toValue: to, friction: 8, tension: 110, useNativeDriver: false }).start();
+  }, [locale, reduce, pos]);
+
+  const en = box.en;
+  const ar = box.ar;
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={t.picker.language} style={{ flexDirection: "row", padding: 3, borderRadius: 999, borderWidth: 1, borderColor: C.rule, backgroundColor: C.surface }}>
-      {options.map((o) => {
+    <View accessibilityRole="radiogroup" accessibilityLabel={t.picker.language} style={{ direction: "ltr", flexDirection: "row", padding: 3, borderRadius: 999, borderWidth: 1, borderColor: C.rule, backgroundColor: C.surface }}>
+      {en && ar ? (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: "absolute",
+            top: 3,
+            bottom: 3,
+            left: pos.interpolate({ inputRange: [0, 1], outputRange: [en.x, ar.x] }),
+            width: pos.interpolate({ inputRange: [0, 1], outputRange: [en.w, ar.w] }),
+            borderRadius: 999,
+            backgroundColor: C.ink,
+          }}
+        />
+      ) : null}
+      {options.map((o, i) => {
         const on = locale === o.value;
+        // Ink label on paper when idle, paper label on the ink thumb when chosen.
+        const color = pos.interpolate({ inputRange: [0, 1], outputRange: i === 0 ? [C.surface, C.ink600] : [C.ink600, C.surface] });
         return (
           <Pressable
             key={o.value}
+            onLayout={(e) => {
+              const { x, width } = e.nativeEvent.layout;
+              setBox((b) => (b[o.value]?.x === x && b[o.value]?.w === width ? b : { ...b, [o.value]: { x, w: width } }));
+            }}
             onPress={() => {
               if (on) return;
               void Haptics.selectionAsync();
@@ -67,9 +105,10 @@ function LanguageSwitch() {
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
             accessibilityLabel={o.label}
-            style={{ minHeight: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: "center", backgroundColor: on ? C.ink : "transparent" }}
+            // Until the options are measured, the chosen one carries its own ink fill.
+            style={{ minHeight: 36, paddingHorizontal: 14, borderRadius: 999, justifyContent: "center", backgroundColor: en && ar ? "transparent" : on ? C.ink : "transparent" }}
           >
-            <Text style={{ fontFamily: o.font, fontSize: 13, color: on ? C.surface : C.ink600 }}>{o.label}</Text>
+            <Animated.Text style={{ fontFamily: o.font, fontSize: 13, color: en && ar ? color : on ? C.surface : C.ink600 }}>{o.label}</Animated.Text>
           </Pressable>
         );
       })}
@@ -82,13 +121,42 @@ export function Onboarding() {
   const insets = useSafeAreaInsets();
   const t = useT();
   const p = t.picker;
-  const { rtl } = useTheme();
+  const { rtl, locale } = useTheme();
+  const reduce = useReduceMotion();
+  const swap = useRef(new Animated.Value(1)).current;
+  const prev = useRef(locale);
+  // Arabic arrives from the left, English from the right.
+  const from = locale === "ar" ? -24 : 24;
 
-  const Row = ({ item }: { item: Item }) => {
+  // When the language changes, the new copy paints hidden and then cascades in,
+  // top to bottom.
+  useLayoutEffect(() => {
+    if (prev.current === locale) return;
+    prev.current = locale;
+    if (reduce) return;
+    swap.setValue(0);
+    const id = requestAnimationFrame(() => {
+      Animated.timing(swap, { toValue: 1, duration: 700, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [locale, reduce, swap]);
+
+  /** Style for the k-th block of the cascade. */
+  const enter = (k: number) => {
+    const a = Math.min(k * 0.05, 0.55);
+    const range = { inputRange: [0, a, a + 0.45], extrapolate: "clamp" as const };
+    return {
+      opacity: swap.interpolate({ ...range, outputRange: [0, 0, 1] }),
+      transform: [{ translateX: swap.interpolate({ ...range, outputRange: [from, from, 0] }) }],
+    };
+  };
+
+  const Row = ({ item, k }: { item: Item; k: number }) => {
     const s = p.scenarios[item.id];
     const happy = "tag" in s;
     const tag = "tag" in s ? s.tag : p.edgeTag;
     return (
+      <Animated.View style={enter(k)}>
       <Pressable
         onPress={() => {
           void Haptics.selectionAsync();
@@ -119,41 +187,48 @@ export function Onboarding() {
         </View>
         <Icon name="chevron-right" size={18} color={C.muted} />
       </Pressable>
+      </Animated.View>
     );
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg, direction: rtl ? "rtl" : "ltr" }}>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: Math.max(insets.bottom, 16) + 8, gap: 12 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10, height: 48 }}>
-          <Brand />
+        {/* The header stays put, so the switch doesn't jump away from your finger. */}
+        <View style={{ direction: "ltr", flexDirection: "row", alignItems: "center", gap: 10, height: 48 }}>
+          <Animated.View style={enter(0)}>
+            <Brand />
+          </Animated.View>
           <View style={{ flex: 1 }} />
           <LanguageSwitch />
         </View>
 
-        <View style={{ marginTop: 10 }}>
+        <Animated.View style={[{ marginTop: 10 }, enter(1)]}>
           <Hero title={p.title} size={34} squiggle sub={p.sub} />
-        </View>
-        <View style={{ flexDirection: "row", gap: 8, marginVertical: 4 }} importantForAccessibility="no-hide-descendants">
+        </Animated.View>
+        <Animated.View style={[{ flexDirection: "row", gap: 8, marginVertical: 4 }, enter(2)]} importantForAccessibility="no-hide-descendants">
           {SAMPLE_CART.slice(0, 6).map((l) => {
             const pr = PRODUCT_BY_ID[l.productId];
             return pr ? <Photo key={l.productId} product={pr} size={46} /> : null;
           })}
-        </View>
+        </Animated.View>
 
-        <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 6 }}>
+        <Animated.View style={[{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 6 }, enter(3)]}>
           <SectionLabel>{p.happy}</SectionLabel>
           <Hand size={19} rotate={-3}>
             {p.startHere}
           </Hand>
-        </View>
-        {HAPPY.map((i) => (
-          <Row key={i.id} item={i} />
+        </Animated.View>
+        {HAPPY.map((i, n) => (
+          <Row key={i.id} item={i} k={4 + n} />
         ))}
-        <SectionLabel style={{ marginTop: 10 }}>{p.edges}</SectionLabel>
-        {EDGES.map((i) => (
-          <Row key={i.id} item={i} />
+        <Animated.View style={enter(6)}>
+          <SectionLabel style={{ marginTop: 10 }}>{p.edges}</SectionLabel>
+        </Animated.View>
+        {EDGES.map((i, n) => (
+          <Row key={i.id} item={i} k={7 + n} />
         ))}
+        <Animated.View style={enter(12)}>
         <StickyNote color={C.sky} rotate={0.8} style={{ alignSelf: "stretch", marginTop: 14, marginHorizontal: 4 }}>
           <Hand color={C.ink600} rotate={0} size={19}>
             {p.testCards}
@@ -165,6 +240,7 @@ export function Onboarding() {
             {p.anyExpiry}
           </Txt>
         </StickyNote>
+        </Animated.View>
       </ScrollView>
     </View>
   );
