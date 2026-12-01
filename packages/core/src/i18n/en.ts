@@ -227,6 +227,8 @@ export const en = {
     title: "Checkout, redesigned",
     sub: "Pick a scenario to walk through. Everything is live: tap, type and pay. The back arrow on the basket brings you here.",
     language: "Language",
+    toDark: "Switch to dark mode",
+    toLight: "Switch to light mode",
     happy: "Happy paths",
     edges: "Edge cases",
     startHere: "start here ↓",
