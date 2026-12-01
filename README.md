@@ -6,16 +6,17 @@
 
 | | |
 |---|---|
-| **Live prototype** | **[codekamat.github.io/FreshCart](https://codekamat.github.io/FreshCart/)**. Best on a phone. It opens on a scenario picker covering every flow. |
-| **Case study** | **[docs/CASE-STUDY.md](docs/CASE-STUDY.md)**: problem, audit, flow, design decisions, edge cases, metrics, trade-offs |
-| **Android app** | **[Download the APK](https://github.com/codeKAMAT/FreshCart/releases/latest)**. The same React Native app, native on Android. |
+| **Live prototype** | **[freshcart-checkout-nu.vercel.app](https://freshcart-checkout-nu.vercel.app)**. Best on a phone; on a laptop it opens inside a phone frame. It starts on a scenario picker covering every flow. |
+| **Case study** | **[Case study (PDF, 6 pages)](docs/FreshCart-Case-Study.pdf)**: problem, audit, flow, design, edge cases, metrics, trade-offs |
+| **Android app** | **[Download the APK](https://freshcart-checkout-nu.vercel.app/downloads/FreshCart.apk)** (34 MB). The same React Native app, native on Android. Allow installs from your browser when Android asks. |
 | **More docs** | [Full UX audit](docs/ux-audit.md) · [Analytics plan](docs/analytics-plan.md) · [Usability test kit](docs/usability-test.md) · [Live-tweak guide](docs/live-tweak-guide.md) |
 
 <p>
-  <img src="docs/screens/02-basket.jpg" width="200" alt="Basket">
-  <img src="docs/screens/04-review-pay.jpg" width="200" alt="Review and pay">
-  <img src="docs/screens/07-slot-sold-out.jpg" width="200" alt="Slot sold out">
-  <img src="docs/screens/05-order-placed.jpg" width="200" alt="Order placed">
+  <img src="docs/screens/02-basket.jpg" width="160" alt="Basket">
+  <img src="docs/screens/04-review-pay.jpg" width="160" alt="Review and pay">
+  <img src="docs/screens/07-slot-sold-out.jpg" width="160" alt="Slot sold out">
+  <img src="docs/screens/05-order-placed.jpg" width="160" alt="Order placed">
+  <img src="docs/screens/13-track-order.jpg" width="160" alt="Track order">
 </p>
 
 ## TL;DR
@@ -26,6 +27,7 @@
 - **Slots that can't fail late:** day chips and slot tiles instead of a 42-item dropdown, full slots disabled, a 15-minute hold, and a bottom sheet with the 3 nearest times if a slot sells out at the last second.
 - **Forms that help:** UAE-shaped fields (no postcode), persistent labels, correct `autocomplete` and `inputmode`, and specific error messages shown when you leave a field.
 - **Every edge case is designed:** empty basket, sold-out slot, declined card, offline and slow network.
+- **After paying:** a receipt with the delivery time, then order tracking with a hand-drawn map, the rider's route and four clear stages.
 - **Quality:**
   - WCAG 2.1 AA colours (contrast is unit-tested), 44 pt targets;
   - screen-reader announcements;
@@ -39,7 +41,7 @@ The prototype opens on a **scenario picker**:
 
 | Scenario | What you'll see |
 |---|---|
-| Sara · returning shopper | Basket → Review and pay → Order placed |
+| Sara · returning shopper | Basket → Review and pay → Order placed → Track my order (map and rider) |
 | New guest | Delivery details (try Continue with the form empty) → Time → Payment |
 | Empty basket | "Order again": last week's shop in one tap |
 | Slot sells out | The slot is taken while paying, and a sheet offers the nearest times |
@@ -58,9 +60,9 @@ packages/core/     framework-agnostic domain shared by every app
   i18n/            typed English and Arabic copy (a missing Arabic key is a type error)
   mockApi.ts       latency, offline, decline and slot-race simulation
   analytics.ts     typed event schema (= the analytics plan)
-apps/mobile/       FINAL app: React Native (Expo SDK 58). Android APK and the web export behind the live link
+apps/mobile/       FINAL app: React Native (Expo SDK 58). Android APK and the web build behind the live link (Vercel)
 apps/web/          earlier Next.js prototype and long-form case-study site (first design direction)
-docs/              case study, audit, analytics plan, usability test kit, screenshots
+docs/              case study (PDF), audit, analytics plan, usability test kit, screenshots
 ```
 
 ## Run it
@@ -94,5 +96,5 @@ Ship behind a 50/50 flag for two weeks. Details are in [docs/analytics-plan.md](
 
 - Product photos: [Unsplash](https://unsplash.com) (Unsplash License).
 - Illustrations in the earlier prototype: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT).
-- Fonts (OFL): Fraunces, Geist, Geist Mono, Caveat and IBM Plex Sans Arabic in the app; Mona Sans in the earlier web prototype. Icons: Feather/Lucide (MIT/ISC).
+- Fonts (OFL): Fraunces, Geist, Geist Mono, Caveat and IBM Plex Sans Arabic in the app; Mona Sans in the earlier web prototype. Icons: Feather/Lucide (MIT/ISC); the scooter on the tracking map is from Material Design Icons by Pictogrammers.
 - FreshCart is fictional. The Arabic copy is a draft and would need a native copywriter's review before production.
