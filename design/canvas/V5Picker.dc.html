@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scenario picker · Paper and pen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&amp;family=Fraunces:opsz,wght@9..144,500..700&amp;family=Geist+Mono:wght@400..600&amp;family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1A16}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #1C1A16;outline-offset:2px}
+.v5-sc{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1px solid #E3DCCD;background:#FBF8F1;text-decoration:none;color:#1C1A16;transition:transform 120ms ease}
+.v5-sc:active{transform:scale(0.985)}
+.v5-ic{width:44px;height:44px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.v5-t{font-size:15px;line-height:20px;font-weight:600}
+.v5-b{margin:2px 0 0;font-size:12px;line-height:17px;color:#6B6457}
+.v5-tag{padding:1px 8px;border-radius:999px;font-size:11px;line-height:16px;font-weight:600}
+.v5-hp{background:#1C1A16;color:#FBF8F1;border:1px solid #1C1A16}
+.v5-ed{background:#EBE4D6;color:#4F493F;border:1px solid #D4CBB8}
+.v5-k{margin:0;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6B6457}
+</style>
+</helmet>
+<div style="width: 390px; height: 1240px; box-sizing: border-box; background: #F3EEE4; font-family: Geist, system-ui, sans-serif; color: #1C1A16; display: flex; flex-direction: column; gap: 12px; padding: 16px">
+
+<div style="display: flex; align-items: center; gap: 10px; height: 48px">
+<span style="width: 32px; height: 32px; border-radius: 8px; background: #1C1A16; color: #FBF8F1; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 17px; transform: rotate(-5deg)">F</span>
+<span style="font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em">FreshCart</span>
+<span style="flex: 1"></span>
+<a href="V5Arabic.dc.html" aria-label="Switch the checkout to Arabic" style="min-height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 20px; border: 1px solid #D4CBB8; background: #FBF8F1; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-decoration: none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4F493F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>English · عربي</a>
+</div>
+
+<div style="margin-top: 10px; padding: 0 2px">
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em">Checkout, redesigned</h1>
+<svg aria-hidden="true" width="150" height="12" viewBox="0 0 150 12" fill="none" style="display: block; margin-top: 2px"><path d="M2 8 C 30 2, 55 11, 80 6 S 125 3, 148 7" stroke="#E4472B" stroke-width="3" stroke-linecap="round"/></svg>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 21px; color: #4F493F">Pick a scenario to walk through. Everything is live: tap, type and pay. The back arrow on the basket brings you here.</p>
+</div>
+
+<div aria-hidden="true" style="display: flex; gap: 8px; margin: 4px 0">
+<img src="/_blob/852bc13f5b92f85dbfb77334277d105f" alt="" style="width: 46px; height: 46px; border-radius: 10px; border: 1px solid #E3DCCD; object-fit: cover">
+<img src="/_blob/9d7fd1272cdba4ba99bc44dc2898b15b" alt="" style="width: 46px; height: 46px; border-radius: 10px; border: 1px solid #E3DCCD; object-fit: cover">
+<img src="/_blob/53810995d6c4ba9c6f7b2b9cf8f0bbc7" alt="" style="width: 46px; height: 46px; border-radius: 10px; border: 1px solid #E3DCCD; object-fit: cover">
+<img src="/_blob/1456a5acb310c81ade560659b1010d91" alt="" style="width: 46px; height: 46px; border-radius: 10px; border: 1px solid #E3DCCD; object-fit: cover">
+<img src="/_blob/e487f73964aecbfbf2f71f439a9b9c97" alt="" style="width: 46px; height: 46px; border-radius: 10px; border: 1px solid #E3DCCD; object-fit: cover">
+<img src="/_blob/bdb564f653c812a367234adf0e91576a" alt="" style="width: 46px; height: 46px; border-radius: 10px; border: 1px solid #E3DCCD; object-fit: cover">
+</div>
+
+<div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 6px">
+<p class="v5-k">Happy paths</p>
+<span style="font-family: Caveat, cursive; font-size: 19px; line-height: 20px; font-weight: 700; color: #C23A20; transform: rotate(-3deg)">start here ↓</span>
+</div>
+<a class="v5-sc" href="V5Basket.dc.html">
+<span class="v5-ic" style="background: #D5E6C9"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+<span style="flex: 1"><span style="display: flex; align-items: center; gap: 8px"><span class="v5-t">Sara · returning shopper</span><span class="v5-tag v5-hp">2 taps</span></span><p class="v5-b">Saved address, usual slot and card. Basket → Pay.</p></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+<a class="v5-sc" href="V5Details.dc.html">
+<span class="v5-ic" style="background: #D3E2F4"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg></span>
+<span style="flex: 1"><span style="display: flex; align-items: center; gap: 8px"><span class="v5-t">New guest</span><span class="v5-tag v5-hp">3 steps</span></span><p class="v5-b">No account needed. Details → time → payment, with live validation.</p></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+
+<p class="v5-k" style="margin-top: 10px">Edge cases</p>
+<a class="v5-sc" href="V5Empty.dc.html">
+<span class="v5-ic" style="background: #EBE4D6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+<span style="flex: 1"><span style="display: flex; align-items: center; gap: 8px"><span class="v5-t">Empty basket</span><span class="v5-tag v5-ed">Edge</span></span><p class="v5-b">Bring last week's shop back in one tap.</p></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+<a class="v5-sc" href="V5SoldOut.dc.html">
+<span class="v5-ic" style="background: #FFE8A1"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+<span style="flex: 1"><span style="display: flex; align-items: center; gap: 8px"><span class="v5-t">Slot sells out</span><span class="v5-tag v5-ed">Edge</span></span><p class="v5-b">Someone takes the last spot while Sara pays. A sheet offers the nearest times.</p></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+<a class="v5-sc" href="V5Declined.dc.html">
+<span class="v5-ic" style="background: #FFD5C7"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
+<span style="flex: 1"><span style="display: flex; align-items: center; gap: 8px"><span class="v5-t">Card declined</span><span class="v5-tag v5-ed">Edge</span></span><p class="v5-b">The bank says no. Clear message, nothing charged, retry works.</p></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+<a class="v5-sc" href="V5Offline.dc.html">
+<span class="v5-ic" style="background: #EBE4D6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg></span>
+<span style="flex: 1"><span style="display: flex; align-items: center; gap: 8px"><span class="v5-t">Offline</span><span class="v5-tag v5-ed">Edge</span></span><p class="v5-b">The connection drops. The basket stays safe and Pay waits for the network.</p></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+<a class="v5-sc" href="V5Slow.dc.html">
+<span class="v5-ic" style="background: #FFE8A1"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1C1A16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+<span style="flex: 1"><span style="display: flex; align-items: center; gap: 8px"><span class="v5-t">Slow network</span><span class="v5-tag v5-ed">Edge</span></span><p class="v5-b">Payment takes a while. Clear progress and a no-double-charge promise.</p></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6457" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</a>
+
+<div style="position: relative; margin: 14px 4px 0; padding: 12px 16px; border-radius: 3px; background: #D3E2F4; transform: rotate(0.8deg); box-shadow: 0 8px 16px -10px rgba(28, 26, 22, 0.45)">
+<span aria-hidden="true" style="position: absolute; top: -8px; left: 50%; width: 54px; height: 16px; margin-left: -27px; background: rgba(251, 248, 241, 0.72); transform: rotate(2deg)"></span>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 19px; line-height: 21px; font-weight: 700; color: #4F493F">test cards</p>
+<p style="margin: 4px 0 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; line-height: 19px">4242 4242 4242 4242 → succeeds<br>4000 0000 0000 0002 → declined</p>
+<p style="margin: 2px 0 0; font-size: 12px; line-height: 17px; color: #4F493F">Any future expiry and any CVC.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

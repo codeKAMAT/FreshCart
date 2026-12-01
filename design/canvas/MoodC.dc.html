@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Dimensional</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A42}a:hover{color:#08602F}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0B7A42;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F6F4; font-family: Figtree, system-ui, sans-serif; color: #222222; display: flex; flex-direction: column; overflow: hidden; font-variant-numeric: tabular-nums">
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0">
+<button type="button" aria-label="Back to shop" style="width: 44px; height: 44px; border: 1px solid #EBEBEB; padding: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button type="button" aria-label="Help" style="width: 44px; height: 44px; border: 1px solid #EBEBEB; padding: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 12px 16px 16px; overflow: hidden">
+<div>
+<h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -0.03em">Basket</h1>
+<p style="margin: 2px 0 0; font-size: 15px; line-height: 22px; color: #6A6A6A">11 items, ready when you are</p>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 12px; border-radius: 28px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 14px 30px -14px rgba(0, 0, 0, 0.22)">
+<img src="/_blob/8e1aefaa2f8178a1dbc87dca35cf815f" alt="" style="width: 76px; height: 76px; margin: -16px 0; object-fit: contain; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.16))">
+<div style="flex: 1">
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #6A6A6A">Earliest delivery</p>
+<p style="margin: 0; font-size: 23px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em">Today, 4 – 6 PM</p>
+</div>
+</div>
+
+<div role="list" aria-label="Items in your basket" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="4">
+<div role="listitem" style="display: flex; flex-direction: column; padding: 10px 10px 12px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 12px 26px -16px rgba(0, 0, 0, 0.24)">
+<span style="height: 104px; border-radius: 20px; background: {{item.tint}}; display: flex; align-items: center; justify-content: center"><img src="{{item.img}}" alt="" style="width: 78px; height: 78px; object-fit: contain; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.16))"></span>
+<span style="margin: 10px 4px 0; font-size: 15px; line-height: 20px; font-weight: 700">{{item.name}}</span>
+<span style="margin: 0 4px; font-size: 13px; line-height: 18px; color: #6A6A6A">{{item.unit}} · <span style="font-weight: 700; color: #222222">{{item.price}}</span></span>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin-top: 10px; border-radius: 999px; background: #F1F1EF">
+<button type="button" aria-label="{{item.minusLabel}}" style="width: 44px; height: 44px; border: 0; padding: 0; border-radius: 999px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<span style="font-size: 15px; font-weight: 800">{{item.qty}}</span>
+<button type="button" aria-label="{{item.plusLabel}}" style="width: 44px; height: 44px; border: 0; padding: 0; border-radius: 999px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="width: 32px; height: 32px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button>
+</div>
+</div>
+</sc-for>
+</div>
+</main>
+
+<footer style="flex-shrink: 0; padding: 12px 16px 22px; background: #FFFFFF; border-top: 1px solid #EBEBEB">
+<a href="#" style="height: 58px; padding: 0 8px 0 24px; border-radius: 999px; background: #0B7A42; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 18px -8px rgba(0, 0, 0, 0.35)">Checkout<span style="height: 42px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; color: #0B7A42; display: flex; align-items: center; font-size: 15px; font-weight: 800">AED 154.15</span></a>
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 16px; color: #6A6A6A">Includes delivery, service fees and VAT</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Hass avocados', 'Pack of 2', 12.5, 1, '/_blob/6ffbb1317e6b30fa8534e95c1fe3985e', '#EAF4DC'],
+      ['Bananas', '1 kg', 6.95, 2, '/_blob/9d8b8ecff139a7dbf95eaabf66e0cc12', '#FFF5CF'],
+      ['Fresh full-fat milk', '2 L', 11.5, 2, '/_blob/761abec5eee9224e4429685687c00aee', '#EAF0F7'],
+      ['Free-range eggs', '12 pack', 16.75, 1, '/_blob/3477230b5380c415ff8af687dd9fc7dd', '#FBEEDB']
+    ];
+    const money = (n) => 'AED ' + n.toFixed(2);
+    return {
+      items: rows.map(([name, unit, price, qty, img, tint]) => ({
+        name, unit, img, tint, qty,
+        price: money(price * qty),
+        minusLabel: (qty === 1 ? 'Remove ' : 'Decrease ') + name,
+        plusLabel: 'Increase ' + name
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

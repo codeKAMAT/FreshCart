@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Playful market</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#12824C}a:hover{color:#0D6A3D}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #12824C;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF8EE; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1D1B16; display: flex; flex-direction: column; overflow: hidden; font-variant-numeric: tabular-nums">
+
+<header style="display: flex; align-items: center; gap: 10px; padding: 14px 16px 6px">
+<button type="button" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 9px; border: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(29, 27, 22, 0.06), 0 4px 12px rgba(29, 27, 22, 0.06); font-size: 14px; font-weight: 700; cursor: pointer">
+<span style="width: 28px; height: 28px; border-radius: 999px; background: #E3F5E9; color: #12824C; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+Dubai Marina
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<span style="flex: 1"></span>
+<button type="button" aria-label="Help" style="width: 44px; height: 44px; border: 0; padding: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(29, 27, 22, 0.06), 0 4px 12px rgba(29, 27, 22, 0.06); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 10px 16px 16px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 800; letter-spacing: -0.03em">Your basket</h1>
+<span style="padding: 4px 11px; border-radius: 999px; background: #FF8A3D; font-size: 13px; line-height: 18px; font-weight: 800">11 items</span>
+</div>
+
+<div style="position: relative; min-height: 108px; box-sizing: border-box; padding: 18px 120px 18px 20px; border-radius: 26px; background: #FFE27A; overflow: hidden">
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 700; color: #5A4800">Arriving today</p>
+<p style="margin: 2px 0; font-size: 30px; line-height: 34px; font-weight: 800; letter-spacing: -0.03em">4 – 6 PM</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #5A4800">Pick your slot at checkout</p>
+<img src="/_blob/8e1aefaa2f8178a1dbc87dca35cf815f" alt="" style="position: absolute; right: -4px; bottom: -14px; width: 132px; height: 132px; object-fit: contain">
+</div>
+
+<ul aria-label="Items in your basket" style="list-style: none; margin: 0; padding: 2px 14px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(29, 27, 22, 0.05), 0 10px 28px rgba(29, 27, 22, 0.07); overflow: hidden">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 0; margin-top: -1px; border-top: 1px solid #F4EEE3">
+<span style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 18px; background: {{item.tint}}; display: flex; align-items: center; justify-content: center"><img src="{{item.img}}" alt="" style="width: 44px; height: 44px; object-fit: contain"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 15px; line-height: 20px; font-weight: 700">{{item.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6B645A">{{item.unit}}</span>
+<span style="margin-top: 2px; font-size: 15px; line-height: 20px; font-weight: 800">{{item.price}}</span>
+</div>
+<div style="display: flex; align-items: center; flex-shrink: 0; height: 44px; border-radius: 14px; background: #12824C; color: #FFFFFF">
+<button type="button" aria-label="{{item.minusLabel}}" style="width: 40px; height: 44px; border: 0; padding: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{item.one}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></sc-if>
+<sc-if value="{{item.many}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></sc-if>
+</button>
+<span style="min-width: 16px; text-align: center; font-size: 15px; font-weight: 800">{{item.qty}}</span>
+<button type="button" aria-label="{{item.plusLabel}}" style="width: 40px; height: 44px; border: 0; padding: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+</div>
+</li>
+</sc-for>
+</ul>
+</main>
+
+<footer style="flex-shrink: 0; padding: 12px 16px 20px; background: #FFFFFF; border-radius: 26px 26px 0 0; box-shadow: 0 -8px 24px rgba(29, 27, 22, 0.08)">
+<a href="#" style="height: 58px; padding: 0 10px; border-radius: 18px; background: #12824C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 800">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: #FFFFFF; color: #12824C; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">11</span>
+<span style="flex: 1">Checkout</span>
+<span style="display: flex; align-items: center; gap: 6px; padding-right: 8px">AED 154.15 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #6B645A">Includes AED 20 delivery and service fees. No surprises later.</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Hass avocados', 'Pack of 2', 12.5, 1, '/_blob/6ffbb1317e6b30fa8534e95c1fe3985e', '#E6F2D4'],
+      ['Bananas', '1 kg', 6.95, 2, '/_blob/9d8b8ecff139a7dbf95eaabf66e0cc12', '#FFF4C7'],
+      ['Fresh full-fat milk', '2 L', 11.5, 2, '/_blob/761abec5eee9224e4429685687c00aee', '#EAF0F7'],
+      ['Free-range eggs', '12 pack', 16.75, 1, '/_blob/3477230b5380c415ff8af687dd9fc7dd', '#FBEEDB'],
+      ['Sourdough loaf', '600 g', 14, 1, '/_blob/485f48ab24c26b7ccf71cd1258a869e1', '#F6E6D3']
+    ];
+    const money = (n) => 'AED ' + n.toFixed(2);
+    return {
+      items: rows.map(([name, unit, price, qty, img, tint]) => ({
+        name, unit, img, tint, qty,
+        price: money(price * qty),
+        one: qty === 1, many: qty > 1,
+        minusLabel: (qty === 1 ? 'Remove ' : 'Decrease ') + name,
+        plusLabel: 'Increase ' + name
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

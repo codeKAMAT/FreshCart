@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline · Quick commerce</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0C7C3B}a:hover{color:#09652F}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0C7C3B;outline-offset:2px}
+@keyframes fcDrop{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F6FA; font-family: Manrope, system-ui, sans-serif; color: #1C1C1C; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+
+<header style="flex-shrink: 0; height: 56px; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px; background: #FFFFFF">
+<button type="button" aria-label="Back to basket" style="width: 44px; height: 44px; border: 0; padding: 0; border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<span style="font-size: 17px; font-weight: 800">Review and pay</span>
+</header>
+
+<div role="status" style="flex-shrink: 0; display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: #1C1C1C; color: #FFFFFF; animation: fcDrop 320ms ease both">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>
+<div>
+<p style="margin: 0; font-size: 14px; line-height: 19px; font-weight: 800">You're offline</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #D5D9E0">Your basket and details are saved on this phone. We'll reconnect by ourselves.</p>
+</div>
+</div>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 12px">
+<section aria-label="Delivery" style="background: #FFFFFF; border-radius: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #E9F6EE; color: #0C7C3B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 800">Wed, 2 Dec · 6 – 8 PM</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #696E79">We'll confirm this slot when you're back online</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-top: 1px solid #F0F2F5">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: #F4F6FA; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 800">Marina Heights Tower, Apt 1204</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #696E79">Dubai Marina</span></span>
+</div>
+</section>
+<section aria-label="Bill summary" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span>Items (11)</span><span style="font-weight: 700">AED 134.15</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span>Delivery and service fees</span><span style="font-weight: 700">AED 20.00</span></div>
+<div style="border-top: 1px dashed #D9DDE4"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 800">To pay</span><span style="font-size: 18px; font-weight: 800">AED 154.15</span></div>
+</section>
+</main>
+
+<footer style="flex-shrink: 0; padding: 12px 12px 20px; background: #FFFFFF; box-shadow: 0 -6px 20px rgba(28, 28, 28, 0.08)">
+<button type="button" disabled="{{ true }}" style="width: 100%; height: 56px; border: 0; border-radius: 12px; background: #DDE1E7; color: #4B5260; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="m2 2 20 20"/></svg>Waiting for connection</button>
+<p style="margin: 8px 0 0; text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #696E79">Pay unlocks the moment you're back online</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

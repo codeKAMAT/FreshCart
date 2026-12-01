@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foundations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B6633}a:hover{color:#08532A}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1240px; box-sizing: border-box; padding: 56px; background: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #13201A; display: flex; flex-direction: column; gap: 40px; font-variant-numeric: tabular-nums">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<h1 style="margin: 0; font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em">Foundations</h1>
+<p style="margin: 6px 0 0; font-size: 16px; line-height: 24px; color: #56635B">FreshCart checkout · clean light grocery · v1</p>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 20px; color: #56635B; text-align: right">Every text colour passes WCAG 2.1 AA on the surface it sits on. Ratios shown are against white unless noted.</p>
+</div>
+
+<section aria-labelledby="colour-title" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="colour-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Colour</h2>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{swatches}}" as="sw" hint-placeholder-count="18">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="height: 72px; border-radius: 12px; background: {{sw.hex}}; border: 1px solid rgba(19, 32, 26, 0.08)"></span>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 20px; font-weight: 700">{{sw.name}}</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #56635B">{{sw.hex}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #3F4A43">{{sw.use}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px">
+<section aria-labelledby="type-title" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="type-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Type scale</h2>
+<span style="font-size: 13px; font-weight: 600; color: #56635B">Plus Jakarta Sans · Arabic: IBM Plex Sans Arabic</span>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E2E7E0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 30px; line-height: 38px; font-weight: 800; letter-spacing: -0.02em">Order placed</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Display · 30/38 · 800</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em">Where should we deliver?</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Title · 26/32 · 800</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 17px; line-height: 24px; font-weight: 700">Order summary</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Heading · 17/24 · 700</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 16px; line-height: 24px; font-weight: 500">6 – 8 PM · Sara Haddad</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Body · 16/24 · 500 · inputs never below 16</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 15px; line-height: 22px; font-weight: 400">Subtotal · 11 items</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Body S · 15/22 · 400–700</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 14px; line-height: 20px; font-weight: 600">Mobile number</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Label · 14/20 · 600</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #56635B">We'll text you when your driver is close.</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Caption · 13/18 · 500</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E2E7E0"><span style="font-size: 12px; line-height: 16px; font-weight: 700">FULL · STEP 2 OF 3</span><span style="font-size: 12px; font-weight: 600; color: #56635B; white-space: nowrap">Micro · 12/16 · 700</span></div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #56635B">Prices use tabular figures so totals line up and never jump while they change.</p>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 32px">
+<section aria-labelledby="space-title" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="space-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Spacing · 4 px base</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{spaces}}" as="sp" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="width: 64px; font-size: 13px; font-weight: 700">{{sp.name}}</span>
+<span style="width: 40px; font-size: 13px; color: #56635B">{{sp.px}}</span>
+<span style="height: 12px; width: {{sp.bar}}; border-radius: 3px; background: #0F7B3F"></span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="radius-title" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="radius-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Radius</h2>
+<div style="display: flex; gap: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 64px; height: 64px; border-radius: 6px; background: #E7F4EC; border: 1.5px solid #0F7B3F"></span><span style="font-size: 12px; font-weight: 600; color: #56635B">6 · checkbox</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 64px; height: 64px; border-radius: 12px; background: #E7F4EC; border: 1.5px solid #0F7B3F"></span><span style="font-size: 12px; font-weight: 600; color: #56635B">12 · input</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 64px; height: 64px; border-radius: 16px; background: #E7F4EC; border: 1.5px solid #0F7B3F"></span><span style="font-size: 12px; font-weight: 600; color: #56635B">16 · button</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 64px; height: 64px; border-radius: 20px; background: #E7F4EC; border: 1.5px solid #0F7B3F"></span><span style="font-size: 12px; font-weight: 600; color: #56635B">20 · card</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 64px; height: 64px; border-radius: 999px; background: #E7F4EC; border: 1.5px solid #0F7B3F"></span><span style="font-size: 12px; font-weight: 600; color: #56635B">pill · chips</span></div>
+</div>
+</section>
+
+<section aria-labelledby="touch-title" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="touch-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 700">Touch and elevation</h2>
+<div style="display: flex; gap: 24px; align-items: center">
+<span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1.5px dashed #0F7B3F; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #0B6633">44</span>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #3F4A43">Every tap target is at least 44 × 44. The primary action is 56 tall and sits in the bottom bar, in reach of a thumb.</p>
+</div>
+<div style="display: flex; gap: 24px; align-items: center">
+<span style="width: 120px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #FFFFFF; border-top: 1px solid #E2E7E0; box-shadow: 0 -6px 20px rgba(19, 32, 26, 0.10)"></span>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #3F4A43">One shadow only, for the sticky bottom bar. Cards use a 1 px line instead.</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (name, hex, use) => ({ name, hex, use });
+    const spaces = [4, 8, 12, 16, 20, 24, 32, 48].map((v, i) => ({
+      name: 'space-' + (i + 1),
+      px: v + ' px',
+      bar: (v * 4) + 'px'
+    }));
+    return {
+      spaces,
+      swatches: [
+        sw('Leaf 600', '#0F7B3F', 'Primary · white text 5.4:1'),
+        sw('Leaf 700', '#0B6633', 'Links, hover · 7.1:1'),
+        sw('Leaf 800', '#08532A', 'Pressed'),
+        sw('Leaf 100', '#CDEBD8', 'Focus halo'),
+        sw('Leaf 50', '#E7F4EC', 'Selected and tip fills'),
+        sw('Citrus 300', '#FFC94D', '"Your usual" badge · ink 11:1'),
+        sw('Ink 900', '#13201A', 'Text · 16.8:1'),
+        sw('Ink 700', '#3F4A43', 'Banner body · 9.2:1'),
+        sw('Ink 600', '#56635B', 'Secondary text · 6.3:1'),
+        sw('Ink 500', '#7D8A81', 'Input borders · 3.6:1'),
+        sw('Line', '#E2E7E0', 'Dividers, card borders'),
+        sw('Canvas', '#F5F7F3', 'App background'),
+        sw('Surface', '#FFFFFF', 'Cards, bars, inputs'),
+        sw('Sunken', '#EEF2EC', 'Full slots, disabled'),
+        sw('Danger 600', '#C42B2B', 'Errors · 5.6:1'),
+        sw('Danger 50', '#FDECEC', 'Error banner'),
+        sw('Warning 700', '#8A5300', 'Few left, slow · 6.3:1'),
+        sw('Warning 50', '#FFF3D6', 'Warning banner')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

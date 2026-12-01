@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Basket</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B6633}a:hover{color:#08532A}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0F7B3F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 1460px; box-sizing: border-box; background: #F5F7F3; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #13201A; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+
+<header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 20px; background: #FFFFFF; border-bottom: 1px solid #E2E7E0">
+<span style="width: 32px; height: 32px; border-radius: 10px; background: #0F7B3F; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+<span style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em">FreshCart</span>
+<span style="flex: 1"></span>
+<button type="button" aria-label="Help" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 20px 20px 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em">Your basket</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #56635B">11 items</p>
+</div>
+
+<p style="margin: 0; align-self: flex-start; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; background: #E7F4EC; color: #0B6633; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Earliest delivery: Today, 4 – 6 PM</p>
+
+<ul aria-label="Items in your basket" style="list-style: none; margin: 0; padding: 0 16px; background: #FFFFFF; border: 1px solid #E2E7E0; border-radius: 20px; overflow: hidden">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="8">
+<li style="display: flex; align-items: center; gap: 12px; padding: 14px 0; margin-top: -1px; border-top: 1px solid #EEF2EC">
+<span style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px; background: {{item.tint}}; display: flex; align-items: center; justify-content: center"><img src="{{item.img}}" alt="" style="width: 40px; height: 40px; object-fit: contain"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{item.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #56635B">{{item.meta}}</span>
+<span style="font-size: 15px; line-height: 20px; font-weight: 700">{{item.price}}</span>
+</div>
+<div style="display: flex; align-items: center; flex-shrink: 0; height: 44px; border: 1px solid #D5DCD2; border-radius: 999px; background: #FFFFFF">
+<button type="button" aria-label="{{item.minusLabel}}" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{item.one}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C42B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></sc-if>
+<sc-if value="{{item.many}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></sc-if>
+</button>
+<span style="min-width: 22px; text-align: center; font-size: 15px; font-weight: 700">{{item.qty}}</span>
+<button type="button" aria-label="{{item.plusLabel}}" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</li>
+</sc-for>
+</ul>
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; border: 1px dashed #B4BFB6; border-radius: 16px; background: transparent; text-align: left; font-size: 15px; font-weight: 600; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F7B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg>
+<span style="flex: 1">Add a promo code</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+
+<section aria-labelledby="summary-title" style="background: #FFFFFF; border: 1px solid #E2E7E0; border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="summary-title" style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Order summary</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px"><span>Subtotal · 11 items</span><span>AED 134.15</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px">
+<span style="display: flex; flex-direction: column"><span>Delivery fee</span><span style="font-size: 13px; line-height: 18px; color: #56635B">Same price for every slot</span></span>
+<span>AED 15.00</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px">
+<span style="display: flex; flex-direction: column"><span>Service fee</span><span style="font-size: 13px; line-height: 18px; color: #56635B">Picking and packing by our team</span></span>
+<span>AED 5.00</span>
+</div>
+<div style="height: 1px; background: #E2E7E0"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 17px; font-weight: 800">Total</span><span style="font-size: 20px; font-weight: 800">AED 154.15</span></div>
+<p style="margin: -6px 0 0; font-size: 13px; line-height: 18px; color: #56635B">Includes VAT of AED 7.34. No other charges.</p>
+</section>
+</main>
+
+<footer style="flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E2E7E0; box-shadow: 0 -6px 20px rgba(19, 32, 26, 0.06)">
+<a href="Delivery.dc.html" style="height: 56px; border-radius: 16px; background: #0F7B3F; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 700">Checkout <span aria-hidden="true">·</span> AED 154.15 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+<a href="#" style="align-self: center; min-height: 44px; padding: 0 12px; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-underline-offset: 3px">Continue shopping</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Hass avocados', 'Pack of 2', 12.5, 1, '/_blob/6ffbb1317e6b30fa8534e95c1fe3985e', '#E6F2D4'],
+      ['Bananas', '1 kg', 6.95, 2, '/_blob/9d8b8ecff139a7dbf95eaabf66e0cc12', '#FFF4C7'],
+      ['Fresh full-fat milk', '2 L', 11.5, 2, '/_blob/761abec5eee9224e4429685687c00aee', '#EAF0F7'],
+      ['Free-range eggs', '12 pack', 16.75, 1, '/_blob/3477230b5380c415ff8af687dd9fc7dd', '#FBEEDB'],
+      ['Sourdough loaf', '600 g', 14, 1, '/_blob/485f48ab24c26b7ccf71cd1258a869e1', '#F6E6D3'],
+      ['Cherry tomatoes', '250 g', 7.25, 2, '/_blob/3148364450c31107be3d28ad34537fab', '#FBE1DC'],
+      ['Strawberries', '250 g', 15, 1, '/_blob/e7ba4eaa303da2c1bb5e318cd34c7566', '#FCE0E4'],
+      ['Chicken drumsticks', '1 kg', 24.5, 1, '/_blob/630f796ad49b2dca9cab2086179884e7', '#F7E7D8']
+    ];
+    const money = (n) => 'AED ' + n.toFixed(2);
+    const items = rows.map(([name, unit, price, qty, img, tint]) => ({
+      name, img, tint, qty,
+      meta: qty > 1 ? unit + ' · ' + money(price) + ' each' : unit,
+      price: money(price * qty),
+      one: qty === 1,
+      many: qty > 1,
+      minusLabel: (qty === 1 ? 'Remove ' : 'Decrease ') + name,
+      plusLabel: 'Increase ' + name
+    }));
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

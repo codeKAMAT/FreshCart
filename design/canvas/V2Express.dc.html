@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Express checkout · Signature</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E7A43}a:hover{color:#0A5C32}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0E7A43;outline-offset:2px}
+.dark :focus-visible,.dock :focus-visible{outline-color:#C6F432}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1140px; box-sizing: border-box; background: #F4F3EE; font-family: Inter, system-ui, sans-serif; color: #0F1A14; display: flex; flex-direction: column; overflow: hidden; font-variant-numeric: tabular-nums">
+
+<header style="display: flex; align-items: center; gap: 12px; padding: 14px 16px 6px">
+<a href="V2Basket.dc.html" aria-label="Back to basket" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.06), 0 6px 16px rgba(15, 26, 20, 0.06); display: flex; align-items: center; justify-content: center; color: #0F1A14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+<span style="font-size: 16px; font-weight: 700">Checkout</span>
+<span style="flex: 1"></span>
+<span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #0F2A1E; color: #C6F432; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Express</span>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 14px 16px 120px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 40px; line-height: 42px; font-weight: 800; letter-spacing: -0.04em">Welcome back, Sara</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #5E6A63">Same as last time? It's all filled in.</p>
+</div>
+
+<section class="dark" aria-label="Delivery" style="position: relative; padding: 20px; border-radius: 28px; background: #0F2A1E; color: #FFFFFF; overflow: hidden; box-shadow: 0 28px 40px -24px rgba(15, 42, 30, 0.7)">
+<svg aria-hidden="true" width="260" height="260" viewBox="0 0 260 260" fill="none" style="position: absolute; right: -90px; top: -100px"><circle cx="130" cy="130" r="129" stroke="#C6F432" stroke-opacity="0.16"/><circle cx="130" cy="130" r="96" stroke="#C6F432" stroke-opacity="0.16"/><circle cx="130" cy="130" r="63" stroke="#C6F432" stroke-opacity="0.16"/></svg>
+<div style="position: relative; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="padding: 3px 10px; border-radius: 999px; background: #C6F432; color: #0F2A1E; font-size: 11px; line-height: 16px; font-weight: 800; letter-spacing: 0.08em">YOUR USUAL</span>
+<span style="font-size: 14px; font-weight: 600; color: #B9C7BE">Thursday, 3 Dec</span>
+</div>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 52px; line-height: 54px; font-weight: 800; letter-spacing: -0.045em">6 – 8 PM</p>
+<div style="display: flex; align-items: flex-start; gap: 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9C7BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+<span style="display: flex; flex-direction: column; font-size: 15px; line-height: 22px"><span style="font-weight: 600">Marina Heights Tower, Apt 1204</span><span style="color: #B9C7BE">Dubai Marina · leave with concierge</span></span>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 4px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, 0.35); background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">Change time</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, 0.35); background: transparent; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">Change address</button>
+</div>
+</div>
+</section>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 10px 14px 16px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06)">
+<span aria-hidden="true" style="position: relative; width: 52px; height: 36px; flex-shrink: 0; border-radius: 8px; background: #0F2A1E; overflow: hidden"><span style="position: absolute; left: 6px; top: 7px; width: 12px; height: 9px; border-radius: 2px; background: #D9E6A8"></span><span style="position: absolute; right: 5px; bottom: 4px; font-size: 9px; font-weight: 800; font-style: italic; color: #FFFFFF">VISA</span></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 700">Visa •••• 4242</span><span style="font-size: 13px; line-height: 18px; color: #5E6A63">Expires 09/28</span></span>
+<button type="button" aria-label="Change card" style="flex-shrink: 0; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font-size: 14px; font-weight: 700; color: #0E7A43; cursor: pointer">Change</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06)">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 15px; font-weight: 700">11 items</span>
+<a href="V2Basket.dc.html" style="min-height: 32px; display: flex; align-items: center; font-size: 14px; font-weight: 700">Edit basket</a>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 8px">
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #E6F2D4; display: flex; align-items: center; justify-content: center"><img src="/_blob/6ffbb1317e6b30fa8534e95c1fe3985e" alt="" style="width: 34px; height: 34px; object-fit: contain"></span>
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #FFF4C7; display: flex; align-items: center; justify-content: center"><img src="/_blob/9d8b8ecff139a7dbf95eaabf66e0cc12" alt="" style="width: 34px; height: 34px; object-fit: contain"></span>
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #EAF0F7; display: flex; align-items: center; justify-content: center"><img src="/_blob/761abec5eee9224e4429685687c00aee" alt="" style="width: 34px; height: 34px; object-fit: contain"></span>
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #FBEEDB; display: flex; align-items: center; justify-content: center"><img src="/_blob/3477230b5380c415ff8af687dd9fc7dd" alt="" style="width: 34px; height: 34px; object-fit: contain"></span>
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #F6E6D3; display: flex; align-items: center; justify-content: center"><img src="/_blob/485f48ab24c26b7ccf71cd1258a869e1" alt="" style="width: 34px; height: 34px; object-fit: contain"></span>
+<span style="width: 48px; height: 48px; border-radius: 14px; background: #F4F3EE; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #3F4A43">+3</span>
+</div>
+</div>
+
+<section aria-labelledby="v2-exp-bill" style="position: relative; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06); overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 6px; font-size: 14px; line-height: 20px">
+<h2 id="v2-exp-bill" style="margin: 0 0 4px; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.02em">Bill details</h2>
+<div style="display: flex; justify-content: space-between"><span style="color: #4A564F">Subtotal · 11 items</span><span>AED 134.15</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #4A564F">Delivery fee</span><span>AED 15.00</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #4A564F">Service fee</span><span>AED 5.00</span></div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 24px">
+<span style="position: absolute; left: -12px; top: 0; width: 24px; height: 24px; border-radius: 999px; background: #F4F3EE"></span>
+<span style="position: absolute; right: -12px; top: 0; width: 24px; height: 24px; border-radius: 999px; background: #F4F3EE"></span>
+<span style="position: absolute; left: 22px; right: 22px; top: 11px; border-top: 2px dashed #E1DFD7"></span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 2px 18px 18px"><span style="font-size: 15px; font-weight: 700">Total · incl. VAT</span><span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.03em">AED 154.15</span></div>
+</section>
+</main>
+
+<div class="dock" style="position: absolute; left: 12px; right: 12px; bottom: 16px; padding: 8px; border-radius: 26px; background: #0F2A1E; box-shadow: 0 24px 48px -16px rgba(15, 42, 30, 0.55)">
+<a href="V2Confirmation.dc.html" style="height: 58px; border-radius: 20px; background: #C6F432; color: #0F2A1E; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pay AED 154.15</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

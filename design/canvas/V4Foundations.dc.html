@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foundations · Quick commerce</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0C7C3B}a:hover{color:#09652F}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1180px; box-sizing: border-box; padding: 56px; background: #FFFFFF; font-family: Manrope, system-ui, sans-serif; color: #1C1C1C; display: flex; flex-direction: column; gap: 40px; font-variant-numeric: tabular-nums">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<h1 style="margin: 0; font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.02em">Foundations</h1>
+<p style="margin: 6px 0 0; font-size: 16px; line-height: 24px; font-weight: 600; color: #696E79">FreshCart checkout · quick-commerce direction · one token set for web and React Native</p>
+</div>
+<p style="margin: 0; max-width: 400px; text-align: right; font-size: 13px; line-height: 19px; font-weight: 600; color: #696E79">Every text colour passes WCAG 2.1 AA on the surface it sits on. Input borders reach 3:1. Ratios are against white unless noted.</p>
+</div>
+
+<section aria-labelledby="f-colour" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="f-colour" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 800">Colour</h2>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{swatches}}" as="sw" hint-placeholder-count="18">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="height: 64px; border-radius: 12px; background: {{sw.hex}}; border: 1px solid rgba(28, 28, 28, 0.08)"></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13px; line-height: 18px; font-weight: 800">{{sw.name}}</span><span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #696E79">{{sw.hex}}</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #4B5260">{{sw.use}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px">
+<section aria-labelledby="f-type" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="f-type" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 800">Type · Manrope</h2><span style="font-size: 12px; font-weight: 700; color: #696E79">Arabic: IBM Plex Sans Arabic · tabular figures</span></div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #ECEEF2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 36px; line-height: 42px; font-weight: 800; letter-spacing: -0.02em">6 – 8 PM</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Hero · 36/42 · 800</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 26px; line-height: 32px; font-weight: 800">Order placed</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Display · 26/32 · 800</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 17px; line-height: 22px; font-weight: 800">Review and pay</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Screen title · 17/22 · 800</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 15px; line-height: 20px; font-weight: 800">Bill details</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Section · 15/20 · 800</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Sara Haddad</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Input · 15/20 · 600 (16 px on device)</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 14px; line-height: 19px; font-weight: 600">Fresh full-fat milk</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Body · 14/19 · 600</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #696E79">2 L · AED 11.50 each</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Caption · 12/16 · 600</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ECEEF2"><span style="font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.06em">TOTAL</span><span style="font-size: 12px; font-weight: 700; color: #696E79">Micro · 11/14 · 700</span></div>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 28px">
+<section aria-labelledby="f-shape" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="f-shape" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 800">Spacing and radius</h2>
+<div style="display: flex; align-items: flex-end; gap: 14px">
+<sc-for list="{{spaces}}" as="sp" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: {{sp.px}}; height: {{sp.px}}; border-radius: 3px; background: #0C7C3B"></span><span style="font-size: 11px; font-weight: 700; color: #696E79">{{sp.v}}</span></div>
+</sc-for>
+<span style="flex: 1"></span>
+</div>
+<div style="display: flex; gap: 12px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 56px; height: 56px; border-radius: 6px; background: #E9F6EE; border: 1.5px solid #0C7C3B"></span><span style="font-size: 11px; font-weight: 700; color: #696E79">6 tag</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 56px; height: 56px; border-radius: 12px; background: #E9F6EE; border: 1.5px solid #0C7C3B"></span><span style="font-size: 11px; font-weight: 700; color: #696E79">12 button</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 56px; height: 56px; border-radius: 14px; background: #E9F6EE; border: 1.5px solid #0C7C3B"></span><span style="font-size: 11px; font-weight: 700; color: #696E79">14 slot</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 56px; height: 56px; border-radius: 16px; background: #E9F6EE; border: 1.5px solid #0C7C3B"></span><span style="font-size: 11px; font-weight: 700; color: #696E79">16 card</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 56px; height: 56px; border-radius: 22px 22px 0 0; background: #E9F6EE; border: 1.5px solid #0C7C3B"></span><span style="font-size: 11px; font-weight: 700; color: #696E79">22 sheet</span></div>
+</div>
+</section>
+
+<section aria-labelledby="f-motion" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="f-motion" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 800">Motion</h2>
+<div style="display: grid; grid-template-columns: auto auto minmax(0, 1fr); column-gap: 16px; row-gap: 8px; font-size: 13px; line-height: 18px">
+<span style="font-weight: 800">Bump</span><span style="font-weight: 700; color: #696E79">320 ms</span><span style="font-weight: 600; color: #4B5260">Quantity and total change</span>
+<span style="font-weight: 800">Pick</span><span style="font-weight: 700; color: #696E79">260 ms</span><span style="font-weight: 600; color: #4B5260">Selecting a day or slot</span>
+<span style="font-weight: 800">Sheet</span><span style="font-weight: 700; color: #696E79">360 ms</span><span style="font-weight: 600; color: #4B5260">Bottom sheet slides up over a 50% scrim</span>
+<span style="font-weight: 800">Shake</span><span style="font-weight: 700; color: #696E79">420 ms</span><span style="font-weight: 600; color: #4B5260">Payment declined banner, once</span>
+<span style="font-weight: 800">Pop + draw</span><span style="font-weight: 700; color: #696E79">420 + 380 ms</span><span style="font-weight: 600; color: #4B5260">Success circle springs in, tick draws</span>
+<span style="font-weight: 800">Reduced</span><span style="font-weight: 700; color: #696E79">0 ms</span><span style="font-weight: 600; color: #4B5260">prefers-reduced-motion: every animation off, content unchanged</span>
+</div>
+</section>
+
+<section aria-labelledby="f-photo" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="f-photo" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 800">Product photos</h2>
+<div style="display: flex; gap: 10px">
+<img src="/_blob/852bc13f5b92f85dbfb77334277d105f" alt="Avocado" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 12px; border: 1px solid #ECEEF2; object-fit: cover">
+<img src="/_blob/9d7fd1272cdba4ba99bc44dc2898b15b" alt="Bananas" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 12px; border: 1px solid #ECEEF2; object-fit: cover">
+<img src="/_blob/bdb564f653c812a367234adf0e91576a" alt="Cherry tomatoes" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 12px; border: 1px solid #ECEEF2; object-fit: cover">
+<img src="/_blob/422240a3ae7565fae7855c3f151d5355" alt="Strawberries" style="width: 56px; height: 56px; box-sizing: border-box; border-radius: 12px; border: 1px solid #ECEEF2; object-fit: cover">
+<p style="margin: 0; align-self: center; font-size: 12px; line-height: 17px; font-weight: 600; color: #4B5260">Real photos, square crop, 1 px border, 12 px radius. Unsplash License.</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (name, hex, use) => ({ name, hex, use });
+    return {
+      spaces: [4, 8, 12, 16, 20, 24].map((v) => ({ v: String(v), px: v * 2 + 'px' })),
+      swatches: [
+        sw('Green 700', '#0C7C3B', 'Primary, CTA · white 5.3:1'),
+        sw('Green 800', '#09652F', 'Pressed, text on tint 6.5:1'),
+        sw('Green 50', '#E9F6EE', 'Selected, hold notes'),
+        sw('Info', '#1E4FD8', 'Tips, earliest · 5.9:1 on tint'),
+        sw('Info tint', '#EDF3FF', 'Info banner'),
+        sw('Warning', '#B54708', 'Few left, slow · 5.0:1 on tint'),
+        sw('Ink', '#1C1C1C', 'Text · 17:1'),
+        sw('Ink 600', '#4B5260', 'Body on tints · 7.8:1'),
+        sw('Muted', '#696E79', 'Secondary · 5.1:1'),
+        sw('Input border', '#8C93A0', 'Field outline · 3.1:1'),
+        sw('Line', '#E3E6EC', 'Dividers, idle tiles'),
+        sw('Canvas', '#F4F6FA', 'App background'),
+        sw('Surface', '#FFFFFF', 'Cards, bars, sheets'),
+        sw('Warning tint', '#FFF4E5', 'Slow network banner'),
+        sw('Error', '#D92D20', 'Errors · 4.8:1'),
+        sw('Error tint', '#FEF3F2', 'Declined banner'),
+        sw('Disabled', '#DDE1E7', 'Offline button · text 5:1'),
+        sw('Scrim', '#111827', 'Sheet backdrop at 50%')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

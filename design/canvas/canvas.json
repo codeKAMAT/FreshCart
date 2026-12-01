@@ -1,0 +1,816 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T08:51:21Z"
+  },
+  "title": "FreshCart Checkout Design",
+  "launch": {
+    "view": "canvas",
+    "page": "v5"
+  },
+  "pages": [
+    {
+      "id": "v5",
+      "name": "V5 · Paper & pen (final)"
+    },
+    {
+      "id": "wf",
+      "name": "Low-fi wireframes"
+    },
+    {
+      "id": "v6",
+      "name": "V6 · Paper & ink (product)"
+    },
+    {
+      "id": "v4",
+      "name": "V4 · Quick commerce"
+    },
+    {
+      "id": "dir",
+      "name": "Pick a direction"
+    },
+    {
+      "id": "v3",
+      "name": "V3 · Pro (shadcn/ui)"
+    },
+    {
+      "id": "v2",
+      "name": "V2 · Signature"
+    },
+    {
+      "id": "v1",
+      "name": "V1 · Clean"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1460,
+      "title": "1 · Basket",
+      "is_interactive": true,
+      "page": "v1"
+    },
+    "Delivery.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 1140,
+      "title": "2 · Delivery details",
+      "is_interactive": true,
+      "page": "v1"
+    },
+    "Slot.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 980,
+      "title": "3 · Delivery time",
+      "is_interactive": true,
+      "page": "v1"
+    },
+    "Payment.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 1060,
+      "title": "4 · Payment",
+      "is_interactive": true,
+      "page": "v1"
+    },
+    "Confirmation.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 1100,
+      "title": "5 · Confirmation",
+      "is_interactive": true,
+      "page": "v1"
+    },
+    "Review.dc.html": {
+      "x": 0,
+      "y": 1880,
+      "w": 390,
+      "h": 960,
+      "title": "Returning · Express review",
+      "is_interactive": true,
+      "page": "v1"
+    },
+    "Paying.dc.html": {
+      "x": 470,
+      "y": 1880,
+      "w": 390,
+      "h": 1040,
+      "title": "Returning · Paying on a slow network",
+      "page": "v1"
+    },
+    "EmptyCart.dc.html": {
+      "x": 0,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Empty basket",
+      "is_interactive": true,
+      "page": "v1"
+    },
+    "SoldOut.dc.html": {
+      "x": 470,
+      "y": 3340,
+      "w": 390,
+      "h": 1080,
+      "title": "Edge · Slot sold out",
+      "page": "v1"
+    },
+    "Declined.dc.html": {
+      "x": 940,
+      "y": 3340,
+      "w": 390,
+      "h": 1200,
+      "title": "Edge · Payment declined",
+      "page": "v1"
+    },
+    "Offline.dc.html": {
+      "x": 1410,
+      "y": 3340,
+      "w": 390,
+      "h": 980,
+      "title": "Edge · Offline",
+      "page": "v1"
+    },
+    "Foundations.dc.html": {
+      "x": 0,
+      "y": 4960,
+      "w": 1280,
+      "h": 1240,
+      "title": "Foundations",
+      "page": "v1"
+    },
+    "Components.dc.html": {
+      "x": 1360,
+      "y": 4960,
+      "w": 1280,
+      "h": 1560,
+      "title": "Components & states",
+      "page": "v1"
+    },
+    "V2Basket.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1540,
+      "title": "1 · Basket",
+      "is_interactive": true,
+      "page": "v2"
+    },
+    "V2Delivery.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 1100,
+      "title": "2 · Delivery details",
+      "is_interactive": true,
+      "page": "v2"
+    },
+    "V2Slot.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 920,
+      "title": "3 · Delivery time",
+      "is_interactive": true,
+      "page": "v2"
+    },
+    "V2Payment.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 1240,
+      "title": "4 · Payment",
+      "is_interactive": true,
+      "page": "v2"
+    },
+    "V2Confirmation.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 1200,
+      "title": "5 · Order placed",
+      "is_interactive": true,
+      "page": "v2"
+    },
+    "V2Express.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 1140,
+      "title": "Returning · Express, 2 taps",
+      "is_interactive": true,
+      "page": "v2"
+    },
+    "V3Basket.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1500,
+      "title": "1 · Basket",
+      "is_interactive": true,
+      "page": "v3"
+    },
+    "V3Delivery.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 1120,
+      "title": "2 · Delivery details",
+      "is_interactive": true,
+      "page": "v3"
+    },
+    "V3Slot.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "3 · Delivery time",
+      "is_interactive": true,
+      "page": "v3"
+    },
+    "V3Payment.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 1060,
+      "title": "4 · Payment",
+      "is_interactive": true,
+      "page": "v3"
+    },
+    "V3Confirmation.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 1040,
+      "title": "5 · Order confirmed",
+      "is_interactive": true,
+      "page": "v3"
+    },
+    "V3Express.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 900,
+      "title": "Returning · Express, 2 taps",
+      "is_interactive": true,
+      "page": "v3"
+    },
+    "MoodA.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · Playful market",
+      "page": "dir"
+    },
+    "MoodB.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "B · Editorial bold",
+      "page": "dir"
+    },
+    "MoodC.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "C · Dimensional 3D",
+      "page": "dir"
+    },
+    "V4Basket.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1540,
+      "title": "1 · Basket (tap + / −)",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4Pay.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 · Review and pay (tap Pay)",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4Done.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 · Order placed",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4Slot.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 900,
+      "title": "Change time (tap a slot)",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4Address.dc.html": {
+      "x": 0,
+      "y": 1960,
+      "w": 390,
+      "h": 960,
+      "title": "Guest 1 · Delivery details",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4GSlot.dc.html": {
+      "x": 470,
+      "y": 1960,
+      "w": 390,
+      "h": 900,
+      "title": "Guest 2 · Delivery time (tap)",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4Card.dc.html": {
+      "x": 940,
+      "y": 1960,
+      "w": 390,
+      "h": 880,
+      "title": "Guest 3 · Payment",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4Empty.dc.html": {
+      "x": 0,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Empty basket",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4SoldOut.dc.html": {
+      "x": 470,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Slot sold out",
+      "is_interactive": true,
+      "page": "v4"
+    },
+    "V4Declined.dc.html": {
+      "x": 940,
+      "y": 3340,
+      "w": 390,
+      "h": 860,
+      "title": "Edge · Payment declined",
+      "page": "v4"
+    },
+    "V4Offline.dc.html": {
+      "x": 1410,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Offline",
+      "page": "v4"
+    },
+    "V4Slow.dc.html": {
+      "x": 1880,
+      "y": 3340,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Slow network",
+      "page": "v4"
+    },
+    "V4Foundations.dc.html": {
+      "x": 0,
+      "y": 4620,
+      "w": 1280,
+      "h": 1180,
+      "title": "Foundations",
+      "page": "v4"
+    },
+    "V4Components.dc.html": {
+      "x": 1360,
+      "y": 4620,
+      "w": 1280,
+      "h": 1420,
+      "title": "Components and states",
+      "page": "v4"
+    },
+    "V5Basket.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 1500,
+      "title": "1 · Basket",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Details.dc.html": {
+      "x": 0,
+      "y": 1960,
+      "w": 390,
+      "h": 1150,
+      "title": "Guest 1 · Delivery details (errors)",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Review.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "2 · Review and pay",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5SoldOut.dc.html": {
+      "x": 470,
+      "y": 3860,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Slot sold out",
+      "page": "v5"
+    },
+    "V5Placed.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "3 · Order placed (receipt)",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V6Basket.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1440,
+      "title": "1 · Basket",
+      "page": "v6",
+      "is_interactive": true
+    },
+    "V6Details.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 1180,
+      "title": "Guest · Delivery details (errors)",
+      "page": "v6",
+      "is_interactive": true
+    },
+    "V6Review.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 980,
+      "title": "2 · Review and pay (returning)",
+      "page": "v6",
+      "is_interactive": true
+    },
+    "V6SoldOut.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Slot sold out",
+      "page": "v6"
+    },
+    "V6Placed.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "3 · Order placed",
+      "page": "v6",
+      "is_interactive": true
+    },
+    "V5Picker.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1240,
+      "title": "0 · Start · scenario picker (tap one)",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Slot.dc.html": {
+      "x": 470,
+      "y": 1960,
+      "w": 390,
+      "h": 1000,
+      "title": "Guest 2 · Delivery time (tap a day or slot)",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Payment.dc.html": {
+      "x": 940,
+      "y": 1960,
+      "w": 390,
+      "h": 1300,
+      "title": "Guest 3 · Payment (tap Fill test card)",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Empty.dc.html": {
+      "x": 0,
+      "y": 3860,
+      "w": 390,
+      "h": 844,
+      "title": "Edge · Empty basket",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Declined.dc.html": {
+      "x": 940,
+      "y": 3860,
+      "w": 390,
+      "h": 1000,
+      "title": "Edge · Payment declined",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Offline.dc.html": {
+      "x": 1410,
+      "y": 3860,
+      "w": 390,
+      "h": 1000,
+      "title": "Edge · Offline",
+      "page": "v5"
+    },
+    "V5Slow.dc.html": {
+      "x": 1880,
+      "y": 3860,
+      "w": 390,
+      "h": 1040,
+      "title": "Edge · Slow network",
+      "page": "v5"
+    },
+    "V5Arabic.dc.html": {
+      "x": 2350,
+      "y": 3860,
+      "w": 390,
+      "h": 1000,
+      "title": "Arabic · right to left",
+      "page": "v5",
+      "is_interactive": true
+    },
+    "V5Foundations.dc.html": {
+      "x": 0,
+      "y": 5500,
+      "w": 1280,
+      "h": 1240,
+      "title": "Foundations",
+      "page": "v5"
+    },
+    "V5Components.dc.html": {
+      "x": 1360,
+      "y": 5500,
+      "w": 1280,
+      "h": 1420,
+      "title": "Components and states",
+      "page": "v5"
+    },
+    "V5Scale.dc.html": {
+      "x": 2720,
+      "y": 5500,
+      "w": 1280,
+      "h": 1260,
+      "title": "Type scale, spacing, radius and dark mode",
+      "page": "v5"
+    },
+    "V5States.dc.html": {
+      "x": 4080,
+      "y": 5500,
+      "w": 1280,
+      "h": 900,
+      "title": "Button and input states",
+      "page": "v5"
+    },
+    "V5Wireframes.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1400,
+      "h": 2210,
+      "title": "Low-fi wireframes: returning, guest and edge cases",
+      "page": "wf"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Delivery.dc.html",
+    "Slot.dc.html",
+    "Payment.dc.html",
+    "Confirmation.dc.html",
+    "Review.dc.html",
+    "Paying.dc.html",
+    "EmptyCart.dc.html",
+    "SoldOut.dc.html",
+    "Declined.dc.html",
+    "Offline.dc.html",
+    "Foundations.dc.html",
+    "Components.dc.html",
+    "V2Basket.dc.html",
+    "V2Delivery.dc.html",
+    "V2Slot.dc.html",
+    "V2Payment.dc.html",
+    "V2Confirmation.dc.html",
+    "V2Express.dc.html",
+    "V3Basket.dc.html",
+    "V3Delivery.dc.html",
+    "V3Slot.dc.html",
+    "V3Payment.dc.html",
+    "V3Confirmation.dc.html",
+    "V3Express.dc.html",
+    "MoodA.dc.html",
+    "MoodB.dc.html",
+    "MoodC.dc.html",
+    "V4Basket.dc.html",
+    "V4Pay.dc.html",
+    "V4Done.dc.html",
+    "V4Slot.dc.html",
+    "V4Address.dc.html",
+    "V4GSlot.dc.html",
+    "V4Card.dc.html",
+    "V4Empty.dc.html",
+    "V4SoldOut.dc.html",
+    "V4Declined.dc.html",
+    "V4Offline.dc.html",
+    "V4Slow.dc.html",
+    "V4Foundations.dc.html",
+    "V4Components.dc.html",
+    "V5Wireframes.dc.html",
+    "V5Picker.dc.html",
+    "V5Basket.dc.html",
+    "V5Review.dc.html",
+    "V5Placed.dc.html",
+    "V5Details.dc.html",
+    "V5Slot.dc.html",
+    "V5Payment.dc.html",
+    "V5Empty.dc.html",
+    "V5SoldOut.dc.html",
+    "V5Declined.dc.html",
+    "V5Offline.dc.html",
+    "V5Slow.dc.html",
+    "V5Arabic.dc.html",
+    "V5Foundations.dc.html",
+    "V5Components.dc.html",
+    "V5Scale.dc.html",
+    "V5States.dc.html",
+    "V6Basket.dc.html",
+    "V6Details.dc.html",
+    "V6Review.dc.html",
+    "V6SoldOut.dc.html",
+    "V6Placed.dc.html"
+  ],
+  "notes": {
+    "flow": {
+      "x": 0,
+      "y": -300,
+      "text": "Guest checkout — basket + 3 steps",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "v1"
+    },
+    "returning": {
+      "x": 0,
+      "y": 1580,
+      "text": "Returning shopper — 2 taps",
+      "kind": "title1",
+      "maxW": 860,
+      "page": "v1"
+    },
+    "edge": {
+      "x": 0,
+      "y": 3040,
+      "text": "Edge cases",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "v1"
+    },
+    "system": {
+      "x": 0,
+      "y": 4660,
+      "text": "Visual system",
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "v1"
+    },
+    "v2title": {
+      "x": 0,
+      "y": -300,
+      "text": "Signature direction — key screens",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "v2"
+    },
+    "v3title": {
+      "x": 0,
+      "y": -300,
+      "text": "Pro direction — shadcn/ui · Geist · Lucide",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "v3"
+    },
+    "dirtitle": {
+      "x": 0,
+      "y": -300,
+      "text": "Pick a direction — A, B or C",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "dir"
+    },
+    "v4title": {
+      "x": 0,
+      "y": -300,
+      "text": "Returning shopper (Sara) — 2 taps · press Play",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "v4"
+    },
+    "v4guest": {
+      "x": 0,
+      "y": 1660,
+      "text": "New guest — 3 steps",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "v4"
+    },
+    "v4edge": {
+      "x": 0,
+      "y": 3040,
+      "text": "Edge cases",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "v4"
+    },
+    "v4system": {
+      "x": 0,
+      "y": 4320,
+      "text": "Design system",
+      "kind": "title1",
+      "maxW": 2640,
+      "page": "v4"
+    },
+    "v5title": {
+      "x": 0,
+      "y": -300,
+      "text": "Final — paper & pen · Returning shopper (Sara), 2 taps",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "v5"
+    },
+    "v6title": {
+      "x": 0,
+      "y": -300,
+      "text": "Paper & ink — professional, user-first",
+      "kind": "title1",
+      "maxW": 2270,
+      "page": "v6"
+    },
+    "v5guest": {
+      "x": 0,
+      "y": 1660,
+      "text": "New guest — 3 steps",
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "v5"
+    },
+    "v5edge": {
+      "x": 0,
+      "y": 3560,
+      "text": "Edge cases and Arabic",
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "v5"
+    },
+    "v5system": {
+      "x": 0,
+      "y": 5200,
+      "text": "Design system — the same tokens and components as the app",
+      "kind": "title1",
+      "maxW": 5360,
+      "page": "v5"
+    },
+    "wftitle": {
+      "x": 0,
+      "y": -300,
+      "text": "Low-fi wireframes — structure before style",
+      "kind": "title1",
+      "maxW": 1400,
+      "page": "wf"
+    }
+  },
+  "designSystems": []
+}

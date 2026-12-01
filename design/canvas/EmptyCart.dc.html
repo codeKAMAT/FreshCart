@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Empty basket</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B6633}a:hover{color:#08532A}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0F7B3F;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F7F3; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #13201A; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+
+<header style="height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 20px; background: #FFFFFF; border-bottom: 1px solid #E2E7E0">
+<span style="width: 32px; height: 32px; border-radius: 10px; background: #0F7B3F; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+<span style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em">FreshCart</span>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 48px 20px 24px; text-align: center">
+<span style="width: 152px; height: 152px; border-radius: 999px; background: #E7F4EC; display: flex; align-items: center; justify-content: center"><img src="/_blob/94fbffff46123ba7bfaee613af010103" alt="" style="width: 104px; height: 104px; object-fit: contain"></span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -0.02em">Your basket is empty</h1>
+<p style="margin: 0; max-width: 310px; font-size: 15px; line-height: 22px; color: #56635B">Your last order is saved. Add it back in one tap, then change anything you like.</p>
+</div>
+
+<section aria-labelledby="last-order" style="align-self: stretch; display: flex; flex-direction: column; gap: 14px; padding: 16px; background: #FFFFFF; border: 1px solid #E2E7E0; border-radius: 20px; text-align: left">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 id="last-order" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 700">Last order · 24 Nov</h2>
+<span style="font-size: 14px; font-weight: 600; color: #56635B">11 items · AED 134.15</span>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 8px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #E6F2D4; display: flex; align-items: center; justify-content: center"><img src="/_blob/6ffbb1317e6b30fa8534e95c1fe3985e" alt="" style="width: 30px; height: 30px; object-fit: contain"></span>
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #FFF4C7; display: flex; align-items: center; justify-content: center"><img src="/_blob/9d8b8ecff139a7dbf95eaabf66e0cc12" alt="" style="width: 30px; height: 30px; object-fit: contain"></span>
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #EAF0F7; display: flex; align-items: center; justify-content: center"><img src="/_blob/761abec5eee9224e4429685687c00aee" alt="" style="width: 30px; height: 30px; object-fit: contain"></span>
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #FBEEDB; display: flex; align-items: center; justify-content: center"><img src="/_blob/3477230b5380c415ff8af687dd9fc7dd" alt="" style="width: 30px; height: 30px; object-fit: contain"></span>
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #F6E6D3; display: flex; align-items: center; justify-content: center"><img src="/_blob/485f48ab24c26b7ccf71cd1258a869e1" alt="" style="width: 30px; height: 30px; object-fit: contain"></span>
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #EEF2EC; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #3F4A43">+3</span>
+</div>
+<a href="Main.dc.html" style="height: 52px; border-radius: 14px; background: #0F7B3F; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>Add all 11 items</a>
+</section>
+
+<a href="#" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-underline-offset: 3px">Browse groceries</a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

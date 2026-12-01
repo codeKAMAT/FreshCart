@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foundations · Paper and pen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&amp;family=Fraunces:opsz,wght@9..144,500..700&amp;family=Geist+Mono:wght@400..600&amp;family=Geist:wght@400..700&amp;family=IBM+Plex+Sans+Arabic:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.f-h2{margin:0 0 16px;font-family:Fraunces,Georgia,serif;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-0.02em}
+.f-k{margin:0 0 10px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6B6457}
+.f-card{padding:20px;border-radius:16px;background:#FBF8F1;border:1px solid #E3DCCD}
+.f-sw{display:flex;flex-direction:column;gap:8px}
+.f-chip{height:64px;border-radius:12px;border:1px solid rgba(28,26,22,0.08)}
+.f-name{font-size:14px;line-height:18px;font-weight:600}
+.f-hex{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#4F493F}
+.f-role{font-size:12px;line-height:17px;color:#6B6457}
+.f-ld{flex:1;border-bottom:2px dotted #C9BFAA;transform:translateY(-4px)}
+.f-rule{display:flex;gap:10px;font-size:14px;line-height:21px;color:#1C1A16}
+.f-rule b{font-weight:600}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1240px; box-sizing: border-box; padding: 48px 56px; background: #F3EEE4; font-family: Geist, system-ui, sans-serif; color: #1C1A16; display: flex; flex-direction: column; gap: 32px">
+
+<div>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.03em">Foundations</h1>
+<svg aria-hidden="true" width="190" height="14" viewBox="0 0 150 12" fill="none" style="display: block; margin-top: 2px"><path d="M2 8 C 30 2, 55 11, 80 6 S 125 3, 148 7" stroke="#E4472B" stroke-width="3" stroke-linecap="round"/></svg>
+<p style="margin: 10px 0 0; max-width: 760px; font-size: 16px; line-height: 24px; color: #4F493F">Paper, ink, a red pen and a highlighter, taken from my portfolio and tuned for a checkout people use with one thumb. Tokens live in <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 14px">apps/mobile/src/theme.ts</span>.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px">
+<section class="f-card">
+<h2 class="f-h2">Colour</h2>
+<p class="f-k">Paper and ink</p>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px">
+<div class="f-sw"><span class="f-chip" style="background: #F3EEE4"></span><span class="f-name">Paper</span><span class="f-hex">#F3EEE4</span><span class="f-role">Page</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #FBF8F1"></span><span class="f-name">Card</span><span class="f-hex">#FBF8F1</span><span class="f-role">Cards, footer, sheets</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #EBE4D6"></span><span class="f-name">Paper 2</span><span class="f-hex">#EBE4D6</span><span class="f-role">Tags, skeletons, full slots</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #D4CBB8"></span><span class="f-name">Rule</span><span class="f-hex">#D4CBB8</span><span class="f-role">Dashed dividers, chip borders</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #1C1A16"></span><span class="f-name">Ink</span><span class="f-hex">#1C1A16</span><span class="f-role">Text, primary pill</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #4F493F"></span><span class="f-name">Ink 600</span><span class="f-hex">#4F493F</span><span class="f-role">Secondary text</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #6B6457"></span><span class="f-name">Muted</span><span class="f-hex">#6B6457</span><span class="f-role">Meta, 5:1 on card</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #8A8273"></span><span class="f-name">Input border</span><span class="f-hex">#8A8273</span><span class="f-role">3:1 on white</span></div>
+</div>
+<p class="f-k" style="margin-top: 20px">Pen, highlighter and sticky notes</p>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px">
+<div class="f-sw"><span class="f-chip" style="background: #C23A20"></span><span class="f-name">Red pen</span><span class="f-hex">#C23A20</span><span class="f-role">Errors and margin notes only</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #FFD84A"></span><span class="f-name">Highlighter</span><span class="f-hex">#FFD84A</span><span class="f-role">The number that matters, focus glow</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #23703C"></span><span class="f-name">Green</span><span class="f-hex">#23703C</span><span class="f-role">Valid, Express, held</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #17150F"></span><span class="f-name">Night</span><span class="f-hex">#17150F</span><span class="f-role">Offline bar</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #D5E6C9"></span><span class="f-name">Sage</span><span class="f-hex">#D5E6C9</span><span class="f-role">Good news: earliest, slot held</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #FFE8A1"></span><span class="f-name">Butter</span><span class="f-hex">#FFE8A1</span><span class="f-role">Heads-up: sold out, slow</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #FCE6DD"></span><span class="f-name">Blush</span><span class="f-hex">#FCE6DD</span><span class="f-role">Payment problems</span></div>
+<div class="f-sw"><span class="f-chip" style="background: #D3E2F4"></span><span class="f-name">Sky</span><span class="f-hex">#D3E2F4</span><span class="f-role">Info: SMS updates, test cards</span></div>
+</div>
+</section>
+
+<section class="f-card" style="display: flex; flex-direction: column; gap: 18px">
+<h2 class="f-h2" style="margin: 0">Type</h2>
+<div><p class="f-k">Fraunces 600 · headings, dates, totals</p><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em">Your basket</p><p style="margin: 2px 0 0; font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">Thu 3 Dec, 6 – 8 PM</p></div>
+<div><p class="f-k">Geist 400–700 · everything you read and tap</p><p style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">Choose a time</p><p style="margin: 2px 0 0; font-size: 14px; line-height: 21px; color: #4F493F">No account needed. Ordered before? Sign in</p></div>
+<div><p class="f-k">Geist Mono · money and codes</p><p style="margin: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 15px; font-weight: 600">AED 154.15 · FC-48213 · 01 / 03</p></div>
+<div><p class="f-k">Caveat 700 · one margin note per screen</p><p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; line-height: 26px; font-weight: 700; color: #C23A20; transform: rotate(-2deg); display: inline-block">no surprises later ↓</p></div>
+<div><p class="f-k">IBM Plex Sans Arabic · every role in Arabic</p><p dir="rtl" style="margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 22px; line-height: 32px; font-weight: 700; text-align: right">أهلًا بعودتك، سارة</p></div>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px">
+<section class="f-card">
+<h2 class="f-h2">Motifs</h2>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px">
+<div><p class="f-k">Red-pen squiggle</p><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; letter-spacing: -0.03em">Your basket</p><svg aria-hidden="true" width="130" height="11" viewBox="0 0 150 12" fill="none" style="display: block"><path d="M2 8 C 30 2, 55 11, 80 6 S 125 3, 148 7" stroke="#E4472B" stroke-width="3" stroke-linecap="round"/></svg><p class="f-role" style="margin: 8px 0 0">Under page titles only.</p></div>
+<div><p class="f-k">Highlighter</p><span style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; padding: 0 4px; box-shadow: inset 0 -0.45em 0 rgba(255, 216, 74, 0.9)">AED 154.15</span><p class="f-role" style="margin: 8px 0 0">The one number that matters: total, delivery time, name.</p></div>
+<div><p class="f-k">Sticky note</p><div style="position: relative; display: inline-block; margin-top: 6px; padding: 10px 14px; border-radius: 3px; background: #D5E6C9; transform: rotate(-1.2deg); box-shadow: 0 8px 16px -10px rgba(28, 26, 22, 0.45)"><span aria-hidden="true" style="position: absolute; top: -8px; left: 50%; width: 46px; height: 14px; margin-left: -23px; background: rgba(251, 248, 241, 0.72); transform: rotate(2deg)"></span><span style="display: block; font-family: Caveat, cursive; font-size: 17px; font-weight: 700; color: #23703C">earliest delivery</span><span style="font-family: Fraunces, Georgia, serif; font-size: 18px; font-weight: 600">Today, 4 – 6 PM</span></div><p class="f-role" style="margin: 8px 0 0">At most one per screen, for the thing worth noticing.</p></div>
+<div><p class="f-k">Dotted leader</p><div style="display: flex; align-items: baseline; gap: 6px; font-size: 14px"><span>Items (11)</span><span class="f-ld"></span><span style="font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 600">AED 134.15</span></div><p class="f-role" style="margin: 8px 0 0">Walks the eye from label to price, like a receipt.</p></div>
+<div><p class="f-k">Receipt and stamp</p><div style="position: relative; height: 56px; background: #FFFFFF; box-shadow: 0 8px 16px -12px rgba(28, 26, 22, 0.45); overflow: hidden"><span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -6px; height: 12px; background: radial-gradient(circle at 6px 0, #F3EEE4 6px, transparent 6.5px) repeat-x; background-size: 12px 12px"></span><span style="position: absolute; left: 50%; top: 12px; margin-left: -52px; padding: 2px 10px; border: 3px solid #C23A20; border-radius: 8px; color: #C23A20; font-family: Fraunces, Georgia, serif; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; opacity: 0.85; transform: rotate(-10deg)">PLACED</span></div><p class="f-role" style="margin: 8px 0 0">Confirmation only. The stamp never covers a price.</p></div>
+<div><p class="f-k">Logo mark</p><div style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 10px; background: #1C1A16; color: #FBF8F1; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 21px; transform: rotate(-5deg)">F</span><span style="font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">FreshCart</span></div><p class="f-role" style="margin: 8px 0 0">Ink square, Fraunces F, tilted −5°. Also the app icon.</p></div>
+</div>
+</section>
+
+<section class="f-card" style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="f-h2" style="margin: 0 0 4px">Rules</h2>
+<div class="f-rule"><span style="color: #C23A20; font-weight: 700">1</span><span><b>Red means "look here".</b> Errors and handwritten notes only, never decoration on a button.</span></div>
+<div class="f-rule"><span style="color: #C23A20; font-weight: 700">2</span><span><b>Handwriting adds voice, never the only copy of a fact.</b> Every error is also written under its field in Geist and announced to screen readers.</span></div>
+<div class="f-rule"><span style="color: #C23A20; font-weight: 700">3</span><span><b>One action per screen in ink.</b> The 56 px pill sits in the thumb zone; every other target is at least 44 px.</span></div>
+<div class="f-rule"><span style="color: #C23A20; font-weight: 700">4</span><span><b>Readable first.</b> Body text passes 4.5:1. Muted text is #6B6457, darker than the portfolio's #80786A.</span></div>
+<div class="f-rule"><span style="color: #C23A20; font-weight: 700">5</span><span><b>Motion confirms, then gets out of the way.</b> 120–600 ms ease-out; reduced motion turns it all off.</span></div>
+<div class="f-rule"><span style="color: #C23A20; font-weight: 700">6</span><span><b>Arabic is mirrored, not translated in place.</b> Plex Arabic for every role, no handwriting and no letter-spacing.</span></div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

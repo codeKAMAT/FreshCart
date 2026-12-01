@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delivery time, guest · Quick commerce</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0C7C3B}a:hover{color:#09652F}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0C7C3B;outline-offset:2px}
+@keyframes fcPick{0%{transform:scale(0.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 900px; box-sizing: border-box; background: #F4F6FA; font-family: Manrope, system-ui, sans-serif; color: #1C1C1C; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+
+<header style="flex-shrink: 0; background: #FFFFFF">
+<div style="height: 56px; display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px">
+<a href="V4Address.dc.html" aria-label="Back to delivery details" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1C1C1C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+<span style="font-size: 17px; font-weight: 800">Delivery time</span>
+<span style="flex: 1"></span>
+<span style="font-size: 12px; font-weight: 700; color: #696E79">Step 2 of 3</span>
+</div>
+<div aria-hidden="true" style="height: 3px; background: #E3E6EC"><div style="width: 66.6%; height: 100%; border-radius: 0 3px 3px 0; background: #0C7C3B"></div></div>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 12px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 14px; border-radius: 16px; background: #FFFFFF">
+<span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #F4F6FA; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 19px; font-weight: 800">Home · Marina Heights Tower, Apt 1204</span><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #696E79">Dubai Marina</span></span>
+<a href="V4Address.dc.html" style="flex-shrink: 0; min-height: 44px; padding: 0 6px; display: flex; align-items: center; font-size: 13px; font-weight: 800; text-decoration: none">Edit</a>
+</div>
+
+<section aria-labelledby="v4g-day" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="v4g-day" style="margin: 0 2px; font-size: 15px; line-height: 20px; font-weight: 800">Choose a day</h2>
+<div role="tablist" aria-labelledby="v4g-day" style="display: flex; gap: 8px; margin: 0 -12px; padding: 0 12px; overflow: hidden">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<sc-if value="{{d.on}}" hint-placeholder-val="{{ false }}">
+<button type="button" role="tab" aria-selected="true" onClick="{{d.pick}}" style="flex-shrink: 0; width: 70px; height: 60px; padding: 0; border: 0; border-radius: 12px; background: #0C7C3B; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; animation: fcPick 260ms ease"><span style="font-size: 12px; font-weight: 700">{{d.d}}</span><span style="font-size: 14px; font-weight: 800">{{d.dt}}</span></button>
+</sc-if>
+<sc-if value="{{d.off}}" hint-placeholder-val="{{ true }}">
+<button type="button" role="tab" aria-selected="false" onClick="{{d.pick}}" style="flex-shrink: 0; width: 70px; height: 60px; padding: 0; box-sizing: border-box; border: 1px solid #E3E6EC; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer"><span style="font-size: 12px; font-weight: 700; color: #696E79">{{d.d}}</span><span style="font-size: 14px; font-weight: 800">{{d.dt}}</span></button>
+</sc-if>
+<sc-if value="{{d.full}}" hint-placeholder-val="{{ false }}">
+<button type="button" role="tab" aria-selected="false" aria-disabled="true" style="flex-shrink: 0; width: 70px; height: 60px; padding: 0; border: 0; border-radius: 12px; background: #EBEEF2; color: #696E79; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: 12px; font-weight: 700">{{d.d}}</span><span style="font-size: 12px; font-weight: 800">Full</span></button>
+</sc-if>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="v4g-slots" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="v4g-slots" style="margin: 0 2px; font-size: 15px; line-height: 20px; font-weight: 800">{{dayLabel}}</h2>
+<div role="radiogroup" aria-labelledby="v4g-slots" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+<sc-if value="{{s.idle}}" hint-placeholder-val="{{ true }}">
+<button type="button" role="radio" aria-checked="false" onClick="{{s.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 76px; padding: 12px; box-sizing: border-box; border: 1.5px solid #E3E6EC; border-radius: 14px; background: #FFFFFF; text-align: left; cursor: pointer">
+<span style="font-size: 15px; line-height: 20px; font-weight: 800">{{s.time}}</span>
+<sc-if value="{{s.fast}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 6px; background: #EDF3FF; color: #1E4FD8; font-size: 11px; line-height: 16px; font-weight: 800">Earliest</span></sc-if>
+<sc-if value="{{s.few}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 6px; background: #FFF4E5; color: #B54708; font-size: 11px; line-height: 16px; font-weight: 800">Only 2 left</span></sc-if>
+<sc-if value="{{s.plain}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #696E79">Available</span></sc-if>
+</button>
+</sc-if>
+<sc-if value="{{s.selected}}" hint-placeholder-val="{{ false }}">
+<button type="button" role="radio" aria-checked="true" onClick="{{s.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 76px; padding: 12px; box-sizing: border-box; border: 2px solid #0C7C3B; border-radius: 14px; background: #E9F6EE; text-align: left; cursor: pointer; animation: fcPick 260ms ease">
+<span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 999px; background: #0C7C3B; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="font-size: 15px; line-height: 20px; font-weight: 800">{{s.time}}</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #09652F">Selected</span>
+</button>
+</sc-if>
+<sc-if value="{{s.full}}" hint-placeholder-val="{{ false }}">
+<div role="radio" aria-checked="false" aria-disabled="true" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 76px; padding: 12px; box-sizing: border-box; border-radius: 14px; background: #EBEEF2; color: #696E79">
+<span style="font-size: 15px; line-height: 20px; font-weight: 800">{{s.time}}</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 700">Full</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</section>
+
+<p role="status" style="margin: 0; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #E9F6EE; color: #09652F; font-size: 13px; line-height: 18px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+<span>Same AED 15 delivery fee for every slot. We'll hold <strong style="font-weight: 800">{{selTime}}</strong> for 15 minutes.</span>
+</p>
+</main>
+
+<footer style="flex-shrink: 0; padding: 12px 12px 20px; background: #FFFFFF; box-shadow: 0 -6px 20px rgba(28, 28, 28, 0.08)">
+<a href="V4Card.dc.html" style="height: 56px; padding: 0 16px; border-radius: 12px; background: #0C7C3B; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 16px; font-weight: 800">AED 154.15</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em">TOTAL</span></span>
+<span style="display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 800">Continue <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const day = (this.state && this.state.day != null) ? this.state.day : 1;
+    const sel = (this.state && this.state.sel) || 's5';
+    const dayList = [
+      ['Today', '1 Dec', 'Today, 1 December', false],
+      ['Wed', '2 Dec', 'Wednesday, 2 December', false],
+      ['Thu', '3 Dec', 'Thursday, 3 December', false],
+      ['Fri', '4 Dec', 'Friday, 4 December', false],
+      ['Sat', '5 Dec', 'Saturday, 5 December', false],
+      ['Sun', '6 Dec', 'Sunday, 6 December', true],
+      ['Mon', '7 Dec', 'Monday, 7 December', false]
+    ];
+    const days = dayList.map(([d, dt, long, full], i) => ({
+      d, dt, full,
+      on: !full && i === day,
+      off: !full && i !== day,
+      pick: () => this.setState({ day: i })
+    }));
+    const slotList = [
+      ['s1', '10 AM – 12 PM', 'fast'],
+      ['s2', '12 – 2 PM', 'open'],
+      ['s3', '2 – 4 PM', 'few'],
+      ['s4', '4 – 6 PM', 'open'],
+      ['s5', '6 – 8 PM', 'open'],
+      ['s6', '8 – 10 PM', 'full']
+    ];
+    const slots = slotList.map(([id, time, kind]) => ({
+      time,
+      full: kind === 'full',
+      selected: kind !== 'full' && id === sel,
+      idle: kind !== 'full' && id !== sel,
+      fast: kind === 'fast',
+      few: kind === 'few',
+      plain: kind === 'open',
+      pick: () => this.setState({ sel: id })
+    }));
+    const chosen = slotList.find(([id]) => id === sel);
+    return { days, slots, dayLabel: dayList[day][2], selTime: chosen ? chosen[1] : '' };
+  }
+}
+</script>
+</body>
+</html>

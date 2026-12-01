@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Basket · Signature</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E7A43}a:hover{color:#0A5C32}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0E7A43;outline-offset:2px}
+.dock :focus-visible{outline-color:#C6F432}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1540px; box-sizing: border-box; background: #F4F3EE; font-family: Inter, system-ui, sans-serif; color: #0F1A14; display: flex; flex-direction: column; overflow: hidden; font-variant-numeric: tabular-nums">
+
+<header style="display: flex; align-items: center; gap: 10px; padding: 14px 16px 4px 20px">
+<span style="width: 36px; height: 36px; border-radius: 12px; background: #0F2A1E; color: #C6F432; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+<span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.03em">freshcart</span>
+<span style="flex: 1"></span>
+<button type="button" aria-label="Help" style="width: 44px; height: 44px; border: 0; padding: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.06), 0 6px 16px rgba(15, 26, 20, 0.06); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 12px 16px 128px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 8px 4px 0">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 40px; line-height: 42px; font-weight: 800; letter-spacing: -0.04em">Your basket</h1>
+<span style="height: 30px; padding: 0 12px; margin-bottom: 4px; border-radius: 999px; background: #0F2A1E; color: #C6F432; display: flex; align-items: center; font-size: 13px; font-weight: 700">11 items</span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06)">
+<span style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 18px; background: #EEF8D6; display: flex; align-items: center; justify-content: center"><img src="/_blob/8e1aefaa2f8178a1dbc87dca35cf815f" alt="" style="width: 40px; height: 40px; object-fit: contain"></span>
+<div style="flex: 1; min-width: 0">
+<p style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5E6A63">Earliest delivery</p>
+<p style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 23px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em">Today, 4 – 6 PM</p>
+</div>
+</div>
+
+<ul aria-label="Items in your basket" style="list-style: none; margin: 0; padding: 4px 16px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06); overflow: hidden">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="8">
+<li style="display: flex; align-items: center; gap: 14px; padding: 12px 0; margin-top: -1px; border-top: 1px solid #EFEDE7">
+<span style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 18px; background: {{item.tint}}; display: flex; align-items: center; justify-content: center"><img src="{{item.img}}" alt="" style="width: 46px; height: 46px; object-fit: contain"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{item.name}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #5E6A63">{{item.meta}}</span>
+<span style="margin-top: 2px; font-size: 15px; line-height: 20px; font-weight: 700">{{item.price}}</span>
+</div>
+<div style="display: flex; align-items: center; flex-shrink: 0; height: 44px; border-radius: 999px; background: #F4F3EE">
+<button type="button" aria-label="{{item.minusLabel}}" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{item.one}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C42B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></sc-if>
+<sc-if value="{{item.many}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></sc-if>
+</button>
+<span style="min-width: 18px; text-align: center; font-size: 15px; font-weight: 700">{{item.qty}}</span>
+<button type="button" aria-label="{{item.plusLabel}}" style="width: 44px; height: 44px; border: 0; padding: 0; background: transparent; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="width: 32px; height: 32px; border-radius: 999px; background: #0F2A1E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+</div>
+</li>
+</sc-for>
+</ul>
+
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 18px; border-radius: 20px; border: 1.5px dashed #CFCCC2; background: transparent; text-align: left; font-size: 15px; font-weight: 600; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E7A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg>
+<span style="flex: 1">Have a promo code?</span>
+<span style="font-weight: 700; color: #0E7A43">Add</span>
+</button>
+
+<section aria-labelledby="bill-title" style="position: relative; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06); overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 8px">
+<h2 id="bill-title" style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 21px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em">Bill details</h2>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px"><span>Subtotal · 11 items</span><span>AED 134.15</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px"><span style="display: flex; flex-direction: column"><span>Delivery fee</span><span style="font-size: 13px; line-height: 18px; color: #5E6A63">Same price for every slot</span></span><span>AED 15.00</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px"><span style="display: flex; flex-direction: column"><span>Service fee</span><span style="font-size: 13px; line-height: 18px; color: #5E6A63">Picking and packing by our team</span></span><span>AED 5.00</span></div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 28px">
+<span style="position: absolute; left: -14px; top: 0; width: 28px; height: 28px; border-radius: 999px; background: #F4F3EE"></span>
+<span style="position: absolute; right: -14px; top: 0; width: 28px; height: 28px; border-radius: 999px; background: #F4F3EE"></span>
+<span style="position: absolute; left: 24px; right: 24px; top: 13px; border-top: 2px dashed #E1DFD7"></span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 4px 20px 20px">
+<div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700">Total to pay</p>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #5E6A63">Incl. AED 7.34 VAT · nothing added later</p>
+</div>
+<span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 30px; line-height: 34px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap">AED 154.15</span>
+</div>
+</section>
+
+<a href="#" style="align-self: center; min-height: 44px; padding: 0 12px; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-underline-offset: 3px">Continue shopping</a>
+</main>
+
+<div class="dock" style="position: absolute; left: 12px; right: 12px; bottom: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 20px; border-radius: 26px; background: #0F2A1E; box-shadow: 0 24px 48px -16px rgba(15, 42, 30, 0.55)">
+<div style="display: flex; flex-direction: column; color: #FFFFFF">
+<span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 22px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em">AED 154.15</span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #B9C7BE">Incl. fees &amp; VAT</span>
+</div>
+<a href="V2Delivery.dc.html" style="margin-left: auto; height: 54px; padding: 0 24px; border-radius: 18px; background: #C6F432; color: #0F2A1E; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">Checkout <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1540}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Hass avocados', 'Pack of 2', 12.5, 1, '/_blob/6ffbb1317e6b30fa8534e95c1fe3985e', '#E6F2D4'],
+      ['Bananas', '1 kg', 6.95, 2, '/_blob/9d8b8ecff139a7dbf95eaabf66e0cc12', '#FFF4C7'],
+      ['Fresh full-fat milk', '2 L', 11.5, 2, '/_blob/761abec5eee9224e4429685687c00aee', '#EAF0F7'],
+      ['Free-range eggs', '12 pack', 16.75, 1, '/_blob/3477230b5380c415ff8af687dd9fc7dd', '#FBEEDB'],
+      ['Sourdough loaf', '600 g', 14, 1, '/_blob/485f48ab24c26b7ccf71cd1258a869e1', '#F6E6D3'],
+      ['Cherry tomatoes', '250 g', 7.25, 2, '/_blob/3148364450c31107be3d28ad34537fab', '#FBE1DC'],
+      ['Strawberries', '250 g', 15, 1, '/_blob/e7ba4eaa303da2c1bb5e318cd34c7566', '#FCE0E4'],
+      ['Chicken drumsticks', '1 kg', 24.5, 1, '/_blob/630f796ad49b2dca9cab2086179884e7', '#F7E7D8']
+    ];
+    const money = (n) => 'AED ' + n.toFixed(2);
+    const items = rows.map(([name, unit, price, qty, img, tint]) => ({
+      name, img, tint, qty,
+      meta: qty > 1 ? unit + ' · ' + money(price) + ' each' : unit,
+      price: money(price * qty),
+      one: qty === 1,
+      many: qty > 1,
+      minusLabel: (qty === 1 ? 'Remove ' : 'Decrease ') + name,
+      plusLabel: 'Increase ' + name
+    }));
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

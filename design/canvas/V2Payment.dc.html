@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment · Signature</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E7A43}a:hover{color:#0A5C32}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #0E7A43;outline-offset:2px}
+.dock :focus-visible{outline-color:#C6F432}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1240px; box-sizing: border-box; background: #F4F3EE; font-family: Inter, system-ui, sans-serif; color: #0F1A14; display: flex; flex-direction: column; overflow: hidden; font-variant-numeric: tabular-nums">
+
+<header style="display: flex; align-items: center; gap: 14px; padding: 14px 16px 10px">
+<a href="V2Slot.dc.html" aria-label="Back to delivery time" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.06), 0 6px 16px rgba(15, 26, 20, 0.06); display: flex; align-items: center; justify-content: center; color: #0F1A14"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 7px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; line-height: 16px; font-weight: 600"><span>Payment</span><span style="color: #5E6A63">Step 3 of 3</span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><span style="height: 6px; border-radius: 3px; background: #0F2A1E"></span><span style="height: 6px; border-radius: 3px; background: #0F2A1E"></span><span style="height: 6px; border-radius: 3px; background: #0F2A1E"></span></div>
+</div>
+</header>
+
+<main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 10px 16px 120px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 40px; line-height: 42px; font-weight: 800; letter-spacing: -0.04em">Pay securely</h1>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #5E6A63">AED 154.15, the same total you saw in your basket.</p>
+</div>
+
+<button type="button" style="height: 56px; border: 0; border-radius: 18px; background: #000000; color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer">Pay with Apple Pay</button>
+
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: #5E6A63"><span style="flex: 1; height: 1px; background: #DAD8D0"></span>or pay by card<span style="flex: 1; height: 1px; background: #DAD8D0"></span></div>
+
+<div aria-hidden="true" style="position: relative; height: 206px; box-sizing: border-box; padding: 22px; border-radius: 24px; background: #0F2A1E; color: #FFFFFF; overflow: hidden; box-shadow: 0 28px 40px -24px rgba(15, 42, 30, 0.7)">
+<svg width="280" height="280" viewBox="0 0 280 280" fill="none" style="position: absolute; right: -96px; top: -110px"><circle cx="140" cy="140" r="139" stroke="#C6F432" stroke-opacity="0.18"/><circle cx="140" cy="140" r="104" stroke="#C6F432" stroke-opacity="0.18"/><circle cx="140" cy="140" r="69" stroke="#C6F432" stroke-opacity="0.18"/></svg>
+<div style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="width: 42px; height: 32px; border-radius: 8px; background: #D9E6A8; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 6px; box-sizing: border-box"><span style="height: 2px; background: rgba(15, 42, 30, 0.25)"></span><span style="height: 2px; background: rgba(15, 42, 30, 0.25)"></span><span style="height: 2px; background: rgba(15, 42, 30, 0.25)"></span></span>
+<span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #C6F432">freshcart</span>
+</div>
+<span style="font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0.1em">4242 4242 4242 4242</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #B9C7BE">EXPIRES</span><span style="font-size: 15px; font-weight: 600; letter-spacing: 0.06em">09 / 28</span></span>
+<span style="font-size: 24px; font-weight: 800; font-style: italic; letter-spacing: 0.02em">VISA</span>
+</div>
+</div>
+</div>
+
+<div style="border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06); overflow: hidden">
+<label style="display: flex; flex-direction: column; gap: 2px; padding: 11px 16px; cursor: text">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #5E6A63">Card number</span>
+<span style="display: flex; align-items: center; gap: 8px"><input type="text" inputmode="numeric" autocomplete="cc-number" value="4242 4242 4242 4242" style="flex: 1; min-width: 0; height: 28px; padding: 0; border: 0; background: transparent; font-size: 16px; font-weight: 500; letter-spacing: 0.04em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E7A43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+</label>
+<div style="height: 1px; background: #EFEDE7"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<label style="display: flex; flex-direction: column; gap: 2px; padding: 11px 16px; cursor: text">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; color: #5E6A63">Expiry (MM / YY)</span>
+<input type="text" inputmode="numeric" autocomplete="cc-exp" value="09 / 28" style="width: 100%; height: 28px; padding: 0; border: 0; background: transparent; font-size: 16px; font-weight: 500">
+</label>
+<div style="padding: 5px; border-left: 1px solid #EFEDE7">
+<label style="display: flex; flex-direction: column; gap: 2px; padding: 6px 11px; border-radius: 16px; box-shadow: inset 0 0 0 2px #0E7A43; background: #F6FBF3; cursor: text">
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; color: #0E7A43">Security code</span>
+<input type="text" inputmode="numeric" autocomplete="cc-csc" value="12" aria-describedby="v2-cvc-hint" style="width: 100%; height: 28px; padding: 0; border: 0; background: transparent; font-size: 16px; font-weight: 500">
+</label>
+</div>
+</div>
+</div>
+<p id="v2-cvc-hint" style="margin: -8px 0 0; padding: 0 4px; text-align: right; font-size: 13px; line-height: 18px; color: #5E6A63">3 digits on the back of your card</p>
+
+<label style="position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 16px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06); cursor: pointer">
+<input type="checkbox" role="switch" checked="{{ true }}" style="position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Save card for next time</span><span style="font-size: 13px; line-height: 18px; color: #5E6A63">Your next order takes 2 taps</span></span>
+<span aria-hidden="true" style="position: relative; width: 52px; height: 32px; flex-shrink: 0; border-radius: 999px; background: #0E7A43"><span style="position: absolute; top: 3px; right: 3px; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2)"></span></span>
+</label>
+
+<section aria-labelledby="v2-pay-summary" style="position: relative; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15, 26, 20, 0.04), 0 8px 24px rgba(15, 26, 20, 0.06); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 12px 14px 16px">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 14px; background: #EEF8D6; display: flex; align-items: center; justify-content: center"><img src="/_blob/8e1aefaa2f8178a1dbc87dca35cf815f" alt="" style="width: 28px; height: 28px; object-fit: contain"></span>
+<div style="flex: 1; min-width: 0">
+<h2 id="v2-pay-summary" style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 700">Wed 2 Dec, 6 – 8 PM</h2>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #5E6A63">Marina Heights Tower, Apt 1204</p>
+</div>
+<a href="V2Slot.dc.html" style="flex-shrink: 0; min-height: 44px; padding: 0 8px; display: flex; align-items: center; font-size: 14px; font-weight: 700">Change</a>
+</div>
+<div aria-hidden="true" style="position: relative; height: 24px">
+<span style="position: absolute; left: -12px; top: 0; width: 24px; height: 24px; border-radius: 999px; background: #F4F3EE"></span>
+<span style="position: absolute; right: -12px; top: 0; width: 24px; height: 24px; border-radius: 999px; background: #F4F3EE"></span>
+<span style="position: absolute; left: 22px; right: 22px; top: 11px; border-top: 2px dashed #E1DFD7"></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 6px 16px 18px; font-size: 14px; line-height: 20px">
+<div style="display: flex; justify-content: space-between"><span style="color: #4A564F">Subtotal · 11 items</span><span>AED 134.15</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #4A564F">Delivery fee</span><span>AED 15.00</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #4A564F">Service fee</span><span>AED 5.00</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><span style="font-size: 15px; font-weight: 700">Total · incl. VAT</span><span style="font-family: 'Bricolage Grotesque', Inter, sans-serif; font-size: 24px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em">AED 154.15</span></div>
+</div>
+</section>
+</main>
+
+<div class="dock" style="position: absolute; left: 12px; right: 12px; bottom: 16px; padding: 8px; border-radius: 26px; background: #0F2A1E; box-shadow: 0 24px 48px -16px rgba(15, 42, 30, 0.55)">
+<a href="V2Confirmation.dc.html" style="height: 58px; border-radius: 20px; background: #C6F432; color: #0F2A1E; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pay AED 154.15</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button and input states · Paper and pen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&amp;family=Fraunces:opsz,wght@9..144,500..700&amp;family=Geist+Mono:wght@400..600&amp;family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes stSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+.st-grid{display:grid;grid-template-columns:150px repeat(6, 1fr);gap:14px 14px;align-items:center}
+.st-col{font-size:11px;line-height:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6B6457}
+.st-name{font-size:14px;font-weight:600}
+.st-name small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6B6457}
+.st-btn{height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;box-sizing:border-box}
+.st-p{background:#1C1A16;color:#FBF8F1}
+.st-s{border:1.5px solid #1C1A16;color:#1C1A16}
+.st-g{color:#1C1A16;text-decoration:underline;text-decoration-color:#D4CBB8;text-underline-offset:4px}
+.st-focus{outline:2px solid #1C1A16;outline-offset:2px}
+.st-off{background:#EBE4D6;color:#4F493F;border-color:transparent}
+.st-in{height:50px;border-radius:12px;background:#FFFFFF;border:1px solid #8A8273;padding:0 13px;display:flex;align-items:center;font-size:15px;box-sizing:border-box}
+.st-lab{font-size:12px;font-weight:600;margin-bottom:5px}
+.st-msg{margin-top:5px;font-size:12px;line-height:16px;font-weight:600;color:#C23A20}
+.st-chip{height:40px;border-radius:999px;border:1px solid #D4CBB8;display:inline-flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;box-sizing:border-box}
+.st-spin{width:15px;height:15px;box-sizing:border-box;border-radius:999px;border:2.5px solid currentColor;border-top-color:transparent;animation:stSpin 800ms linear infinite}
+.st-note{font-size:12px;line-height:17px;color:#6B6457}
+</style>
+</helmet>
+<div style="width: 1280px; height: 900px; box-sizing: border-box; padding: 48px 56px; background: #F3EEE4; font-family: Geist, system-ui, sans-serif; color: #1C1A16; display: flex; flex-direction: column; gap: 22px">
+<div>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.03em">Button and input states</h1>
+<p style="margin: 8px 0 0; max-width: 860px; font-size: 16px; line-height: 24px; color: #4F493F">Every state the app draws, from <span style="font-family: 'Geist Mono', monospace; font-size: 14px">apps/mobile/src/ui.tsx</span>. Focus is the keyboard ring (a 2 px ink outline); touch and mouse presses don't show it. Pressed buttons scale to 98% and Android adds a ripple.</p>
+</div>
+
+<section style="padding: 22px; border-radius: 16px; background: #FBF8F1; border: 1px solid #E3DCCD">
+<div class="st-grid">
+<span></span><span class="st-col">Default</span><span class="st-col">Hover</span><span class="st-col">Focus</span><span class="st-col">Pressed</span><span class="st-col">Disabled</span><span class="st-col">Loading</span>
+
+<span class="st-name">Primary<small>one per screen</small></span>
+<span class="st-btn st-p">Pay AED 154.15</span>
+<span class="st-btn st-p" style="background: #38332B">Pay AED 154.15</span>
+<span class="st-btn st-p st-focus">Pay AED 154.15</span>
+<span class="st-btn st-p" style="transform: scale(0.98)">Pay AED 154.15</span>
+<span class="st-btn st-off">Waiting…</span>
+<span class="st-btn st-p"><span class="st-spin"></span>Paying…</span>
+
+<span class="st-name">Secondary<small>outline pill</small></span>
+<span class="st-btn st-s">Apply</span>
+<span class="st-btn st-s" style="background: rgba(28, 26, 22, 0.06)">Apply</span>
+<span class="st-btn st-s st-focus">Apply</span>
+<span class="st-btn st-s" style="transform: scale(0.98); background: rgba(28, 26, 22, 0.06)">Apply</span>
+<span class="st-btn st-s st-off">Apply</span>
+<span class="st-btn st-s"><span class="st-spin"></span>Checking…</span>
+
+<span class="st-name">Ghost<small>text action</small></span>
+<span class="st-btn st-g">See all times</span>
+<span class="st-btn st-g" style="background: rgba(28, 26, 22, 0.06)">See all times</span>
+<span class="st-btn st-g st-focus">See all times</span>
+<span class="st-btn st-g" style="transform: scale(0.98)">See all times</span>
+<span class="st-btn st-g st-off" style="text-decoration: none">See all times</span>
+<span class="st-note">Not used: ghost actions are instant</span>
+</div>
+</section>
+
+<section style="padding: 22px; border-radius: 16px; background: #FBF8F1; border: 1px solid #E3DCCD">
+<div class="st-grid">
+<span></span><span class="st-col">Default</span><span class="st-col">Hover</span><span class="st-col">Focus</span><span class="st-col">Error</span><span class="st-col">Valid</span><span class="st-col">Disabled</span>
+
+<span class="st-name">Input<small>label above, 50 px</small></span>
+<div><div class="st-lab">Mobile number</div><div class="st-in" style="color: #6B6457">050 123 4567</div></div>
+<div><div class="st-lab">Mobile number</div><div class="st-in" style="border-color: #4F493F; color: #6B6457">050 123 4567</div></div>
+<div><div class="st-lab">Mobile number</div><div class="st-in" style="border: 2px solid #1C1A16; padding: 0 12px; box-shadow: 0 0 0 4px rgba(255, 216, 74, 0.55)">050 12|</div></div>
+<div><div class="st-lab">Mobile number</div><div class="st-in" style="border: 2px solid #C23A20; padding: 0 12px">050 123</div><div class="st-msg">Enter a UAE mobile number, like 050 123 4567</div></div>
+<div><div class="st-lab">Mobile number</div><div class="st-in" style="justify-content: space-between">050 123 4567<span style="color: #23703C; font-weight: 700">✓</span></div></div>
+<div><div class="st-lab">Mobile number</div><div class="st-in" style="background: #EBE4D6; border-color: #D4CBB8; color: #6B6457">050 123 4567</div></div>
+</div>
+</section>
+
+<section style="padding: 22px; border-radius: 16px; background: #FBF8F1; border: 1px solid #E3DCCD">
+<div class="st-grid">
+<span></span><span class="st-col">Default</span><span class="st-col">Hover</span><span class="st-col">Focus</span><span class="st-col">Selected</span><span class="st-col">Slot, full</span><span class="st-col">Slot, selected</span>
+
+<span class="st-name">Chips and tiles<small>44 px tap area</small></span>
+<span><span class="st-chip">Work</span></span>
+<span><span class="st-chip" style="border-color: #4F493F; background: rgba(28, 26, 22, 0.06)">Work</span></span>
+<span><span class="st-chip st-focus">Work</span></span>
+<span><span class="st-chip" style="background: #1C1A16; border-color: #1C1A16; color: #FBF8F1">Home</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px; height: 70px; justify-content: center; padding: 0 12px; border-radius: 14px; background: #EBE4D6; color: #6B6457"><b style="font-size: 15px">12 – 2 PM</b><span style="font-size: 12px; font-weight: 600">Full</span></span>
+<span style="position: relative; display: flex; flex-direction: column; gap: 4px; height: 70px; justify-content: center; padding: 0 11px; border-radius: 14px; border: 2px solid #1C1A16; background: #FBF8F1"><b style="font-size: 15px">6 – 8 PM</b><span style="font-size: 12px; font-weight: 600">Selected</span><span style="position: absolute; top: 9px; right: 9px; width: 20px; height: 20px; border-radius: 999px; background: #1C1A16; color: #FBF8F1; font-size: 11px; display: flex; align-items: center; justify-content: center">✓</span></span>
+</div>
+</section>
+<p class="st-note" style="margin: 0">Screen readers hear the state too: radios and chips expose aria-checked, day tabs aria-selected, toggles aria-expanded, and busy buttons aria-busy. Checked with axe on every screen in light and dark.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

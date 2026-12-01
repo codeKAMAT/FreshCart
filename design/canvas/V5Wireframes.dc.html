@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Low-fi wireframes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&amp;family=Fraunces:opsz,wght@9..144,500..700&amp;family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F6F3;font-family:Geist,system-ui,sans-serif;color:#222}
+.sheet{width:1400px;padding:56px 64px 64px}
+h1{margin:0;font:600 44px/1.05 Fraunces;letter-spacing:-.03em}
+.sub{margin:10px 0 0;font-size:17px;line-height:1.5;color:#666;max-width:900px}
+.flow{margin-top:44px}
+.flow h2{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#777}
+.flow h2 b{color:#222}
+.row{display:flex;align-items:flex-start;gap:0}
+.cell{width:250px;flex-shrink:0}
+.arrow{width:66px;flex-shrink:0;height:470px;margin-top:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#999;font-size:28px}
+.arrow span{font:700 17px Caveat;color:#B5462F}
+.gap{width:66px;flex-shrink:0}
+.wf{position:relative;width:250px;height:470px;border:2px solid #333;border-radius:30px;background:#fff;padding:22px 14px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.name{margin:0 0 8px 2px;font-size:13px;font-weight:600;color:#444}
+.cap{margin-top:12px;font:700 18px/1.25 Caveat;color:#B5462F}
+.cap div{margin-top:2px}
+.l{height:8px;border-radius:4px;background:#D6D6D6}
+.l.d{background:#9A9A9A}
+.t{height:16px;border-radius:5px;background:#333;width:60%}
+.hdr{display:flex;align-items:center;gap:6px;height:18px}
+.ic{width:14px;height:14px;border-radius:4px;border:2px solid #555}
+.pill{height:16px;border-radius:9px;border:1.5px solid #999;padding:0 6px;font-size:9px;line-height:13px;color:#666}
+.box{border:1.5px solid #BBB;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.box.dash{border-style:dashed}
+.item{display:flex;align-items:center;gap:7px}
+.thumb{width:28px;height:28px;border-radius:7px;background:#E2E2E2;flex-shrink:0}
+.stp{margin-left:auto;width:62px;height:24px;border-radius:12px;border:1.5px solid #555;font-size:11px;line-height:21px;text-align:center;color:#444;flex-shrink:0}
+.lines{flex:1;display:flex;flex-direction:column;gap:4px}
+.dots{display:flex;align-items:center;gap:5px;font-size:9px;color:#777}
+.dots i{flex:1;border-bottom:1.5px dotted #AAA}
+.cta{margin-top:auto;height:38px;border-radius:19px;background:#2A2A2A;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.cta.c{justify-content:center}
+.cta.off{background:#DDD;color:#777}
+.ghostlink{align-self:center;font-size:10px;color:#666;text-decoration:underline}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{height:20px;border-radius:10px;border:1.5px solid #AAA;padding:0 8px;font-size:9px;line-height:17px;color:#555}
+.chip.on{background:#333;border-color:#333;color:#fff}
+.field{display:flex;flex-direction:column;gap:3px}
+.field .lab{width:45%;height:6px;border-radius:3px;background:#9A9A9A}
+.field .in{height:22px;border-radius:7px;border:1.5px solid #888}
+.field.err .in{border:2px solid #B5462F}
+.field.err .msg{width:70%;height:5px;border-radius:3px;background:#E3A79A}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.steps i{height:3px;border-radius:2px;background:#DDD}
+.steps i.on{background:#333}
+.days{display:flex;gap:5px}
+.days i{flex:1;height:30px;border-radius:7px;border:1.5px solid #BBB}
+.days i.on{background:#333;border-color:#333}
+.days i.full{background:#EEE;border-color:#EEE}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.slots i{height:34px;border-radius:8px;border:1.5px solid #BBB}
+.slots i.on{border:2.5px solid #333}
+.slots i.full{background:#EEE;border-color:#EEE;position:relative}
+.slots i.full::after{content:"full";position:absolute;inset:0;font:normal 9px/32px Geist;text-align:center;color:#999}
+.note{border-radius:4px;background:#ECECEC;padding:7px 8px;display:flex;flex-direction:column;gap:4px;transform:rotate(-1.2deg)}
+.banner{border-radius:8px;border:1.5px solid #B5462F;background:#FBEDE9;padding:7px;display:flex;flex-direction:column;gap:4px}
+.bar{margin:-22px -14px 0;padding:10px 14px;background:#2A2A2A;display:flex;flex-direction:column;gap:4px}
+.bar .l{background:#777}
+.map{height:96px;border-radius:9px;background:#EEE;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0}
+.tl{display:flex;flex-direction:column;gap:9px}
+.tl div{display:flex;align-items:center;gap:7px}
+.tl b{width:12px;height:12px;border-radius:6px;border:2px solid #BBB;flex-shrink:0}
+.tl b.on{background:#333;border-color:#333}
+.radio{display:flex;align-items:center;gap:7px;border:1.5px solid #BBB;border-radius:9px;padding:7px}
+.radio.on{border:2.5px solid #333}
+.radio b{width:12px;height:12px;border-radius:6px;border:2px solid #999;flex-shrink:0}
+.radio.on b{border:4px solid #333}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.sheetup{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.big{height:22px;border-radius:6px;background:#333}
+.legend{margin-top:48px;display:flex;gap:28px;font-size:14px;color:#666;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+</style>
+</helmet>
+<div class="sheet">
+  <h1>Low-fi wireframes</h1>
+  <p class="sub">Structure before style. These fixed the number of steps, where each decision sits and what happens when something fails, before any colour or type was chosen. The red notes are the reason behind each screen.</p>
+
+  <section class="flow">
+    <h2><b>Returning shopper (Sara)</b> · 2 taps</h2>
+    <div class="row">
+      <div class="cell">
+        <div class="name">Basket</div><div class="wf">
+          <div class="hdr"><span class="ic"></span><span class="l d" style="width:60px"></span><span style="flex:1"></span><span class="pill">11 items</span></div>
+          <div class="t"></div>
+          <div class="note"><div class="l d" style="width:50%"></div><div class="l" style="width:75%"></div></div>
+          <div class="box">
+            <div class="item"><span class="thumb"></span><span class="lines"><span class="l d" style="width:80%"></span><span class="l" style="width:50%"></span></span><span class="stp">−  1  +</span></div>
+            <div class="item"><span class="thumb"></span><span class="lines"><span class="l d" style="width:70%"></span><span class="l" style="width:45%"></span></span><span class="stp">−  2  +</span></div>
+            <div class="item"><span class="thumb"></span><span class="lines"><span class="l d" style="width:75%"></span><span class="l" style="width:40%"></span></span><span class="stp">−  1  +</span></div>
+          </div>
+          <div class="box">
+            <div class="dots">Items<i></i>134.15</div><div class="dots">Delivery<i></i>15.00</div><div class="dots">Service<i></i>5.00</div>
+            <div class="dots" style="color:#222;font-weight:700">Total<i style="border:0"></i>AED 154.15</div>
+          </div>
+          <div class="cta"><span>Checkout</span><span>AED 154.15 →</span></div>
+        </div>
+        <div class="cap"><div>① fees + final total from the start</div><div>② 44 px steppers, not 24 px</div><div>③ one action, in the thumb zone</div></div>
+      </div>
+      <div class="arrow">→<span>tap 1</span></div>
+      <div class="cell">
+        <div class="name">Review and pay</div><div class="wf">
+          <div class="hdr"><span class="ic"></span><span class="l d" style="width:50px"></span><span style="flex:1"></span><span class="pill">Express</span></div>
+          <div class="t" style="width:75%"></div>
+          <div class="box">
+            <div class="item"><span class="lines"><span class="l" style="width:35%"></span><span class="l d" style="width:80%;height:10px"></span></span><span class="chip">Change</span></div>
+            <div class="item"><span class="lines"><span class="l" style="width:35%"></span><span class="l d" style="width:85%"></span></span><span class="chip">Change</span></div>
+            <div class="item"><span class="lines"><span class="l" style="width:35%"></span><span class="l d" style="width:55%"></span></span><span class="chip">Change</span></div>
+          </div>
+          <div class="item"><span class="thumb" style="border-radius:14px"></span><span class="thumb" style="border-radius:14px;margin-left:-14px"></span><span class="l d" style="width:50px"></span></div>
+          <div class="box"><div class="dots">Items<i></i>134.15</div><div class="dots">Fees<i></i>20.00</div><div class="dots" style="color:#222;font-weight:700">Total<i style="border:0"></i>AED 154.15</div></div>
+          <div class="cta c">🔒 Pay AED 154.15</div>
+        </div>
+        <div class="cap"><div>① address, usual slot and card prefilled</div><div>② each is one "Change" away</div><div>③ same number as the basket</div></div>
+      </div>
+      <div class="arrow">→<span>tap 2</span></div>
+      <div class="cell">
+        <div class="name">Order placed</div><div class="wf">
+          <div class="l d" style="width:30%;height:10px"></div>
+          <div class="t" style="width:70%"></div>
+          <div class="big" style="width:85%"></div>
+          <div class="box dash" style="margin-top:6px"><div class="l d" style="width:40%"></div><div class="dots">2 × item<i></i>13.90</div><div class="dots">2 × item<i></i>23.00</div><div class="dots">+ 6 more<i></i>84.75</div><div class="dots" style="color:#222;font-weight:700">Paid<i style="border:0"></i>AED 154.15</div></div>
+          <div class="note"><div class="l" style="width:90%"></div><div class="l" style="width:70%"></div></div>
+          <div class="cta c">Track my order</div>
+        </div>
+        <div class="cap"><div>① delivery time first, biggest</div><div>② a receipt, not "order received"</div><div>③ next steps: text + edit window</div></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="cell">
+        <div class="name">Track order</div><div class="wf">
+          <div class="l" style="width:35%"></div>
+          <div class="big" style="width:45%"></div>
+          <div class="map"><svg viewBox="0 0 220 96" preserveAspectRatio="none"><path d="M24 22 H96 V58 H160 V80 H196" fill="none" stroke="#333" stroke-width="3"/><circle cx="24" cy="22" r="8" fill="#333"/><circle cx="196" cy="80" r="8" fill="#fff" stroke="#333" stroke-width="2.5"/><circle cx="140" cy="58" r="9" fill="#bbb" stroke="#333" stroke-width="2"/></svg></div>
+          <div class="box tl"><div><b class="on"></b><span class="l d" style="width:55%"></span></div><div><b class="on"></b><span class="l d" style="width:45%"></span></div><div><b class="on"></b><span class="l d" style="width:50%"></span></div><div><b></b><span class="l" style="width:40%"></span></div></div>
+          <div class="cta c off" style="background:#fff;border:1.5px solid #333;color:#333">Next stage (demo)</div>
+        </div>
+        <div class="cap"><div>① answers "where is it?" before a ticket</div><div>② map + four plain stages</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <h2><b>New guest</b> · basket + 3 steps, no account</h2>
+    <div class="row">
+      <div class="cell">
+        <div class="name">1 · Delivery details</div><div class="wf">
+          <div class="steps"><i class="on"></i><i></i><i></i></div>
+          <div class="t" style="width:80%"></div>
+          <div class="l" style="width:75%"></div>
+          <div class="box"><div class="field"><span class="lab"></span><span class="in"></span></div><div class="field err"><span class="lab"></span><span class="in"></span><span class="msg"></span></div><div class="field"><span class="lab"></span><span class="in"></span></div></div>
+          <div class="box"><div class="chips"><span class="chip on">Home</span><span class="chip">Work</span><span class="chip">Other</span></div><div class="field"><span class="lab"></span><span class="in"></span></div><div class="field"><span class="lab"></span><span class="in"></span></div></div>
+          <div class="cta"><span>Choose a time</span><span>AED 154.15 →</span></div>
+        </div>
+        <div class="cap"><div>① guest by default; "Sign in" up top</div><div>② labels above, error under the field</div><div>③ 8 UAE fields, not 11</div></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="cell">
+        <div class="name">2 · Delivery time</div><div class="wf">
+          <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+          <div class="t" style="width:75%"></div>
+          <div class="box"><div class="item"><span class="lines"><span class="l" style="width:35%"></span><span class="l d" style="width:80%"></span></span><span class="chip">Change</span></div></div>
+          <div class="days"><i class="on"></i><i></i><i></i><i></i><i class="full"></i></div>
+          <div class="slots"><i></i><i class="full"></i><i></i><i></i><i class="on"></i><i></i></div>
+          <div class="note" style="transform:none"><div class="l d" style="width:85%"></div></div>
+          <div class="cta"><span>Go to payment</span><span>AED 154.15 →</span></div>
+        </div>
+        <div class="cap"><div>① day chips + tiles, not 42 options</div><div>② full slots can't be picked</div><div>③ slot held 15 minutes</div></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="cell">
+        <div class="name">3 · Payment</div><div class="wf">
+          <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="t" style="width:70%"></div>
+          <div class="cta c" style="margin-top:0;height:30px">Pay with Google Pay</div>
+          <div class="dots" style="justify-content:center">or card</div>
+          <div class="box"><div class="field"><span class="lab"></span><span class="in"></span></div><div style="display:flex;gap:6px"><div class="field" style="flex:1"><span class="lab"></span><span class="in"></span></div><div class="field" style="flex:1"><span class="lab"></span><span class="in"></span></div></div><div class="field"><span class="lab"></span><span class="in"></span></div></div>
+          <div class="box"><div class="dots" style="color:#222;font-weight:700">Total<i style="border:0"></i>AED 154.15</div></div>
+          <div class="cta c">🔒 Pay AED 154.15</div>
+        </div>
+        <div class="cap"><div>① wallet first, card second</div><div>② card number formatted as you type</div><div>③ Pay never greyed out: it points to the error</div></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="cell" style="opacity:.55">
+        <div class="name">Order placed</div><div class="wf" style="border-style:dashed">
+          <div class="l d" style="width:30%;height:10px"></div><div class="t" style="width:70%"></div><div class="big" style="width:85%"></div>
+          <div class="box dash"><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div><div class="l" style="width:70%"></div></div>
+          <div class="cta c">Track my order</div>
+        </div>
+        <div class="cap" style="color:#888"><div>same as above</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <h2><b>When things go wrong</b> · every failure has a way out</h2>
+    <div class="row">
+      <div class="cell">
+        <div class="name">Slot sold out</div><div class="wf">
+          <div class="t"></div><div class="box"><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div></div>
+          <div class="scrim"></div>
+          <div class="sheetup">
+            <div class="note"><div class="l d" style="width:40%"></div><div class="l d" style="width:85%;height:10px"></div><div class="l" style="width:90%"></div></div>
+            <div class="radio on"><b></b><span class="l d" style="width:60%"></span></div>
+            <div class="radio"><b></b><span class="l d" style="width:55%"></span></div>
+            <div class="radio"><b></b><span class="l d" style="width:50%"></span></div>
+            <div class="cta c" style="margin-top:2px">Use the closest time</div>
+          </div>
+        </div>
+        <div class="cap"><div>① the 3 nearest times, best one picked</div><div>② the basket is never lost</div></div>
+      </div>
+      <div class="gap"></div>
+      <div class="cell">
+        <div class="name">Payment declined</div><div class="wf">
+          <div class="t" style="width:75%"></div>
+          <div class="banner"><div class="l d" style="width:55%"></div><div class="l" style="width:90%;background:#E3A79A"></div></div>
+          <div class="box"><div class="l" style="width:35%"></div><div class="l d" style="width:80%"></div><div class="l" style="width:60%;background:#E3A79A"></div></div>
+          <div class="box"><div class="l" style="width:85%"></div><div class="l" style="width:70%"></div></div>
+          <div class="cta c">↻ Try again · AED 154.15</div>
+        </div>
+        <div class="cap"><div>① "you haven't been charged" first</div><div>② only the CVC is cleared; slot stays held</div></div>
+      </div>
+      <div class="gap"></div>
+      <div class="cell">
+        <div class="name">Offline / slow</div><div class="wf">
+          <div class="bar"><div class="l" style="width:40%"></div><div class="l" style="width:85%"></div></div>
+          <div class="t" style="width:70%;margin-top:6px"></div>
+          <div class="box"><div class="l" style="width:85%"></div><div class="l" style="width:65%"></div><div class="l" style="width:75%"></div></div>
+          <div class="note" style="transform:none;margin-top:auto"><div class="l d" style="width:60%"></div><div class="l" style="width:85%"></div></div>
+          <div class="cta c off" style="margin-top:6px">Waiting for connection</div>
+        </div>
+        <div class="cap"><div>① basket saved on the phone</div><div>② slow: "you won't be charged twice"</div></div>
+      </div>
+      <div class="gap"></div>
+      <div class="cell">
+        <div class="name">Empty basket</div><div class="wf">
+          <div class="t" style="width:80%"></div>
+          <div class="l" style="width:85%"></div>
+          <div class="note" style="margin-top:8px"><div class="l d" style="width:55%"></div><div class="item"><span class="thumb"></span><span class="thumb"></span><span class="thumb"></span><span class="thumb"></span></div><div class="l" style="width:45%"></div></div>
+          <div class="cta c" style="margin-top:12px">Add all 11 items</div>
+          <span class="ghostlink">Browse groceries</span>
+        </div>
+        <div class="cap"><div>① last week's shop in one tap</div><div>② not a dead end</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="legend"><span><span class="cta c" style="width:70px;height:22px;margin:0;font-size:9px">Action</span> one primary action per screen</span><span><span class="note" style="width:46px;height:22px;transform:none"></span> the one thing worth noticing</span><span><span style="font:700 18px Caveat;color:#B5462F">red note</span> why it is there</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":2210}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
