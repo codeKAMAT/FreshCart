@@ -1,0 +1,14 @@
+import { readFileSync } from "node:fs";
+import { chromium } from "/Users/sachinkamat/Developer/FreshCart/node_modules/playwright-core/index.mjs";
+const AXE = readFileSync("/Users/sachinkamat/Developer/FreshCart/node_modules/axe-core/axe.min.js", "utf8");
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await page.goto("http://127.0.0.1:4188/", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+await page.getByText("Sara · returning shopper").first().click(); await page.waitForTimeout(900);
+await page.getByRole("button", { name: /Checkout/ }).last().click(); await page.waitForTimeout(900);
+await page.getByRole("button", { name: /Pay AED/ }).last().click();
+await page.getByRole("button", { name: /Track my order/ }).first().waitFor(); await page.waitForTimeout(2500);
+await page.addScriptTag({ content: AXE });
+const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["color-contrast"] })).violations.flatMap((v) => v.nodes.map((n) => ({ html: n.html.slice(0, 160), msg: n.any[0]?.message }))));
+console.log(JSON.stringify(r, null, 1));
+await browser.close();

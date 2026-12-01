@@ -1,0 +1,10 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { chromium } from "/Users/sachinkamat/Developer/FreshCart/node_modules/playwright-core/index.mjs";
+const dir = process.argv[2];
+const files = readdirSync(dir).filter((f) => f.endsWith(".png")).sort();
+const imgs = files.map((f) => `<img src="data:image/png;base64,${readFileSync(`${dir}/${f}`).toString("base64")}">`).join("");
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const page = await browser.newPage({ viewport: { width: 1800, height: 900 } });
+await page.setContent(`<style>body{margin:0;background:#333;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}img{width:100%}</style>${imgs}`);
+await page.screenshot({ path: process.argv[3], fullPage: true });
+await browser.close();

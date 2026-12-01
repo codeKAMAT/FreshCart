@@ -1,0 +1,12 @@
+import { chromium } from "/Users/sachinkamat/Developer/FreshCart/node_modules/playwright-core/index.mjs";
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("requestfailed", (r) => errors.push(`failed: ${r.url()}`));
+await page.goto("https://freshcart-checkout-nu.vercel.app/", { waitUntil: "networkidle" });
+await page.getByText("Sara · returning shopper").first().click();
+await page.waitForTimeout(900);
+console.log("basket shown:", await page.getByText("Your basket").first().isVisible());
+console.log(errors.length ? errors.join("\n") : "no errors");
+await browser.close();

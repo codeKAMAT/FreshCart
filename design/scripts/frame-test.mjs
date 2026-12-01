@@ -1,0 +1,26 @@
+import { chromium } from "/Users/sachinkamat/Developer/FreshCart/node_modules/playwright-core/index.mjs";
+const S = "/Users/sachinkamat/Developer/FreshCart/design/.out";
+const URL = process.argv[2] ?? "http://127.0.0.1:4183/";
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const errors = [];
+const run = async (name, viewport, mobile) => {
+  const page = await browser.newPage({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+  page.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
+  await page.goto(URL, { waitUntil: "networkidle" });
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${S}/frame-${name}-1-picker.png` });
+  await page.getByText("Slot sells out").first().click();
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${S}/frame-${name}-2-basket.png` });
+  await page.getByText("Checkout", { exact: true }).first().click();
+  await page.waitForTimeout(900);
+  await page.getByText("Pay AED").first().click();
+  await page.waitForTimeout(2000);
+  await page.screenshot({ path: `${S}/frame-${name}-3-sheet.png` });
+  await page.close();
+};
+await run("desktop", { width: 1440, height: 900 }, false);
+await run("short", { width: 1280, height: 720 }, false);
+await run("phone", { width: 390, height: 844 }, true);
+console.log(errors.length ? errors.join("\n") : "no errors");
+await browser.close();

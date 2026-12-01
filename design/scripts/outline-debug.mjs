@@ -1,0 +1,12 @@
+import { chromium } from "/Users/sachinkamat/Developer/FreshCart/node_modules/playwright-core/index.mjs";
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+await page.goto("http://localhost:4181/FreshCart/", { waitUntil: "networkidle" });
+await page.getByText("New guest").first().click();
+await page.waitForTimeout(700);
+await page.getByText("Checkout", { exact: true }).first().click();
+await page.waitForTimeout(900);
+const input = page.getByLabel("Full name", { exact: true });
+await input.focus();
+console.log(await input.evaluate((el) => ({ inline: el.getAttribute("style"), cls: el.className, outline: getComputedStyle(el).outline, ow: getComputedStyle(el).outlineWidth })));
+await browser.close();
