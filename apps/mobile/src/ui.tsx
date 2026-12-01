@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { formatMoney, type Product, type Totals } from "@freshcart/core";
 import * as Haptics from "expo-haptics";
-import { forwardRef, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
+import { createContext, forwardRef, useContext, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import {
   AccessibilityInfo,
   ActivityIndicator,
@@ -23,6 +23,7 @@ import {
   type ViewStyle,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { portal } from "./portal";
 import { IMAGES } from "./products";
 import { useT } from "./store";
 import { C, useTheme, type Face, type Weight } from "./theme";
@@ -757,17 +758,50 @@ export function SwitchVisual({ on }: { on: boolean }) {
 
 /* ---------- Bottom sheet ---------- */
 
-export function Sheet({ open, onClose, children, closeLabel }: { open: boolean; onClose: () => void; children: ReactNode; closeLabel: string }) {
+/** Web only: the element sheets render into (the app column, or the phone frame's screen). */
+export const PortalHost = createContext<unknown>(null);
+
+type SheetProps = { open: boolean; onClose: () => void; children: ReactNode; closeLabel: string };
+
+export function Sheet(props: SheetProps) {
+  const host = useContext(PortalHost);
+  if (Platform.OS === "web" && host) return props.open ? <>{portal(<InlineSheet {...props} />, host)}</> : null;
+  return (
+    <Modal visible={props.open} transparent animationType="slide" onRequestClose={props.onClose} statusBarTranslucent>
+      <Pressable style={{ flex: 1, backgroundColor: C.scrim }} onPress={props.onClose} accessibilityRole="button" accessibilityLabel={props.closeLabel} />
+      <SheetPanel>{props.children}</SheetPanel>
+    </Modal>
+  );
+}
+
+/** The web version: an overlay inside the host that fades the scrim in and slides the panel up. */
+function InlineSheet({ onClose, children, closeLabel }: SheetProps) {
+  const reduce = useReduceMotion();
+  const a = useRef(new Animated.Value(reduce ? 1 : 0)).current;
+  useEffect(() => {
+    if (reduce) return;
+    Animated.timing(a, { toValue: 1, duration: 260, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [a, reduce]);
+  return (
+    <View style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 50 }}>
+      <Animated.View style={{ flex: 1, opacity: a }}>
+        <Pressable style={{ flex: 1, backgroundColor: C.scrim }} onPress={onClose} accessibilityRole="button" accessibilityLabel={closeLabel} />
+      </Animated.View>
+      <Animated.View style={{ transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [60, 0] }) }] }}>
+        <SheetPanel>{children}</SheetPanel>
+      </Animated.View>
+    </View>
+  );
+}
+
+function SheetPanel({ children }: { children: ReactNode }) {
   const { rtl } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <Modal visible={open} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
-      <Pressable style={{ flex: 1, backgroundColor: C.scrim }} onPress={onClose} accessibilityRole="button" accessibilityLabel={closeLabel} />
-      <View style={{ backgroundColor: C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 16, paddingTop: 10, paddingBottom: Math.max(insets.bottom, 12) + 12, gap: 16, direction: rtl ? "rtl" : "ltr" }} accessibilityViewIsModal>
-        <View style={{ alignSelf: "center", width: 40, height: 4, borderRadius: 2, backgroundColor: C.rule }} />
-        {children}
-      </View>
-    </Modal>
+    <View style={{ backgroundColor: C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 16, paddingTop: 10, paddingBottom: Math.max(insets.bottom, 12) + 12, gap: 16, direction: rtl ? "rtl" : "ltr" }} accessibilityViewIsModal>
+      <View style={{ alignSelf: "center", width: 40, height: 4, borderRadius: 2, backgroundColor: C.rule }} />
+      {children}
+    </View>
   );
 }
 
