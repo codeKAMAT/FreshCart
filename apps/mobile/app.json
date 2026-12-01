@@ -44,9 +44,6 @@
       ]
     ],
     "scheme": "freshcart",
-    "backgroundColor": "#F3EEE4",
-    "experiments": {
-      "baseUrl": "/FreshCart"
-    }
+    "backgroundColor": "#F3EEE4"
   }
 }
