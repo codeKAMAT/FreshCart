@@ -28,6 +28,7 @@ Every event below is already emitted by the prototype. It's typed in `packages/c
 | Are fees understood? | Explainer opens | `fee_explainer_opened{step}` ÷ `checkout_started` | Watch; a rising rate means the copy needs work |
 | Do interruptions still kill orders? | Resume rate | `checkout_backgrounded` → `checkout_resumed` → `order_placed` | Completion after resume ≥ 80% of overall |
 | Does post-purchase sign-up work? | Account creation | `account_created_post_purchase` ÷ guest orders | > 25% |
+| Does tracking answer "where is my order?" | Tracking views per order | `tracking_viewed{orderId}` ÷ `order_placed` | Watch alongside "where is my order" tickets |
 
 ## Business outcomes (lagging, 8 weeks)
 
