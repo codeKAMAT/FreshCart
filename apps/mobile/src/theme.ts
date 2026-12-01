@@ -66,11 +66,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return createElement(ThemeContext.Provider, { value }, children);
 }
 
-/** Forces the English, left-to-right theme: the reviewer-facing scenario picker is English only. */
-export function LatinTheme({ children }: { children: ReactNode }) {
-  return createElement(ThemeContext.Provider, { value: LATIN }, children);
-}
-
 export function useTheme() {
   return useContext(ThemeContext);
 }
