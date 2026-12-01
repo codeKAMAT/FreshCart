@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { color, paperPen as p } from "../tokens";
+import { color, paperPen as p, paperPenDark } from "../tokens";
 
 /** WCAG 2.1 relative luminance + contrast ratio. */
 function luminance(hex: string): number {
@@ -47,7 +47,10 @@ describe.each(["light", "dark"] as const)("%s theme meets WCAG 2.1 AA", (mode) =
 });
 
 /** Every pairing the V5 mobile screens actually draw. */
-describe("V5 paper-and-pen palette meets WCAG 2.1 AA", () => {
+describe.each([
+  ["light", p],
+  ["dark", paperPenDark as typeof p],
+] as const)("V5 paper-and-pen palette (%s) meets WCAG 2.1 AA", (_mode, p) => {
   it.each([
     ["ink on paper", p.ink, p.bg],
     ["ink on card", p.ink, p.surface],
@@ -68,8 +71,10 @@ describe("V5 paper-and-pen palette meets WCAG 2.1 AA", () => {
     ["ink 600 on sky banners", p.ink600, p.sky],
     ["ink 600 on butter banners", p.ink600, p.butter],
     ["ink 600 on error banners", p.ink600, p.blushSoft],
-    ["card text on the offline bar", p.surface, p.night],
+    ["title on the offline bar", p.onNight, p.night],
     ["offline body on the offline bar", p.nightText, p.night],
+    ["red pen note on the butter sticky note", p.redOnNote, p.butter],
+    ["green note on the sage sticky note", p.greenText, p.sage],
   ])("text: %s ≥ 4.5:1", (_label, fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });

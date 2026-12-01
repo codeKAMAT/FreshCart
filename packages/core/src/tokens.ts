@@ -153,6 +153,8 @@ export const paperPen = {
   /** Red pen: errors and handwritten margin notes. */
   red: "#C23A20",
   redStroke: "#E4472B",
+  /** Red pen on a butter or blush sticky note, where #C23A20 falls just short of 4.5:1. */
+  redOnNote: "#A32E18",
   /** Sticky-note pastels. */
   sage: "#D5E6C9",
   butter: "#FFE8A1",
@@ -167,4 +169,40 @@ export const paperPen = {
   /** The portfolio's "night chapter", used for the offline bar. */
   night: "#17150F",
   nightText: "#D9D2C3",
+  /** Titles and icons on the offline bar. */
+  onNight: "#FBF8F1",
 } as const;
+
+/**
+ * V5 dark mode: the same roles as `paperPen`, drawn from the portfolio's
+ * "night chapter". Paper becomes a warm near-black and ink becomes paper.
+ * Pairings are checked in __tests__/tokens.test.ts.
+ */
+export const paperPenDark: Record<keyof typeof paperPen, string> = {
+  bg: "#17150F",
+  surface: "#211E18",
+  paper2: "#2C2821",
+  white: "#26231C",
+  ink: "#F3EEE4",
+  ink600: "#D3CABA",
+  muted: "#A89F8E",
+  inputBorder: "#8E8573",
+  line: "#38332A",
+  rule: "#4A4337",
+  dots: "#5E5647",
+  red: "#FF8E70",
+  redStroke: "#F26B4E",
+  redOnNote: "#FF8E70",
+  sage: "#2B3A25",
+  butter: "#41361A",
+  blush: "#4D2D25",
+  sky: "#24324A",
+  blushSoft: "#3B231D",
+  blushBorder: "#62382C",
+  green: "#5CB878",
+  greenText: "#93D6A5",
+  gold: "#EAC76E",
+  night: "#0C0B08",
+  nightText: "#D9D2C3",
+  onNight: "#F3EEE4",
+};
