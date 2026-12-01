@@ -7,9 +7,9 @@
 | | |
 |---|---|
 | **Live prototype** | **[freshcart-checkout-nu.vercel.app](https://freshcart-checkout-nu.vercel.app)**. Best on a phone; on a laptop it opens inside a phone frame. It starts on a scenario picker covering every flow. |
-| **Case study** | **[Case study (PDF, 6 pages)](docs/FreshCart-Case-Study.pdf)**: problem, audit, flow, design, edge cases, metrics, trade-offs |
-| **Android app** | **[Download the APK](https://freshcart-checkout-nu.vercel.app/downloads/FreshCart.apk)** (34 MB). The same React Native app, native on Android. Allow installs from your browser when Android asks. |
-| **More docs** | [Full UX audit](docs/ux-audit.md) · [Analytics plan](docs/analytics-plan.md) · [Usability test kit](docs/usability-test.md) · [Live-tweak guide](docs/live-tweak-guide.md) |
+| **Case study** | **[Case study (PDF, 7 pages)](docs/FreshCart-Case-Study.pdf)**: problem, audit, wireframes, flow, design, edge cases, metrics, trade-offs |
+| **Android app** | **[Download the APK](https://freshcart-checkout-nu.vercel.app/downloads/FreshCart.apk)** (28 MB). The same React Native app, native on Android. Allow installs from your browser when Android asks. |
+| **More docs** | [Full UX audit](docs/ux-audit.md) · [Low-fi wireframes](docs/wireframes.png) · [Analytics plan](docs/analytics-plan.md) · [Usability test kit](docs/usability-test.md) · [Live-tweak guide](docs/live-tweak-guide.md) |
 
 <p>
   <img src="docs/screens/02-basket.jpg" width="160" alt="Basket">
@@ -17,6 +17,7 @@
   <img src="docs/screens/07-slot-sold-out.jpg" width="160" alt="Slot sold out">
   <img src="docs/screens/05-order-placed.jpg" width="160" alt="Order placed">
   <img src="docs/screens/13-track-order.jpg" width="160" alt="Track order">
+  <img src="docs/screens/14-dark-basket.jpg" width="160" alt="Dark mode">
 </p>
 
 ## TL;DR
@@ -29,11 +30,11 @@
 - **Every edge case is designed:** empty basket, sold-out slot, declined card, offline and slow network.
 - **After paying:** a receipt with the delivery time, then order tracking with a hand-drawn map, the rider's route and four clear stages.
 - **Quality:**
-  - WCAG 2.1 AA colours (contrast is unit-tested), 44 pt targets;
+  - WCAG 2.1 AA: axe-checked on every screen in light and dark, contrast unit-tested, 44 px targets, keyboard focus rings;
   - screen-reader announcements;
   - reduced motion respected;
-  - **Arabic RTL**;
-  - **96 unit tests**.
+  - **Arabic RTL** and **dark mode** from the same tokens;
+  - **127 unit tests**.
 
 ## Try these in the prototype
 
@@ -48,7 +49,7 @@ The prototype opens on a **scenario picker**:
 | Card declined | Clear failure, nothing charged, retry works |
 | Offline / Slow network | Saved basket, Pay waits for the network / "won't be charged twice" |
 
-Test cards: `4242 4242 4242 4242` succeeds · `4000 0000 0000 0002` is declined. Use any future expiry and any CVC. The button at the top of the picker switches the whole app to Arabic.
+Test cards: `4242 4242 4242 4242` succeeds · `4000 0000 0000 0002` is declined. Use any future expiry and any CVC. The switches at the top of the picker change the whole app to Arabic and to dark mode.
 
 ## Repo
 
@@ -62,14 +63,14 @@ packages/core/     framework-agnostic domain shared by every app
   analytics.ts     typed event schema (= the analytics plan)
 apps/mobile/       FINAL app: React Native (Expo SDK 58). Android APK and the web build behind the live link (Vercel)
 apps/web/          earlier Next.js prototype and long-form case-study site (first design direction)
-docs/              case study (PDF), audit, analytics plan, usability test kit, screenshots
+docs/              case study (PDF), audit, wireframes, analytics plan, usability test kit, live-tweak guide, screenshots
 ```
 
 ## Run it
 
 ```bash
 npm install
-npm test                                   # 96 unit tests (pricing, slots, validation, WCAG contrast)
+npm test                                   # 127 unit tests (pricing, slots, validation, WCAG contrast in light and dark)
 
 # Final app (apps/mobile)
 npm run mobile                             # Expo dev server
